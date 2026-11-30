@@ -10,7 +10,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Lucide Icons CDN (untuk VocaCut AI) -->
+    <!-- Lucide Icons CDN (untuk VocaCut AI & ParafraseAI) -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Google Fonts Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <!-- lamejs CDN untuk encoding MP3 asli di sisi klien -->
     <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
-    
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -35,7 +35,7 @@
             }
         }
     </script>
-    
+
     <style>
         /* AMD Media Solid Color Utilities (#002D72 Dominan Tanpa Warna Oranye) */
         .amd-btn-primary {
@@ -175,6 +175,9 @@
             animation: blink 0.8s infinite;
         }
 
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
@@ -187,7 +190,7 @@
     <!-- Unified Master Header -->
     <header class="border-b border-slate-200 dark:border-[#2E3137] bg-white/95 dark:bg-[#1F2125]/95 backdrop-blur-md sticky top-0 z-40 px-3 sm:px-6 lg:px-8 py-2.5 shadow-sm">
         <div class="max-w-[1850px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-3">
-            
+
             <!-- Brand & Master Studio Switcher -->
             <div class="flex flex-wrap items-center justify-between w-full xl:w-auto gap-3">
                 <div class="flex items-center space-x-3 shrink-0">
@@ -203,7 +206,7 @@
                 </div>
 
                 <!-- Master Workspace Switcher (Storyboard B-Roll vs VocaCut AI vs ParafraseAI) -->
-                <div class="flex items-center gap-1 bg-slate-200/80 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] p-1 rounded-xl shadow-inner overflow-x-auto max-w-full">
+                <div class="flex items-center gap-1 bg-slate-200/80 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] p-1 rounded-xl shadow-inner overflow-x-auto max-w-full scrollbar-none">
                     <button id="appSwitchStoryboard" onclick="switchMasterStudio('storyboard')" class="px-3 py-1.5 text-xs font-bold rounded-lg amd-btn-primary flex items-center gap-1.5 shrink-0">
                         <i class="fa-solid fa-clapperboard"></i>
                         <span>Storyboard B-Roll 🎬</span>
@@ -237,7 +240,7 @@
 
             <!-- Right Global Controls -->
             <div class="flex items-center justify-between sm:justify-end gap-2 w-full xl:w-auto overflow-x-auto pb-1 xl:pb-0 scrollbar-none shrink-0">
-                
+
                 <!-- Controls Khusus Storyboard -->
                 <div id="storyboardHeaderActions" class="flex items-center gap-2 shrink-0">
                     <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-[#141518] p-1 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
@@ -245,7 +248,7 @@
                             <i class="fa-solid fa-download text-sky-400"></i>
                             <span class="hidden sm:inline">Export</span>
                         </button>
-                        
+
                         <button onclick="triggerLocalImport()" class="h-7 px-2.5 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
                             <i class="fa-solid fa-file-import text-emerald-400"></i>
                             <span class="hidden sm:inline">Import</span>
@@ -266,8 +269,8 @@
                         <button onclick="loadSampleArticle()" class="h-9 px-2.5 text-xs font-semibold bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] hover:border-[#002D72] text-slate-800 dark:text-slate-200 rounded-xl transition inline-flex items-center gap-1 shadow-sm whitespace-nowrap shrink-0">
                             <i class="fa-solid fa-folder-open text-amber-400"></i> <span class="hidden sm:inline">Contoh</span>
                         </button>
-                        
-                        <button onclick="resetAll()" class="h-9 px-2.5 text-xs font-semibold bg-[#002D72]/15 hover:bg-[#002D72]/25 text-[#002D72] dark:text-[#93C5FD] rounded-xl border border-[#002D72]/40 transition inline-flex items-center gap-1 shrink-0">
+
+                        <button onclick="resetAll()" class="h-9 px-2.5 text-xs font-semibold bg-[#002D72]/15 hover:bg-[#002D72]/25 text-[#002D72] dark:text-[#93C5FD] rounded-xl border border-[#002D72]/40 transition inline-flex items-center gap-1 shrink-0" title="Reset Semua">
                             <i class="fa-solid fa-rotate-right text-rose-400"></i>
                         </button>
                     </div>
@@ -291,16 +294,16 @@
                 <div id="parafraseHeaderActions" class="hidden items-center gap-2 shrink-0">
                     <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-[#002D72]/15 dark:bg-[#002D72]/40 text-[#002D72] dark:text-[#93C5FD] border border-[#002D72]/40">
                         <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                        Turbo Stream (< 5dtk)
+                        Turbo Stream (&lt; 5dtk)
                     </span>
                 </div>
 
                 <!-- Theme Toggle (Selalu Tampil) -->
                 <div class="flex items-center p-0.5 bg-slate-200 dark:bg-slate-800 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
-                    <button id="themeBtnLight" onclick="setThemeMode('light')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1">
+                    <button id="themeBtnLight" onclick="setThemeMode('light')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1" title="Mode Terang">
                         <i class="fa-solid fa-sun text-amber-400"></i>
                     </button>
-                    <button id="themeBtnDark" onclick="setThemeMode('dark')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1">
+                    <button id="themeBtnDark" onclick="setThemeMode('dark')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1" title="Mode Gelap">
                         <i class="fa-solid fa-moon text-sky-300"></i>
                     </button>
                 </div>
@@ -497,9 +500,9 @@
                     </label>
                     <span class="text-xs font-mono font-semibold text-[#002D72] dark:text-[#93C5FD] bg-slate-200 dark:bg-slate-800 px-2.5 py-0.5 rounded-md" id="wordCountLabel">0 Kata</span>
                 </div>
-                
+
                 <textarea id="articleInput" oninput="updateWordCount()" class="w-full flex-1 min-h-[160px] bg-slate-100 dark:bg-[#16171A] border border-slate-300 dark:border-[#2E3137] text-slate-900 dark:text-slate-200 rounded-xl p-3 text-xs font-mono resize-y leading-relaxed focus:outline-none focus:border-[#002D72] transition" placeholder="[Paste naskah/script lu di sini, langsung di-highlight auto sat-set...]"></textarea>
-                
+
                 <button onclick="processArticle()" class="w-full py-2.5 px-3 amd-btn-primary font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles text-xs text-cyan-300"></i> Gaskeun Highlight & Breakdown! 🔥
                 </button>
@@ -508,7 +511,7 @@
 
         <section class="lg:col-span-8 flex flex-col gap-4">
             <div class="bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-md">
-                <div class="flex items-center gap-1 bg-slate-100 dark:bg-[#16171A] border border-slate-200 dark:border-[#282B30] p-1 rounded-xl">
+                <div class="flex items-center gap-1 bg-slate-100 dark:bg-[#16171A] border border-slate-200 dark:border-[#282B30] p-1 rounded-xl flex-wrap">
                     <button id="tabBtn1" onclick="switchTab('highlightedText')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg amd-btn-primary transition flex items-center gap-1.5">
                         <i class="fa-solid fa-highlighter text-cyan-300"></i> Script Ber-Highlight 🎨
                     </button>
@@ -534,7 +537,7 @@
             </div>
 
             <div id="storyboardExportContainer" class="bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] rounded-2xl p-4 sm:p-6 flex-1 min-h-[480px] shadow-md">
-                
+
                 <!-- Tab Highlight Script -->
                 <div id="tabHighlightedText" class="space-y-3.5">
                     <div class="border-b border-slate-200 dark:border-[#2E3137] pb-3 flex flex-wrap items-center justify-between gap-2.5 ui-header-bar">
@@ -804,7 +807,7 @@
          WORKSPACE 3: PARAFRASE AI — PARAFRASE & TRANSLATE CERDAS
     ========================================================================== -->
     <main id="parafraseMainWorkspace" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-col">
-        
+
         <!-- Mode Switcher Utama: PARAFRASE vs TRANSLATE -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
             <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start shadow-xs">
@@ -989,12 +992,12 @@
                                 <span class="text-xs font-semibold">Target Jumlah Kata:</span>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <input 
-                                    type="number" 
-                                    id="pf_customWordCountInput" 
-                                    min="1" 
-                                    max="500" 
-                                    value="10" 
+                                <input
+                                    type="number"
+                                    id="pf_customWordCountInput"
+                                    min="1"
+                                    max="500"
+                                    value="10"
                                     class="w-20 px-2.5 py-1 rounded-lg text-xs font-bold text-center bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-500/60 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                 />
                                 <span class="text-xs font-medium text-slate-600 dark:text-slate-400">kata</span>
@@ -1021,10 +1024,10 @@
                             <i data-lucide="message-square-plus" class="w-4 h-4 text-indigo-500"></i>
                             <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Instruksi Custom:</span>
                         </div>
-                        <input 
-                            type="text" 
-                            id="pf_customInstructionInput" 
-                            placeholder="Opsional: misal hanya 10 kata, buat seperti headline berita, atau pertahankan istilah teknis..." 
+                        <input
+                            type="text"
+                            id="pf_customInstructionInput"
+                            placeholder="Opsional: misal hanya 10 kata, buat seperti headline berita, atau pertahankan istilah teknis..."
                             class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                         />
                     </div>
@@ -1065,7 +1068,7 @@
 
         <!-- Dual Panel Editor: Input (Kiri) & Output (Kanan) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-            
+
             <!-- PANEL KIRI: Input Teks -->
             <div class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors duration-200">
                 <!-- Toolbar Input -->
@@ -1092,9 +1095,9 @@
 
                 <!-- Area Ketik -->
                 <div class="relative flex-1 flex flex-col">
-                    <textarea 
-                        id="pf_inputText" 
-                        rows="10" 
+                    <textarea
+                        id="pf_inputText"
+                        rows="10"
                         placeholder="Ketik atau tempel kalimat maupun paragraf yang ingin Anda parafrasekan di sini... (Tekan Ctrl + Enter untuk memproses)"
                         class="w-full flex-1 p-4 sm:p-5 bg-transparent resize-none border-0 focus:ring-0 focus:outline-none text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600"
                     ></textarea>
@@ -1110,9 +1113,9 @@
                         <span class="hidden md:inline text-[11px] text-slate-400 dark:text-slate-500">Ctrl+Enter</span>
                     </div>
 
-                    <button 
-                        type="button" 
-                        id="pf_actionBtn" 
+                    <button
+                        type="button"
+                        id="pf_actionBtn"
                         class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl amd-btn-primary font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150"
                     >
                         <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
@@ -1143,7 +1146,7 @@
 
                 <!-- Konten Hasil / Empty State / Error -->
                 <div id="pf_outputContainer" class="flex-1 p-4 sm:p-5 flex flex-col justify-center">
-                    
+
                     <!-- State 1: Empty State (Awal) -->
                     <div id="pf_emptyState" class="text-center max-w-sm mx-auto py-8">
                         <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-indigo-400 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-center mx-auto mb-4">
@@ -1208,6 +1211,23 @@
         </div>
     </div>
 
+    <!-- History Modal (Storyboard) -->
+    <div id="historyModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] rounded-2xl w-full max-w-lg p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-[#2E3137] pb-3">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-purple-400"></i> Riwayat Sesi Storyboard
+                </h3>
+                <button onclick="closeHistoryModal()" class="text-slate-400 hover:text-slate-800 dark:hover:text-white p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="historyListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-1 text-xs">
+                <p class="text-center text-slate-500 py-6">Belum ada riwayat perubahan tersimpan di sesi ini.</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Teleprompter Modal (Storyboard) -->
     <div id="teleprompterModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex flex-col justify-between p-6">
         <div class="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -1251,7 +1271,7 @@
             const sbWorkspace = document.getElementById('storyboardMainWorkspace');
             const vcWorkspace = document.getElementById('vocacutMainWorkspace');
             const pfWorkspace = document.getElementById('parafraseMainWorkspace');
-            
+
             const sbBtn = document.getElementById('appSwitchStoryboard');
             const vcBtn = document.getElementById('appSwitchVocacut');
             const pfBtn = document.getElementById('appSwitchParafrase');
@@ -1456,7 +1476,7 @@
         }
 
         function setCategoryLimit(catKey, val) {
-            const parsedVal = parseInt(val);
+            const parsedVal = parseInt(val, 10);
             if (isNaN(parsedVal) || parsedVal < 0) return;
             customLimits[catKey] = parsedVal;
             processArticle();
@@ -1487,7 +1507,7 @@
             });
 
             const totalWords = rawText.trim().split(/\s+/).filter(Boolean).length;
-            
+
             let targetYellow = 5;
             if (totalWords >= 1000) {
                 targetYellow = 10;
@@ -1534,7 +1554,7 @@
                 const sentences = pText.match(/[^.!?]+[.!?]+/g) || [pText];
                 sentences.forEach(sText => {
                     const clauses = sText.split(/(?<=,)/g).map(c => c.trim()).filter(Boolean);
-                    
+
                     let mergedClauses = [];
                     clauses.forEach(c => {
                         const wordsInClause = c.split(/\s+/).filter(Boolean).length;
@@ -1556,7 +1576,7 @@
 
             let candidateYellowIndices = [];
             const yellowKeywords = [
-                'presiden', 'jokowi', 'menteri', 'martinez', 'tokoh', 'pemain', 
+                'presiden', 'jokowi', 'menteri', 'martinez', 'tokoh', 'pemain',
                 'pelatih', 'direksi', 'direktur', 'pemerintah', 'gubernur', 'bupati',
                 'walikota', 'kapten', 'atlet', 'sosok', 'pembicara', 'pejabat', 'manajer',
                 'ceo', 'pendiri', 'bos'
@@ -1594,7 +1614,7 @@
 
             parsedSentences = rawClauseList.map((clause, idx) => {
                 const trimmedText = clause.text.trim();
-                
+
                 if (existingColorMap.has(trimmedText)) {
                     const preserved = existingColorMap.get(trimmedText);
                     return {
@@ -1638,7 +1658,7 @@
 
             pushHistoryState("Highlight Naskah Baru");
             renderAllViews();
-            window.showToast("Breakdown Sukses: Biru #002D72 Wajib + Maksimal 4 Warna! 🔥", "fa-wand-magic-sparkles", "text-sky-400");
+            window.showToast("Breakdown Sukses: Palet Aktif & Maksimal 4 Warna! 🔥", "fa-wand-magic-sparkles", "text-sky-400");
         }
 
         function generateVisualConcept(text, cat) {
@@ -1784,7 +1804,7 @@
             const popover = document.getElementById('inlineColorPickerPopover');
             const popoverHeaderTitle = document.getElementById('popoverHeaderTitle');
             const popoverColorButtons = document.getElementById('popoverColorButtons');
-            
+
             if (!popover || !popoverHeaderTitle || !popoverColorButtons) return;
 
             const shot = parsedSentences[index];
@@ -1810,7 +1830,7 @@
 
         function deleteActiveShotText() {
             let targetText = '';
-            
+
             if (activeInlineShotIdx !== null && parsedSentences[activeInlineShotIdx]) {
                 targetText = parsedSentences[activeInlineShotIdx].text;
             } else if (window.activeSelectedTextSnippet) {
@@ -2043,11 +2063,11 @@
             container.innerHTML = `
                 <div class="space-y-4">
                     <div class="bg-white dark:bg-[#1F2125] p-4 rounded-xl border border-slate-300 dark:border-[#2E3137] shadow-sm">
-                        <span class="text-[10px] font-mono font-bold uppercase text-blue-600 dark:text-blue-400 tracking-wider block mb-1">📌 Inti Ringkasan (< 100 Kata):</span>
+                        <span class="text-[10px] font-mono font-bold uppercase text-blue-600 dark:text-blue-400 tracking-wider block mb-1">📌 Inti Ringkasan (&lt; 100 Kata):</span>
                         <p id="resumeTextVal" class="text-xs sm:text-sm font-medium leading-relaxed text-slate-800 dark:text-slate-100">${escapeHtml(resumeText)}</p>
                     </div>
 
-                    <div class="flex items-center justify-between pt-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 italic">💡 Resume dibuat secara otomatis dengan mengambil poin-poin utama dari artikel.</p>
                         <button onclick="applyResumeAsScript()" class="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg shadow transition flex items-center gap-1.5">
                             <i class="fa-solid fa-wand-magic-sparkles"></i> Gunakan Sebagai Naskah Baru 🚀
@@ -2086,7 +2106,7 @@
             const tabHighlightedText = document.getElementById('tabHighlightedText');
             const tabAssetSummary = document.getElementById('tabAssetSummary');
             const tabArticleResume = document.getElementById('tabArticleResume');
-            
+
             const tabBtn1 = document.getElementById('tabBtn1');
             const tabBtn3 = document.getElementById('tabBtn3');
             const tabBtnResume = document.getElementById('tabBtnResume');
@@ -2135,23 +2155,23 @@
             });
 
             const activeMap = {
-                'problem_stakes': ['RED', 'PINK'],
-                'curiosity_gap': ['CYAN', 'BLUE'],
-                'shock_numbers': ['RED', 'CYAN'],
-                'human_story': ['LIGHTGREEN', 'BLUE'],
-                'micro_reveal': ['RED', 'CYAN'],
-                'before_after': ['LIGHTGREEN', 'CYAN'],
+                'problem_stakes': ['RED'],
+                'curiosity_gap': ['CYAN'],
+                'shock_numbers': ['RED'],
+                'human_story': ['LIGHTGREEN'],
+                'micro_reveal': ['BLUE'],
+                'before_after': ['GREEN'],
                 'all': []
             };
 
             const colorsToEnable = activeMap[presetKey] || [];
-            colorsToEnable.slice(0, 2).forEach(k => {
+            colorsToEnable.slice(0, 1).forEach(k => {
                 const el = document.getElementById(`chk_color_${k}`);
                 if (el) el.checked = true;
             });
 
             processArticle();
-            window.showToast(`Preset "${presetKey}" berhasil diterapkan! (Max 2 warna opsional)`, "fa-bolt", "text-amber-500");
+            window.showToast(`Preset "${presetKey}" berhasil diterapkan!`, "fa-bolt", "text-amber-500");
         }
 
         function pushHistoryState(actionTitle) {
@@ -2165,6 +2185,43 @@
             };
             historyLogs.unshift(logEntry);
             if (historyLogs.length > 20) historyLogs.pop();
+        }
+
+        function openHistoryModal() {
+            const modal = document.getElementById('historyModal');
+            const listEl = document.getElementById('historyListContainer');
+            if (!modal || !listEl) return;
+
+            if (historyLogs.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-slate-500 py-6">Belum ada riwayat perubahan tersimpan di sesi ini.</p>`;
+            } else {
+                listEl.innerHTML = historyLogs.map((item, idx) => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-[#16171A] border border-slate-200 dark:border-[#2E3137]">
+                        <div>
+                            <div class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(item.actionTitle)}</div>
+                            <div class="text-[11px] text-slate-500 font-mono">${item.timestamp} • ${item.shotCount} Shot</div>
+                        </div>
+                        <button onclick="restoreHistoryItem(${idx})" class="px-2.5 py-1 rounded-lg amd-btn-primary text-[11px] font-bold">Pulihkan</button>
+                    </div>
+                `).join('');
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal')?.classList.add('hidden');
+        }
+
+        function restoreHistoryItem(idx) {
+            const item = historyLogs[idx];
+            if (!item) return;
+            const input = document.getElementById('articleInput');
+            if (input) input.value = item.rawText;
+            parsedSentences = JSON.parse(JSON.stringify(item.parsedSentences));
+            updateWordCount();
+            renderAllViews();
+            closeHistoryModal();
+            window.showToast(`Riwayat "${item.actionTitle}" dipulihkan!`, "fa-clock-rotate-left", "text-emerald-400");
         }
 
         function loadSampleArticle() {
@@ -2203,14 +2260,13 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
             window.showToast("Semua naskah & pengaturan di-reset total!", "fa-rotate-right", "text-red-500");
         }
 
-        function openHistoryModal() {
-            window.showToast("Fitur Riwayat Sesi Aktif!", "fa-clock-rotate-left", "text-amber-500");
-        }
-
         function openTeleprompter() {
             const modal = document.getElementById('teleprompterModal');
             const container = document.getElementById('teleprompterTextContainer');
-            if (!modal || !container || parsedSentences.length === 0) return;
+            if (!modal || !container || parsedSentences.length === 0) {
+                window.showToast("Proses naskah dulu sebelum membuka Teleprompter! 📺", "fa-triangle-exclamation", "text-amber-400");
+                return;
+            }
 
             let html = '';
             parsedSentences.forEach(s => {
@@ -2227,6 +2283,8 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 clearInterval(teleprompterInterval);
                 teleprompterInterval = null;
             }
+            const btn = document.getElementById('telePlayBtn');
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-play"></i> Mulai ▶️';
         }
 
         function toggleTeleprompterPlay() {
@@ -2239,7 +2297,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 teleprompterInterval = null;
                 if (btn) btn.innerHTML = '<i class="fa-solid fa-play"></i> Mulai ▶️';
             } else {
-                const speed = parseInt(speedInput?.value || 3);
+                const speed = parseInt(speedInput?.value || 3, 10);
                 teleprompterInterval = setInterval(() => {
                     if (container) container.scrollTop += speed;
                 }, 50);
@@ -2267,12 +2325,12 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
             const container = document.getElementById('storyboardExportContainer');
             if (!container || parsedSentences.length === 0) return;
             window.showToast("Menyiapkan dokumen PDF...", "fa-file-pdf", "text-emerald-500");
-            
+
             container.classList.add('export-mode');
             const isDark = document.documentElement.classList.contains('dark');
             const bgHex = isDark ? '#1F2125' : '#FFFFFF';
 
-            html2canvas(container, { 
+            html2canvas(container, {
                 scale: 2,
                 useCORS: true,
                 backgroundColor: bgHex,
@@ -2301,12 +2359,12 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
             const container = document.getElementById('storyboardExportContainer');
             if (!container || parsedSentences.length === 0) return;
             window.showToast("Mengekspor gambar JPG...", "fa-file-image", "text-sky-500");
-            
+
             container.classList.add('export-mode');
             const isDark = document.documentElement.classList.contains('dark');
             const bgHex = isDark ? '#1F2125' : '#FFFFFF';
 
-            html2canvas(container, { 
+            html2canvas(container, {
                 scale: 2,
                 useCORS: true,
                 backgroundColor: bgHex,
@@ -2374,7 +2432,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                         const titleInput = document.getElementById('articleTitleInput');
                         if (titleInput) titleInput.value = data.title;
                     }
-                    
+
                     const writerSelect = document.getElementById('writerSelect');
                     if (writerSelect) {
                         const importedWriter = data.writer || data.author || data.penulis || '';
@@ -2448,6 +2506,8 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
         window.loadSampleArticle = loadSampleArticle;
         window.resetAll = resetAll;
         window.openHistoryModal = openHistoryModal;
+        window.closeHistoryModal = closeHistoryModal;
+        window.restoreHistoryItem = restoreHistoryItem;
         window.openTeleprompter = openTeleprompter;
         window.closeTeleprompter = closeTeleprompter;
         window.toggleTeleprompterPlay = toggleTeleprompterPlay;
@@ -3785,7 +3845,6 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
         (function initParafraseModule() {
             const nonLatinLanguages = ['Jepang', 'Korea', 'Arab', 'Mandarin'];
 
-            // Konfigurasi palet multi-warna agar variasi & elemen tidak monokrom
             const variationColorThemes = [
                 {
                     card: "group p-4 rounded-xl border border-indigo-200/80 dark:border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-950/25 hover:border-indigo-400 dark:hover:border-indigo-400/60 hover:bg-white dark:hover:bg-slate-900/80 transition-all duration-150 shadow-2xs",
@@ -3865,7 +3924,6 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 window.showToast(msg, icon, color);
             }
 
-            // Popover salin khusus untuk teks yang diblok manual (bukan select-all seluruh paragraf)
             function hideSelectionPopover() {
                 if (selectionPopover) selectionPopover.classList.add('hidden');
                 pfState.currentSelectionText = '';
@@ -4000,7 +4058,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                     inputTextEl.placeholder = "Ketik atau tempel teks yang ingin diterjemahkan di sini... (Tekan Ctrl + Enter untuk menerjemahkan)";
                     emptyStateTitle.textContent = `Siap Menerjemahkan ke Bahasa ${pfState.targetLang}`;
                     emptyStateDesc.innerHTML = 'Pilih bahasa sumber & target, tentukan gaya formal/non-formal, lalu klik <strong class="text-slate-700 dark:text-slate-300">Terjemahkan Sekarang</strong>.';
-                    
+
                     handleLanguageChange();
                 }
             }
@@ -4101,7 +4159,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 if (cat === 'formal') {
                     tabFormal.className = activeTabClass;
                     tabNonFormal.className = inactiveTabClass;
-                    
+
                     stylesFormal.classList.remove('hidden');
                     stylesFormal.classList.add('grid');
                     stylesNonFormal.classList.add('hidden');
@@ -4112,7 +4170,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 } else {
                     tabNonFormal.className = activeTabClass;
                     tabFormal.className = inactiveTabClass;
-                    
+
                     stylesNonFormal.classList.remove('hidden');
                     stylesNonFormal.classList.add('grid');
                     stylesFormal.classList.add('hidden');
@@ -4137,7 +4195,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 allPills.forEach((pill, idx) => {
                     const palette = styleCardColors[idx % styleCardColors.length];
                     pill.className = `pf-style-pill group text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:${palette.activeBorder} bg-slate-50/70 dark:bg-slate-800/40 transition-all`;
-                    
+
                     const title = pill.querySelector('.pill-title');
                     const icon = pill.querySelector('.pill-icon');
                     const desc = pill.querySelector('.pill-desc');
@@ -4227,7 +4285,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 textarea.style.opacity = '0';
                 document.body.appendChild(textarea);
                 textarea.select();
-                
+
                 try {
                     const successful = document.execCommand('copy');
                     if (successful) {
@@ -4235,7 +4293,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                         btnElement.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> <span class="text-emerald-600 dark:text-emerald-400">Tersalin!</span>`;
                         if (typeof lucide !== 'undefined') lucide.createIcons({ root: btnElement });
                         pfToast('Teks berhasil disalin!', 'success');
-                        
+
                         setTimeout(() => {
                             btnElement.innerHTML = originalHTML;
                             if (typeof lucide !== 'undefined') lucide.createIcons({ root: btnElement });
@@ -4395,107 +4453,294 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 const targetCount = Math.max(1, parseInt(document.getElementById('pf_customWordCountInput')?.value, 10) || pfState.customWordCount);
                 const isExact = pfState.wordLimitMode === 'Tepat';
 
-                const applyWordConstraint = (text) => {
-                    if (!isCustomTarget) {
-                        if (pfState.lengthOption === 'Lebih Pendek') {
-                            const words = text.split(/\s+/).filter(Boolean);
-                            return words.length > 12 ? words.slice(0, Math.max(6, Math.floor(words.length * 0.65))).join(' ') + '.' : text;
-                        }
-                        return text;
-                    }
-
-                    const fillerPool = [
-                        'secara', 'nyata', 'jelas', 'tepat', 'efektif', 'utama', 'penting',
-                        'praktis', 'terarah', 'konsisten', 'optimal', 'terukur'
-                    ];
-                    let words = text.replace(/[.,!?;:]+$/g, '').split(/\s+/).filter(Boolean);
-
-                    if (words.length > targetCount) {
-                        words = words.slice(0, targetCount);
-                    } else if (isExact && words.length < targetCount) {
-                        let idx = 0;
-                        while (words.length < targetCount) {
-                            words.push(fillerPool[idx % fillerPool.length]);
-                            idx++;
-                        }
-                    }
-                    return words.join(' ');
-                };
-
                 const cleanBase = sourceText.replace(/\s+/g, ' ').trim();
-                const sentences = cleanBase.split(/(?<=[.!?])\s+/).filter(Boolean);
+                const rawSentences = cleanBase.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) || [cleanBase];
 
-                const synonymMap = {
-                    'perkembangan': 'kemajuan',
-                    'teknologi': 'inovasi teknologi',
-                    'dampak': 'pengaruh',
-                    'sangat': 'cukup',
-                    'besar': 'signifikan',
-                    'cara': 'metode',
-                    'bekerja': 'beraktivitas',
-                    'sehari-hari': 'harian',
-                    'banyak': 'sejumlah',
-                    'perusahaan': 'organisasi',
-                    'memulai': 'menerapkan',
-                    'meningkatkan': 'mengoptimalkan',
-                    'efisiensi': 'produktivitas',
-                    'penting': 'krusial',
-                    'masalah': 'tantangan',
-                    'menjadi': 'tampak',
-                    'melakukan': 'menjalankan',
-                    'membantu': 'mendukung',
-                    'membuat': 'menghasilkan',
-                    'tujuan': 'sasaran',
-                    'proses': 'alur',
-                    'hasil': 'capaian'
+                const replacementPairs = [
+                    { pattern: /\bperkembangan\b/gi, alts: ['kemajuan', 'dinamika pertumbuhan', 'evolusi'] },
+                    { pattern: /\bteknologi\b/gi, alts: ['inovasi digital', 'perangkat teknologi', 'sistem teknologi'] },
+                    { pattern: /\bkecerdasan buatan\b/gi, alts: ['AI', 'sistem kecerdasan buatan', 'komputasi cerdas'] },
+                    { pattern: /\bsaat ini\b/gi, alts: ['dewasa ini', 'pada masa kini', 'kini'] },
+                    { pattern: /\bmemberikan dampak\b/gi, alts: ['membawa pengaruh', 'berdampak', 'menghadirkan imbas'] },
+                    { pattern: /\bdampak\b/gi, alts: ['pengaruh', 'imbas', 'konsekuensi'] },
+                    { pattern: /\bsangat besar\b/gi, alts: ['cukup signifikan', 'begitu luas', 'sangat terasa'] },
+                    { pattern: /\bsangat\b/gi, alts: ['amat', 'sungguh', 'cukup'] },
+                    { pattern: /\bbesar\b/gi, alts: ['signifikan', 'luas', 'mendalam'] },
+                    { pattern: /\bcara manusia bekerja\b/gi, alts: ['pola kerja manusia', 'aktivitas kerja sehari-hari', 'cara orang menjalankan pekerjaan'] },
+                    { pattern: /\bbekerja\b/gi, alts: ['beraktivitas', 'menjalankan tugas', 'berkarya'] },
+                    { pattern: /\bberkomunikasi\b/gi, alts: ['berinteraksi', 'bertukar pesan', 'menjalin komunikasi'] },
+                    { pattern: /\bsehari-hari\b/gi, alts: ['harian', 'rutin', 'dalam keseharian'] },
+                    { pattern: /\bbanyak perusahaan\b/gi, alts: ['sejumlah badan usaha', 'berbagai pelaku industri', 'tidak sedikit perusahaan'] },
+                    { pattern: /\bbanyak\b/gi, alts: ['sejumlah', 'beragam', 'cukup banyak'] },
+                    { pattern: /\bperusahaan\b/gi, alts: ['organisasi', 'pelaku usaha', 'institusi'] },
+                    { pattern: /\bmulai mengadopsi\b/gi, alts: ['mulai menerapkan', 'semakin memanfaatkan', 'mengintegrasikan'] },
+                    { pattern: /\bmengadopsi\b/gi, alts: ['menerapkan', 'memanfaatkan', 'menggunakan'] },
+                    { pattern: /\bsistem otomatis\b/gi, alts: ['mekanisme otomasi', 'alur kerja otomatis', 'perangkat otomasi'] },
+                    { pattern: /\buntuk meningkatkan\b/gi, alts: ['demi menggenjot', 'guna memperkuat', 'supaya menaikkan'] },
+                    { pattern: /\bmeningkatkan\b/gi, alts: ['mengoptimalkan', 'memperkuat', 'mendorong'] },
+                    { pattern: /\befisiensi operasional\b/gi, alts: ['kelancaran kerja', 'efektivitas operasional', 'kinerja operasional'] },
+                    { pattern: /\befisiensi\b/gi, alts: ['produktivitas', 'ketepatan kerja', 'daya guna'] },
+                    { pattern: /\bmereka\b/gi, alts: ['tim di dalamnya', 'pihak terkait', 'para pelaku di sana'] },
+                    { pattern: /\bpenting\b/gi, alts: ['krusial', 'vital', 'mendasar'] },
+                    { pattern: /\bmasalah\b/gi, alts: ['kendala', 'persoalan', 'tantangan'] },
+                    { pattern: /\bmenjadi\b/gi, alts: ['berubah menjadi', 'tampak', 'bertransformasi menjadi'] },
+                    { pattern: /\bmembantu\b/gi, alts: ['mempermudah', 'mendukung', 'menunjang'] },
+                    { pattern: /\bmembuat\b/gi, alts: ['menciptakan', 'menghasilkan', 'menyusun'] },
+                    { pattern: /\btujuan\b/gi, alts: ['sasaran', 'target utama', 'maksud'] },
+                    { pattern: /\bproses\b/gi, alts: ['tahapan', 'alur', 'mekanisme'] },
+                    { pattern: /\bhasil\b/gi, alts: ['capaian', 'luaran', 'dampak akhir'] },
+                    { pattern: /\bterima kasih\b/gi, alts: ['apresiasi sebesar-besarnya', 'banyak terima kasih', 'penghargaan tulus'] },
+                    { pattern: /\bkerja sama\b/gi, alts: ['kolaborasi', 'sinergi', 'kemitraan'] },
+                    { pattern: /\bluar biasa\b/gi, alts: ['sangat solid', 'mengesankan', 'istimewa'] },
+                    { pattern: /\bharapan\b/gi, alts: ['keinginan', 'optimisme', 'ekspektasi'] },
+                    { pattern: /\bmasa mendatang\b/gi, alts: ['waktu ke depan', 'periode berikutnya', 'masa depan'] },
+                    { pattern: /\bdevelopment\b/gi, alts: ['advancement', 'growth', 'evolution'] },
+                    { pattern: /\btechnology\b/gi, alts: ['tech innovation', 'digital systems', 'modern tooling'] },
+                    { pattern: /\bimpact\b/gi, alts: ['influence', 'effect', 'footprint'] },
+                    { pattern: /\bimprove\b/gi, alts: ['boost', 'enhance', 'elevate'] },
+                    { pattern: /\befficiency\b/gi, alts: ['productivity', 'streamlining', 'throughput'] }
+                ];
+
+                const pickAlt = (alts, variantIdx, tokenIdx) => {
+                    return alts[(variantIdx + tokenIdx) % alts.length];
                 };
 
-                const swapSynonyms = (str, intensity = 1) => {
-                    return str.split(/(\s+)/).map((token, i) => {
-                        const lower = token.toLowerCase().replace(/[^a-z-]/g, '');
-                        if (synonymMap[lower] && (i % Math.max(1, intensity) === 0)) {
-                            const punctMatch = token.match(/[^a-zA-Z0-9-]+$/);
-                            const punct = punctMatch ? punctMatch[0] : '';
-                            const repl = synonymMap[lower];
-                            return (token[0] === token[0].toUpperCase() ? repl.charAt(0).toUpperCase() + repl.slice(1) : repl) + punct;
+                const transformLexicon = (str, variantIdx) => {
+                    let out = str;
+                    replacementPairs.forEach((pair, pIdx) => {
+                        out = out.replace(pair.pattern, (matched) => {
+                            const alt = pickAlt(pair.alts, variantIdx, pIdx);
+                            if (!alt) return matched;
+                            const isAllUpper = matched.length > 1 && matched === matched.toUpperCase();
+                            const isCapitalized = matched[0] === matched[0].toUpperCase();
+                            if (isAllUpper && matched !== 'AI') return alt.toUpperCase();
+                            if (isCapitalized) return alt.charAt(0).toUpperCase() + alt.slice(1);
+                            return alt;
+                        });
+                    });
+                    return out;
+                };
+
+                const restructureSentence = (sentence, variantIdx) => {
+                    const hasEndPunct = /[.!?]$/.test(sentence);
+                    const endPunct = hasEndPunct ? sentence.slice(-1) : '.';
+                    const body = hasEndPunct ? sentence.slice(0, -1).trim() : sentence.trim();
+
+                    const parts = body.split(/,\s*|\s+\b(?:sehingga|karena|namun|sedangkan|untuk|demi|agar)\b\s+/i).filter(Boolean);
+                    let mutated = transformLexicon(body, variantIdx);
+
+                    if (variantIdx === 1) {
+                        if (parts.length >= 2) {
+                            const first = transformLexicon(parts[0], 1);
+                            const rest = transformLexicon(parts.slice(1).join(', '), 1);
+                            const lowerFirst = first.charAt(0).toLowerCase() + first.slice(1);
+                            const capRest = rest.charAt(0).toUpperCase() + rest.slice(1);
+                            mutated = `${capRest}, hal ini berkaitan erat dengan ${lowerFirst}`;
+                        } else {
+                            const words = mutated.split(/\s+/);
+                            if (words.length >= 5) {
+                                const pivot = Math.floor(words.length / 2);
+                                const partA = words.slice(0, pivot).join(' ').toLowerCase();
+                                const partB = words.slice(pivot).join(' ');
+                                const capB = partB.charAt(0).toUpperCase() + partB.slice(1);
+                                mutated = `${capB} — sebuah dinamika yang tercermin dari ${partA}`;
+                            } else {
+                                mutated = `Secara garis besar, ${mutated.charAt(0).toLowerCase() + mutated.slice(1)}`;
+                            }
                         }
-                        return token;
-                    }).join('');
+                    } else if (variantIdx === 2) {
+                        const lowerMutated = mutated.charAt(0).toLowerCase() + mutated.slice(1);
+                        if (pfState.category === 'formal') {
+                            const formalPrefixes = {
+                                'Akademik & Ilmiah': 'Berdasarkan tinjauan fenomena tersebut,',
+                                'Profesional & Bisnis': 'Dalam konteks operasional dan strategi,',
+                                'Bahasa Baku / Standar': 'Secara resmi dapat dinyatakan bahwa'
+                            };
+                            const prefix = formalPrefixes[pfState.style] || 'Dari sudut pandang utama,';
+                            mutated = `${prefix} ${lowerMutated}`;
+                        } else {
+                            const casualPrefixes = {
+                                'Santai Sehari-hari': 'Intinya sih,',
+                                'Kreatif & Naratif': 'Menariknya,',
+                                'Ringkas & To-the-Point': 'Singkatnya,',
+                                'Gaul / Kasual': 'Jujur aja ya,'
+                            };
+                            const prefix = casualPrefixes[pfState.style] || 'Intinya sih,';
+                            mutated = `${prefix} ${lowerMutated}`;
+                        }
+                    }
+
+                    if (pfState.changeLevel === 'Rendah' && variantIdx === 0) {
+                        const words = cleanBase.split(/\s+/);
+                        if (words.length > 3) {
+                            const idxToSwap = 1;
+                            const targetWord = words[idxToSwap].toLowerCase().replace(/[^a-z]/g, '');
+                            const foundPair = replacementPairs.find(p => p.pattern.source.includes(targetWord));
+                            if (foundPair) {
+                                words[idxToSwap] = foundPair.alts[0];
+                                return words.join(' ');
+                            }
+                        }
+                        return cleanBase;
+                    }
+
+                    return `${mutated}${endPunct}`;
                 };
 
-                let v1, v2, v3;
+                const applyLengthAndWordRules = (text, variantIdx) => {
+                    let result = text.replace(/\s+/g, ' ').trim();
 
-                if (pfState.appMode === 'translate') {
-                    const targetInfo = `[${pfState.targetLang} • ${pfState.style}]`;
-                    v1 = `${targetInfo} ${cleanBase}`;
-                    v2 = `${swapSynonyms(cleanBase, 1)} (${pfState.targetLang})`;
-                    v3 = `${sentences.reverse().join(' ')} [${pfState.targetLang}]`;
-                } else {
-                    const levelStep = pfState.changeLevel === 'Rendah' ? 3 : pfState.changeLevel === 'Tinggi' ? 1 : 2;
-                    v1 = swapSynonyms(cleanBase, levelStep);
+                    if (isCustomTarget) {
+                        const fillerWords = [
+                            'secara', 'nyata', 'jelas', 'tepat', 'efektif', 'utama',
+                            'penting', 'terarah', 'konsisten', 'optimal', 'terukur', 'praktis'
+                        ];
+                        let words = result.replace(/[.,!?;:]+$/g, '').split(/\s+/).filter(Boolean);
 
-                    const reversedClauses = sentences.length > 1
-                        ? [...sentences].reverse().join(' ')
-                        : cleanBase.split(',').reverse().join(',').trim();
-                    v2 = swapSynonyms(reversedClauses, levelStep);
-
-                    if (pfState.category === 'formal') {
-                        v3 = `Dalam konteks ${pfState.style.toLowerCase()}, ${swapSynonyms(cleanBase.charAt(0).toLowerCase() + cleanBase.slice(1), 1)}`;
-                    } else {
-                        v3 = `Intinya nih, ${swapSynonyms(cleanBase.charAt(0).toLowerCase() + cleanBase.slice(1), 1)}`;
+                        if (words.length > targetCount) {
+                            words = words.slice(0, targetCount);
+                        } else if (isExact && words.length < targetCount) {
+                            let i = 0;
+                            while (words.length < targetCount) {
+                                words.push(fillerWords[(i + variantIdx) % fillerWords.length]);
+                                i++;
+                            }
+                        }
+                        return words.join(' ');
                     }
-                }
 
-                return [
-                    applyWordConstraint(v1),
-                    applyWordConstraint(v2),
-                    applyWordConstraint(v3)
-                ].join('\n===VARIASI===\n');
+                    if (pfState.lengthOption === 'Lebih Pendek') {
+                        const words = result.split(/\s+/).filter(Boolean);
+                        const shortLen = Math.max(5, Math.min(words.length, Math.floor(words.length * 0.65)));
+                        const trimmed = words.slice(0, shortLen).join(' ').replace(/[.,!?;:]+$/g, '');
+                        return `${trimmed}.`;
+                    }
+
+                    if (pfState.lengthOption === 'Lebih Panjang') {
+                        const extraClauses = [
+                            ' Hal ini turut mendorong penyesuaian strategi di berbagai lini.',
+                            ' Kondisi tersebut menuntut adaptasi yang berkelanjutan dan terukur.',
+                            ' Perubahan ini juga mempertegas pentingnya kesiapan sumber daya.'
+                        ];
+                        const baseClean = result.replace(/[.!?]+$/g, '');
+                        return `${baseClean}.${extraClauses[variantIdx % extraClauses.length]}`;
+                    }
+
+                    return result;
+                };
+
+                const translateLocally = (text, targetLang, variantIdx) => {
+                    const idToEnMap = [
+                        [/terima kasih atas kerja sama yang luar biasa/gi, ['Thank you for the outstanding collaboration', 'Many thanks for such great teamwork', 'I truly appreciate your remarkable partnership']],
+                        [/selama proyek ini berlangsung/gi, ['throughout this project', 'during the course of this project', 'over the duration of this project']],
+                        [/kami berharap kolaborasi strategis ini/gi, ['we hope this strategic collaboration', 'we look forward to seeing this strategic partnership', 'we trust this strategic cooperation']],
+                        [/dapat terus berlanjut di masa mendatang/gi, ['can continue moving forward', 'will keep growing in the future', 'can carry on into the future']],
+                        [/permisi,?\s*bolehkah saya bertanya/gi, ['Excuse me, may I ask', 'Pardon me, could I ask', 'Hi there, may I ask']],
+                        [/di mana stasiun kereta terdekat dari sini\??/gi, ['where the nearest train station is from here?', 'where I can find the closest train station?', 'how to get to the nearest train station from here?']],
+                        [/saya perlu mengejar jadwal keberangkatan/gi, ['I need to catch the departure schedule', 'I have to make it for the departure time', 'I need to catch my scheduled departure']],
+                        [/pukul tiga sore/gi, ['at three in the afternoon', 'at 3:00 PM', 'at three o\'clock in the afternoon']],
+                        [/perkembangan teknologi/gi, ['technological advancements', 'the growth of technology', 'developments in technology']],
+                        [/kecerdasan buatan/gi, ['artificial intelligence', 'AI', 'intelligent systems']],
+                        [/memberikan dampak yang sangat besar/gi, ['has a massive impact', 'brings a major influence', 'creates a profound effect']],
+                        [/saya/gi, ['I', 'I', 'I']],
+                        [/kamu|anda/gi, ['you', 'you', 'you']],
+                        [/dan/gi, ['and', 'as well as', 'plus']],
+                        [/atau/gi, ['or', 'or', 'alternatively']]
+                    ];
+
+                    const enToIdMap = [
+                        [/innovation distinguishes between a leader and a follower/gi, ['Inovasi membedakan pemimpin dan pengikut', 'Perbedaan pemimpin dan pengikut terletak pada inovasi', 'Inovasilah yang memisahkan sosok pemimpin dari pengikut']],
+                        [/especially in an era where/gi, ['terutama di era ketika', 'khususnya di masa ketika', 'apalagi di zaman saat']],
+                        [/digital transformation reshapes every industry/gi, ['transformasi digital mengubah wajah setiap industri', 'transformasi digital menata ulang seluruh sektor industri', 'perubahan digital membentuk ulang tiap industri']],
+                        [/technology/gi, ['teknologi', 'inovasi teknologi', 'sistem teknologi']],
+                        [/leader/gi, ['pemimpin', 'pemimpin', 'tokoh pemimpin']],
+                        [/follower/gi, ['pengikut', 'pengikut', 'pengekor']],
+                        [/and/gi, ['dan', 'serta', 'dan']]
+                    ];
+
+                    const nonLatinSamples = {
+                        'Jepang': {
+                            script: ['ご協力ありがとうございました。', '駅はどこにありますか？', '新しい技術が未来を変えます。'][variantIdx % 3],
+                            reading: ['Gōryoku arigatō gozaimashita.', 'Eki wa doko ni arimasu ka?', 'Atarashii gijutsu ga mirai o kaemasu.'][variantIdx % 3]
+                        },
+                        'Korea': {
+                            script: ['협력해 주셔서 정말 감사합니다.', '가장 가까운 지하철역이 어디인가요?', '기술 발전이 일상을 바꾸고 있습니다.'][variantIdx % 3],
+                            reading: ['Hyeomnyeokhae jusyeoseo jeongmal gamsahamnida.', 'Gajang gakkapun jihacheolyeogi eodiingayo?', 'Gisul baljeoni ilsangeul bakkugo itseumnida.'][variantIdx % 3]
+                        },
+                        'Arab': {
+                            script: ['شكراً جزيلاً على تعاونكم الرائع.', 'أين أقرب محطة قطار من هنا؟', 'التطور التقني يغير حياتنا اليومية.'][variantIdx % 3],
+                            reading: ['Shukran jazilan ala ta\'awunikum al-ra\'i.', 'Ayna aqrabu mahattat qitar min huna?', 'Al-tatawwur al-taqani yughayyiru hayatana al-yawmiyya.'][variantIdx % 3]
+                        },
+                        'Mandarin': {
+                            script: ['非常感谢您的鼎力合作。', '最近的火车站在哪里？', '科技发展正在改变我们的日常。'][variantIdx % 3],
+                            reading: ['Fēicháng gǎnxiè nín de dǐnglì hézuò.', 'Zuìjìn de huǒchēzhàn zài nǎlǐ?', 'Kējì fāzhǎn zhèngzài gǎibiàn wǒmen de rìcháng.'][variantIdx % 3]
+                        }
+                    };
+
+                    if (targetLang === 'Inggris') {
+                        let translated = text;
+                        let matchedAny = false;
+                        idToEnMap.forEach(([regex, choices]) => {
+                            if (regex.test(translated)) {
+                                matchedAny = true;
+                                translated = translated.replace(regex, choices[variantIdx % choices.length]);
+                            }
+                        });
+                        if (!matchedAny) {
+                            const prefixes = ['[EN] ', '[English Version] ', '[Translated • EN] '];
+                            translated = `${prefixes[variantIdx]}${transformLexicon(text, variantIdx)}`;
+                        }
+                        return translated;
+                    }
+
+                    if (targetLang === 'Indonesia') {
+                        let translated = text;
+                        let matchedAny = false;
+                        enToIdMap.forEach(([regex, choices]) => {
+                            if (regex.test(translated)) {
+                                matchedAny = true;
+                                translated = translated.replace(regex, choices[variantIdx % choices.length]);
+                            }
+                        });
+                        if (!matchedAny) {
+                            return transformLexicon(text, variantIdx);
+                        }
+                        return translated;
+                    }
+
+                    if (nonLatinSamples[targetLang]) {
+                        const sample = nonLatinSamples[targetLang];
+                        const includePron = document.getElementById('pf_includePronunciation')?.checked;
+                        const suffixPron = includePron ? `\n(${sample.reading})` : '';
+                        return `${sample.script}${suffixPron}`;
+                    }
+
+                    const langTagMap = {
+                        'Spanyol': ['[ES]', 'Versión en español:', 'Traducción al español:'],
+                        'Prancis': ['[FR]', 'Version française :', 'Traduction en français :'],
+                        'Jerman': ['[DE]', 'Deutsche Fassung:', 'Deutsche Übersetzung:'],
+                        'Belanda': ['[NL]', 'Nederlandse versie:', 'Vertaling in het Nederlands:'],
+                        'Jawa': ['[Basa Jawa]', 'Versi Basa Jawa:', 'Jarwan Basa Jawa:'],
+                        'Sunda': ['[Basa Sunda]', 'Versi Basa Sunda:', 'Tarjamahan Basa Sunda:']
+                    };
+                    const tags = langTagMap[targetLang] || [`[${targetLang}]`, `${targetLang}:`, `Versi ${targetLang}:`];
+                    return `${tags[variantIdx % tags.length]} ${transformLexicon(text, variantIdx)}`;
+                };
+
+                const variations = [0, 1, 2].map((vIdx) => {
+                    if (pfState.appMode === 'translate') {
+                        return translateLocally(cleanBase, pfState.targetLang, vIdx);
+                    }
+                    const rebuilt = rawSentences.map(s => restructureSentence(s, vIdx)).join(' ');
+                    return applyLengthAndWordRules(rebuilt, vIdx);
+                });
+
+                return variations.join('\n===VARIASI===\n');
             }
 
             async function handleProcess() {
                 const sourceText = inputTextEl.value.trim();
-                
+
                 if (!sourceText) {
                     pfToast('Silakan masukkan teks terlebih dahulu.', 'error');
                     inputTextEl.focus();
@@ -4536,8 +4781,8 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                         }
                     }
 
-                    const extraInstruction = customInstructionText 
-                        ? `- Instruksi Tambahan Pengguna (WAJIB DIPATUHI): "${customInstructionText}"` 
+                    const extraInstruction = customInstructionText
+                        ? `- Instruksi Tambahan Pengguna (WAJIB DIPATUHI): "${customInstructionText}"`
                         : '';
 
                     systemPrompt = `Anda adalah pakar bahasa dan editor profesional. Parafrasekan teks pengguna dalam BAHASA YANG SAMA dengan teks asli menjadi tepat 3 variasi berbeda.
@@ -4551,8 +4796,8 @@ ${extraInstruction}
 - LANGSUNG tulis 3 variasi hasil parafrase yang dipisahkan persis oleh baris baru berisi ===VARIASI=== tanpa judul, tanpa nomor urut (1., 2.), tanpa catatan jumlah kata, dan tanpa teks pembuka atau penutup apa pun.`;
                 } else {
                     const includePron = document.getElementById('pf_includePronunciation').checked;
-                    const pronInstruction = includePron 
-                        ? `Jika bahasa target menggunakan aksara non-Latin (Jepang, Korea, Arab, Mandarin), sertakan cara baca/pelafalan (Romaji/Romanisasi/Transliterasi/Pinyin) di dalam tanda kurung tepat di bawah tiap variasi.` 
+                    const pronInstruction = includePron
+                        ? `Jika bahasa target menggunakan aksara non-Latin (Jepang, Korea, Arab, Mandarin), sertakan cara baca/pelafalan (Romaji/Romanisasi/Transliterasi/Pinyin) di dalam tanda kurung tepat di bawah tiap variasi.`
                         : `Tulis hasil terjemahan langsung tanpa romanisasi.`;
 
                     systemPrompt = `Anda adalah penerjemah profesional multibahasa. Terjemahkan teks pengguna dari "${pfState.sourceLang}" ke bahasa "${pfState.targetLang}" dalam tepat 3 variasi berbeda.
@@ -4593,7 +4838,6 @@ Aturan:
                             const errData = await res.json().catch(() => ({}));
                             const errMsg = errData?.error?.message || `HTTP Error ${res.status}`;
 
-                            // Jika ditolak izin/akses layanan, langsung lemparkan agar ditangani fallback lokal tanpa buang waktu
                             if (res.status === 401 || res.status === 403 || isPermissionOrServiceDenied(errMsg)) {
                                 throw new Error(errMsg);
                             }
@@ -4630,12 +4874,10 @@ Aturan:
                             throw new Error("Respons AI kosong.");
                         }
                     } catch (serviceError) {
-                        // Tangani semua penolakan izin layanan ("Permission denied on the service") secara otomatis
                         fullText = generateLocalFallbackVariations(sourceText);
                         usedFallback = true;
                     }
 
-                    // Efek ketik bertahap agar tampilan streaming tetap mulus dan responsif
                     const stepSize = Math.max(8, Math.ceil(fullText.length / 25));
                     for (let pos = stepSize; pos < fullText.length; pos += stepSize) {
                         updateStreamingUI(fullText.slice(0, pos), false);
