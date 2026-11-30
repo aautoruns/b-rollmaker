@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Storyboard & B-Roll</title>
+    <title>Studio Storyboard & VocaCut AI</title>
     <!-- App Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%231A73E8'><path d='M448 32H64C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zM160 96l64 96H128L64 96h96zm128 0l64 96H256l-64-96h96zm128 0v32l-64 64h-32l64-96h32zM64 416V224h384v192H64z'/></svg>">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Lucide Icons CDN (untuk VocaCut AI) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Google Fonts Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +19,8 @@
     <!-- Html2Canvas & JsPDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- lamejs CDN untuk encoding MP3 asli di sisi klien -->
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -93,6 +97,40 @@
         .block-white { background-color: rgba(255, 255, 255, 0.08); border-left: 4px solid #FFFFFF; }
         .block-aroll { background-color: rgba(0, 0, 0, 0.03); border-left: 4px solid #4B5563; }
 
+        /* Range Slider Styling untuk VocaCut AI */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 9999px;
+            background: #1e293b;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #34d399;
+            margin-top: -5px;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Hilangkan spinner default pada input number/text waktu */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
@@ -100,35 +138,41 @@
         ::-webkit-scrollbar-thumb:hover { background: #64748B; }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-[#141518] text-slate-800 dark:text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200">
+<body class="bg-slate-100 dark:bg-[#141518] text-slate-800 dark:text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200 overflow-x-hidden">
 
-    <header class="border-b border-slate-200 dark:border-[#2E3137] bg-white/90 dark:bg-[#1A1C20]/90 backdrop-blur-md sticky top-0 z-40 px-3 sm:px-6 lg:px-8 py-2.5 shadow-sm">
+    <!-- Unified Master Header -->
+    <header class="border-b border-slate-200 dark:border-[#2E3137] bg-white/95 dark:bg-[#1A1C20]/95 backdrop-blur-md sticky top-0 z-40 px-3 sm:px-6 lg:px-8 py-2.5 shadow-sm">
         <div class="max-w-[1850px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-3">
             
-            <div class="flex items-center justify-between w-full xl:w-auto gap-3">
+            <!-- Brand & Master Studio Switcher -->
+            <div class="flex flex-wrap items-center justify-between w-full xl:w-auto gap-3">
                 <div class="flex items-center space-x-3 shrink-0">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0">
-                        <i class="fa-solid fa-clapperboard text-white text-lg sm:text-xl"></i>
+                    <div id="brandLogoBox" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0 transition-colors">
+                        <i id="brandLogoIcon" class="fa-solid fa-clapperboard text-white text-lg sm:text-xl"></i>
                     </div>
                     <div>
                         <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5 leading-tight">
-                            Studio Storyboard & B-Roll 🎬
+                            Studio Storyboard <span class="text-blue-500">&</span> <span class="text-emerald-400">VocaCut AI</span>
                         </h1>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Auto-Highlight B-Roll & Direct Color Editor ✨</p>
+                        <p id="brandSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Auto-Highlight B-Roll & Smart Intonation VO Cutter ✨</p>
                     </div>
                 </div>
 
-                <div class="flex xl:hidden items-center gap-1.5 bg-slate-200/70 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] rounded-xl p-1 text-xs">
-                    <div class="px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">
-                        B: <strong id="metricBRollMobile">0%</strong>
-                    </div>
-                    <div class="px-2 py-0.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-[11px]">
-                        <i class="fa-solid fa-clock text-[10px]"></i> <strong id="metricDurationMobile">0s</strong>
-                    </div>
+                <!-- Master Workspace Switcher (Storyboard B-Roll vs VocaCut AI) -->
+                <div class="flex items-center gap-1 bg-slate-200/80 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] p-1 rounded-xl shadow-inner">
+                    <button id="appSwitchStoryboard" onclick="switchMasterStudio('storyboard')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white shadow transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-clapperboard"></i>
+                        <span>Storyboard B-Roll 🎬</span>
+                    </button>
+                    <button id="appSwitchVocacut" onclick="switchMasterStudio('vocacut')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-wave-square text-emerald-400"></i>
+                        <span>VocaCut AI (VO Cutter) 🎙️</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="hidden xl:flex items-center gap-2 bg-slate-200/70 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] rounded-xl p-1 text-xs font-medium">
+            <!-- Storyboard Specific Header Metrics -->
+            <div id="storyboardHeaderMetrics" class="hidden xl:flex items-center gap-2 bg-slate-200/70 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] rounded-xl p-1 text-xs font-medium">
                 <div class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono flex items-center gap-1.5 text-xs">
                     <i class="fa-solid fa-film"></i>
                     <span>B-Roll: <strong id="metricBRoll">0% (0)</strong></span>
@@ -143,54 +187,76 @@
                 </div>
             </div>
 
+            <!-- Right Global Controls -->
             <div class="flex items-center justify-between sm:justify-end gap-2 w-full xl:w-auto overflow-x-auto pb-1 xl:pb-0 scrollbar-none">
-                <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-[#141518] p-1 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
-                    <button onclick="exportLocalProject()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5" title="Unduh File Proyek JSON">
-                        <i class="fa-solid fa-download text-emerald-500"></i>
-                        <span class="hidden sm:inline">Export</span>
-                    </button>
-                    
-                    <button onclick="triggerLocalImport()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-import text-amber-500"></i>
-                        <span class="hidden sm:inline">Import</span>
-                    </button>
-                    <input type="file" id="localFileInput" accept=".json" onchange="importLocalProject(event)" class="hidden">
-
-                    <button onclick="openHistoryModal()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-clock-rotate-left text-amber-500"></i>
-                        <span class="hidden md:inline">History</span>
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-[#141518] p-1 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
-                    <div class="flex items-center p-0.5 bg-slate-300/50 dark:bg-slate-800 rounded-lg">
-                        <button id="themeBtnLight" onclick="setThemeMode('light')" class="px-2 py-0.5 text-xs font-bold rounded-lg transition flex items-center gap-1">
-                            <i class="fa-solid fa-sun text-amber-500"></i>
+                
+                <!-- Controls Khusus Storyboard -->
+                <div id="storyboardHeaderActions" class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-[#141518] p-1 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
+                        <button onclick="exportLocalProject()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5" title="Unduh File Proyek JSON">
+                            <i class="fa-solid fa-download text-emerald-500"></i>
+                            <span class="hidden sm:inline">Export</span>
                         </button>
-                        <button id="themeBtnDark" onclick="setThemeMode('dark')" class="px-2 py-0.5 text-xs font-bold rounded-lg transition flex items-center gap-1">
-                            <i class="fa-solid fa-moon text-blue-400"></i>
+                        
+                        <button onclick="triggerLocalImport()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-import text-amber-500"></i>
+                            <span class="hidden sm:inline">Import</span>
+                        </button>
+                        <input type="file" id="localFileInput" accept=".json" onchange="importLocalProject(event)" class="hidden">
+
+                        <button onclick="openHistoryModal()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-clock-rotate-left text-amber-500"></i>
+                            <span class="hidden md:inline">History</span>
                         </button>
                     </div>
 
-                    <button onclick="openTeleprompter()" class="px-2.5 py-1 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                    <button onclick="openTeleprompter()" class="px-2.5 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition flex items-center gap-1.5 shadow-sm shrink-0">
                         <i class="fa-solid fa-circle-play text-amber-400"></i> <span>Prompter 📺</span>
+                    </button>
+
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="loadSampleArticle()" class="px-2.5 py-1.5 text-xs font-semibold bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-xl transition flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-folder-open text-blue-500"></i> <span class="hidden sm:inline">Contoh</span>
+                        </button>
+                        
+                        <button onclick="resetAll()" class="px-2.5 py-1.5 text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl border border-red-500/20 transition flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Khusus VocaCut AI -->
+                <div id="vocacutHeaderActions" class="hidden items-center gap-2 shrink-0">
+                    <button id="btn-load-demo-top" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        <span>Muat Contoh VO Demo</span>
+                    </button>
+
+                    <label for="audio-file-input" class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition shadow-lg shadow-emerald-500/20 flex items-center gap-1.5">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 stroke-[2.3]"></i>
+                        <span>Unggah VO</span>
+                    </label>
+                    <input id="audio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="hidden" />
+                </div>
+
+                <!-- Theme Toggle (Selalu Tampil) -->
+                <div class="flex items-center p-0.5 bg-slate-200 dark:bg-slate-800 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
+                    <button id="themeBtnLight" onclick="setThemeMode('light')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1">
+                        <i class="fa-solid fa-sun text-amber-500"></i>
+                    </button>
+                    <button id="themeBtnDark" onclick="setThemeMode('dark')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1">
+                        <i class="fa-solid fa-moon text-blue-400"></i>
                     </button>
                 </div>
 
-                <div class="flex items-center gap-1 shrink-0">
-                    <button onclick="loadSampleArticle()" class="px-2.5 py-1 text-xs font-semibold bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-xl transition flex items-center gap-1 shadow-sm">
-                        <i class="fa-solid fa-folder-open text-blue-500"></i> <span class="hidden sm:inline">Contoh</span>
-                    </button>
-                    
-                    <button onclick="resetAll()" class="px-2.5 py-1 text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl border border-red-500/20 transition flex items-center gap-1">
-                        <i class="fa-solid fa-rotate-right"></i>
-                    </button>
-                </div>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 max-w-[1850px] mx-auto w-full">
+    <!-- =========================================================================
+         WORKSPACE 1: STUDIO STORYBOARD & B-ROLL
+    ========================================================================== -->
+    <main id="storyboardMainWorkspace" class="flex-1 p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 max-w-[1850px] mx-auto w-full">
 
         <!-- Left Controls & Palette Panel -->
         <section class="lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto pr-0.5">
@@ -495,7 +561,191 @@
         </section>
     </main>
 
-    <!-- Floating Cursor Color Picker Popover -->
+    <!-- =========================================================================
+         WORKSPACE 2: VOCACUT AI — FREE & SMART INTONATION VO CUTTER
+    ========================================================================== -->
+    <main id="vocacutMainWorkspace" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-col gap-6">
+
+        <!-- Dropzone Awal -->
+        <section id="dropzone-section" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-800 hover:border-emerald-500/50 bg-white dark:bg-slate-900/50 p-8 sm:p-12 text-center transition-all duration-200 flex flex-col items-center justify-center gap-4 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-emerald-500 dark:text-emerald-400 shadow-inner">
+                <i data-lucide="mic" class="w-8 h-8"></i>
+            </div>
+            <div class="max-w-xl space-y-1.5">
+                <h2 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">Tarik & Lepas File Rekaman Voice Over di Sini</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Potong bagian tengah atau rentang bebas mana pun (<span class="text-slate-800 dark:text-slate-200 font-medium">MP3, WAV, M4A, OGG</span>). Sistem tetap memetakan kurva nada bicara dan titik berhenti (<span class="text-emerald-500 dark:text-emerald-400 font-bold">.</span>) sebagai panduan visual agar akhir potongan tetap alami.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <label for="audio-file-input" class="cursor-pointer px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
+                    Pilih File Audio dari Perangkat
+                </label>
+                <button id="btn-load-demo-hero" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 font-medium text-sm border border-slate-300 dark:border-slate-700 transition flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>Muat Contoh VO Demo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Studio Editor Workspace -->
+        <div id="studio-workspace" class="hidden flex-col gap-5">
+
+            <!-- Bar Atas: Info File, Legenda Panduan Intonasi & Sakelar Smart Snap -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-sm">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0">
+                        <i data-lucide="file-audio" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h3 id="audio-filename" class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white truncate">Contoh_VO_Narasi.mp3</h3>
+                            <span id="badge-mode-status" class="px-2 py-0.5 rounded-md text-xs font-mono bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 shrink-0">
+                                Mode Potong Bebas
+                            </span>
+                        </div>
+                        <p id="audio-meta" class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">Durasi: 00:14.20 • 44.1 kHz</p>
+                    </div>
+                </div>
+
+                <!-- Legenda Visual & Toggle Smart Snap Titik (.) -->
+                <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                    <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-950/70 px-3 py-1.5 rounded-lg border border-amber-500/30">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+                        <span class="text-amber-700 dark:text-amber-300 font-semibold">Tengah VO (50%)</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-950/70 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-800">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                        <span class="text-slate-800 dark:text-slate-200 font-medium">Titik (.)</span>
+                        <span class="text-slate-500 hidden sm:inline">Nada berhenti</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-950/70 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-800">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400/75"></span>
+                        <span class="text-slate-700 dark:text-slate-300">Koma (,)</span>
+                        <span class="text-slate-500 hidden sm:inline">Nada menggantung</span>
+                    </div>
+
+                    <!-- Toggle Smart Snap Titik (.) -->
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-slate-100 dark:bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700/80 hover:border-emerald-500/40 transition" title="Aktifkan jika ingin handle otomatis menempel ke titik intonasi berhenti (.) terdekat">
+                        <input id="toggle-smart-snap" type="checkbox" class="sr-only peer" />
+                        <div class="w-9 h-5 bg-slate-400 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-emerald-500"></div>
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-300" id="smart-snap-label">Smart Snap Titik (.): MATI (Bebas)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Panel Waveform Timeline Interaktif -->
+            <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 sm:p-5 flex flex-col gap-4 shadow-xl">
+                <!-- Toolbar Atas Waveform -->
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <button id="btn-cut-mid-period" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/40 font-semibold transition flex items-center gap-1.5 shadow-sm" title="Atur potongan dari awal hingga titik akhir kalimat (.) yang paling dekat dengan tengah-tengah VO">
+                            <i data-lucide="crosshair" class="w-3.5 h-3.5 text-amber-500 dark:text-amber-400"></i>
+                            <span>Potong ke Tengah (Otomatis Titik .)</span>
+                        </button>
+                        <button id="btn-set-out-mid-exact" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-amber-700 dark:text-amber-200 border border-slate-300 dark:border-slate-700 font-medium transition flex items-center gap-1" title="Pindahkan handle OUT tepat ke garis tengah 50% VO">
+                            <i data-lucide="split-square-horizontal" class="w-3.5 h-3.5 text-amber-500 dark:text-amber-400"></i>
+                            <span>Set Out = Tengah Persis</span>
+                        </button>
+                        <button id="btn-remove-mid-zone" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/30 font-medium transition flex items-center gap-1" title="Blok area sekitar tengah VO dan aktifkan mode Buang Tengah & Sambung">
+                            <i data-lucide="scissors" class="w-3.5 h-3.5 text-rose-500 dark:text-rose-400"></i>
+                            <span>Hapus Tengah (Split & Gabung)</span>
+                        </button>
+                        <button id="btn-set-in-playhead" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-cyan-700 dark:text-cyan-300 border border-slate-300 dark:border-slate-700 font-medium transition flex items-center gap-1">
+                            <i data-lucide="arrow-right-to-line" class="w-3.5 h-3.5"></i>
+                            <span>Set IN Playhead</span>
+                        </button>
+                        <button id="btn-set-out-playhead" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-300 border border-slate-300 dark:border-slate-700 font-medium transition flex items-center gap-1">
+                            <i data-lucide="arrow-left-to-line" class="w-3.5 h-3.5"></i>
+                            <span>Set OUT Playhead</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs bg-slate-100 dark:bg-slate-950/80 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-800 self-start xl:self-auto">
+                        <span class="text-amber-600 dark:text-amber-300">Tengah (50%): <strong id="time-midpoint" class="text-amber-600 dark:text-amber-400">00:00.00</strong></span>
+                        <span class="text-slate-400 dark:text-slate-700">|</span>
+                        <span class="text-slate-600 dark:text-slate-400">Playhead: <strong id="time-playhead" class="text-slate-900 dark:text-white">00:00.00</strong></span>
+                        <span class="text-slate-400 dark:text-slate-700">|</span>
+                        <span class="text-slate-600 dark:text-slate-400">Seleksi: <strong id="time-selection-dur" class="text-emerald-600 dark:text-emerald-400">00:00.00</strong></span>
+                    </div>
+                </div>
+
+                <!-- Canvas Waveform Responsif (Selalu Dark Contrast Studio) -->
+                <div id="waveform-container" class="relative w-full h-64 sm:h-72 rounded-xl bg-slate-950 border border-slate-800/90 overflow-hidden select-none cursor-text">
+                    <canvas id="waveform-canvas" class="block w-full h-full"></canvas>
+
+                    <!-- Indikator Status Intonasi pada Titik OUT -->
+                    <div id="out-intonation-badge" class="absolute top-3 right-3 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/90 backdrop-blur border border-slate-700 text-xs shadow-lg transition-all duration-200">
+                        <span id="out-badge-dot" class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        <span id="out-badge-text" class="font-medium text-slate-200">Posisi OUT Bebas</span>
+                    </div>
+
+                    <!-- Banner Info Titik (.) Terdekat dari Tengah VO -->
+                    <div id="mid-nearest-banner" class="absolute bottom-2.5 right-3 pointer-events-none hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900/90 backdrop-blur border border-amber-500/35 text-[11px] shadow-md">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="mid-nearest-text" class="text-slate-200">Titik (.) terdekat tengah: -</span>
+                    </div>
+                </div>
+
+                <!-- Kontrol Pemutaran & Input Waktu Presisi -->
+                <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4 pt-1">
+                    <!-- Grup Tombol Transport Audio -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button id="btn-play-pause" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm transition flex items-center justify-center gap-2 min-w-[125px]">
+                            <i id="icon-play" data-lucide="play" class="w-4 h-4 fill-current"></i>
+                            <i id="icon-pause" data-lucide="pause" class="w-4 h-4 fill-current hidden"></i>
+                            <span id="label-play-pause">Putar Semua</span>
+                        </button>
+
+                        <button id="btn-play-selection" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20">
+                            <i data-lucide="scissors" class="w-4 h-4 stroke-[2.2]"></i>
+                            <span>Putar Hasil Potongan</span>
+                        </button>
+
+                        <button id="btn-preview-3s" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 font-semibold text-sm transition flex items-center justify-center gap-2" title="Putar 3 detik terakhir sebelum titik akhir potongan untuk mengecek intonasi berhenti">
+                            <i data-lucide="history" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                            <span>Preview 3 Detik Terakhir</span>
+                        </button>
+
+                        <button id="btn-stop" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition" title="Stop & Kembali ke Awal">
+                            <i data-lucide="square" class="w-4 h-4 fill-current"></i>
+                        </button>
+                    </div>
+
+                    <!-- Input Waktu Manual Presisi (Start IN & End OUT) -->
+                    <div class="flex flex-wrap items-center gap-3 bg-slate-100 dark:bg-slate-950/70 p-2 rounded-xl border border-slate-300 dark:border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <label for="input-start-time" class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">IN (Detik):</label>
+                            <input id="input-start-time" type="number" step="0.01" min="0" value="0.00" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400" />
+                        </div>
+                        <span class="text-slate-500">→</span>
+                        <div class="flex items-center gap-2">
+                            <label for="input-end-time" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">OUT (Detik):</label>
+                            <input id="input-end-time" type="number" step="0.01" min="0" value="5.00" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-400" />
+                        </div>
+
+                        <div class="h-5 w-px bg-slate-300 dark:bg-slate-800 hidden sm:block"></div>
+
+                        <!-- Kontrol Ekspor MP3 Ringkas -->
+                        <div class="flex items-center gap-2">
+                            <select id="select-bitrate" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-400" title="Pilih kualitas bitrate MP3">
+                                <option value="128">128 kbps</option>
+                                <option value="192" selected>192 kbps</option>
+                                <option value="320">320 kbps</option>
+                            </select>
+
+                            <button id="btn-export-mp3" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <i data-lucide="download" class="w-4 h-4 stroke-[2.4]"></i>
+                                <span id="btn-export-label">Ekspor MP3</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Floating Cursor Color Picker Popover (Storyboard) -->
     <div id="inlineColorPickerPopover" class="fixed z-50 hidden bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] rounded-2xl p-3 shadow-2xl space-y-2 w-64 font-sans text-xs transition-opacity duration-150">
         <div class="flex items-center justify-between border-b border-slate-200 dark:border-[#2E3137] pb-1.5 text-[11px] font-bold text-slate-800 dark:text-slate-300">
             <span id="popoverHeaderTitle">Ubah Warna Highlight:</span>
@@ -511,7 +761,7 @@
         </div>
     </div>
 
-    <!-- Teleprompter Modal -->
+    <!-- Teleprompter Modal (Storyboard) -->
     <div id="teleprompterModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex flex-col justify-between p-6">
         <div class="flex items-center justify-between border-b border-slate-800 pb-4">
             <div class="flex items-center gap-2">
@@ -542,7 +792,71 @@
     </div>
 
     <script>
-        // GLOBAL UTILITIES & INITIAL WINDOW BINDINGS
+        /**
+         * ============================================================================
+         * 1. MASTER STUDIO SWITCHER & GLOBAL UTILITIES
+         * ============================================================================
+         */
+        let currentMasterStudio = 'storyboard';
+
+        window.switchMasterStudio = function(studioName) {
+            currentMasterStudio = studioName;
+            const sbWorkspace = document.getElementById('storyboardMainWorkspace');
+            const vcWorkspace = document.getElementById('vocacutMainWorkspace');
+            
+            const sbBtn = document.getElementById('appSwitchStoryboard');
+            const vcBtn = document.getElementById('appSwitchVocacut');
+
+            const sbHeaderMetrics = document.getElementById('storyboardHeaderMetrics');
+            const sbHeaderActions = document.getElementById('storyboardHeaderActions');
+            const vcHeaderActions = document.getElementById('vocacutHeaderActions');
+
+            const brandLogoBox = document.getElementById('brandLogoBox');
+            const brandLogoIcon = document.getElementById('brandLogoIcon');
+
+            if (studioName === 'storyboard') {
+                sbWorkspace?.classList.remove('hidden');
+                vcWorkspace?.classList.add('hidden');
+                vcWorkspace?.classList.remove('flex');
+
+                if (sbBtn) sbBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white shadow transition flex items-center gap-1.5";
+                if (vcBtn) vcBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5";
+
+                sbHeaderMetrics?.classList.add('xl:flex');
+                sbHeaderActions?.classList.remove('hidden');
+                vcHeaderActions?.classList.add('hidden');
+                vcHeaderActions?.classList.remove('flex');
+
+                if (brandLogoBox) brandLogoBox.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0 transition-colors";
+                if (brandLogoIcon) brandLogoIcon.className = "fa-solid fa-clapperboard text-white text-lg sm:text-xl";
+            } else {
+                sbWorkspace?.classList.add('hidden');
+                vcWorkspace?.classList.remove('hidden');
+                vcWorkspace?.classList.add('flex');
+
+                if (vcBtn) vcBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-500 text-slate-950 shadow transition flex items-center gap-1.5";
+                if (sbBtn) sbBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5";
+
+                sbHeaderMetrics?.classList.remove('xl:flex');
+                sbHeaderActions?.classList.add('hidden');
+                vcHeaderActions?.classList.remove('hidden');
+                vcHeaderActions?.classList.add('flex');
+
+                if (brandLogoBox) brandLogoBox.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/30 shrink-0 transition-colors";
+                if (brandLogoIcon) brandLogoIcon.className = "fa-solid fa-wave-square text-slate-950 text-lg sm:text-xl";
+
+                // Render ulang canvas VocaCut saat berpindah tab jika audio sudah dimuat
+                if (window.vocacutState && window.vocacutState.audioBuffer) {
+                    setTimeout(() => {
+                        if (typeof window.resizeAndDrawVocacutCanvas === 'function') {
+                            window.resizeAndDrawVocacutCanvas();
+                        }
+                    }, 30);
+                }
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        };
+
         window.showToast = function(msg, icon = "fa-circle-info", colorClass = "text-blue-400") {
             const toast = document.getElementById('toastNotification');
             const toastMsg = document.getElementById('toastMessage');
@@ -553,9 +867,10 @@
             toastIcon.className = `fa-solid ${icon} ${colorClass}`;
             toast.classList.remove('hidden');
 
-            setTimeout(() => {
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
                 toast.classList.add('hidden');
-            }, 2800);
+            }, 3200);
         };
 
         window.escapeHtml = function(str) {
@@ -569,16 +884,21 @@
 
             if (mode === 'light') {
                 document.documentElement.classList.remove('dark');
-                if (lightBtn) lightBtn.className = "px-2 py-0.5 text-xs font-bold rounded-lg transition flex items-center gap-1 bg-white text-slate-800 shadow";
-                if (darkBtn) darkBtn.className = "px-2 py-0.5 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-500 hover:text-slate-800";
+                if (lightBtn) lightBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 bg-white text-slate-800 shadow";
+                if (darkBtn) darkBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-500 hover:text-slate-800";
             } else {
                 document.documentElement.classList.add('dark');
-                if (lightBtn) lightBtn.className = "px-2 py-0.5 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-400 hover:text-slate-200";
-                if (darkBtn) darkBtn.className = "px-2 py-0.5 text-xs font-bold rounded-lg transition flex items-center gap-1 bg-blue-600 text-white shadow";
+                if (lightBtn) lightBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-400 hover:text-slate-200";
+                if (darkBtn) darkBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 bg-blue-600 text-white shadow";
             }
             try { localStorage.setItem('studio_theme_mode', mode); } catch(e) {}
         };
 
+        /**
+         * ============================================================================
+         * 2. MODULE A: STUDIO STORYBOARD & B-ROLL
+         * ============================================================================
+         */
         window.updateDisplayTitle = function() {
             const val = document.getElementById('articleTitleInput')?.value || '';
             const writer = document.getElementById('writerSelect')?.value || '';
@@ -607,7 +927,6 @@
             window.showToast(`Penulis "${writer}" berhasil dicopas ke clipboard! 📋`, "fa-copy", "text-emerald-500");
         };
 
-        // CATEGORIES DEFINITIONS
         const CATEGORIES = {
             ORANGE: { id: 'ORANGE', code: 'Eksplanasi/Berita', name: 'Oranye (Paten)', colorClass: 'hl-orange', blockClass: 'block-orange', badgeBg: 'bg-orange-500/20 text-orange-600 dark:text-orange-400 border border-orange-500/30' },
             BROWN: { id: 'BROWN', code: 'Formasi / Taktik Bola', name: 'Cokelat', colorClass: 'hl-brown', blockClass: 'block-brown', badgeBg: 'bg-amber-700/20 text-amber-700 dark:text-amber-400 border border-amber-700/30' },
@@ -626,7 +945,7 @@
         };
 
         const OPTIONAL_COLOR_KEYS = ['RED', 'BROWN', 'LIGHTGREEN', 'GREEN', 'CYAN', 'BLUE', 'PURPLE', 'PINK', 'BLACK', 'WHITE'];
-        // APP STATE
+
         let parsedSentences = [];
         let articleFormat = 'prose';
         let historyLogs = [];
@@ -634,7 +953,6 @@
         let teleprompterInterval = null;
         let customLimits = {};
 
-        // BIND CUSTOM SELECTION COLOR FUNCTION EARLY TO PREVENT REFERENCEERRORS
         window.applyCustomSelectionColor = function(catKey) {
             const selection = window.getSelection();
             if ((!selection || selection.isCollapsed) && !window.activeSelectedTextSnippet) {
@@ -668,7 +986,6 @@
                 return el && el.checked;
             }).length;
 
-            // Strict limit: Maximum 4 total colors active (Oranye + A-Roll + Yellow/Gray + Max 1 optional)
             if (checkedCount > 1) {
                 changedEl.checked = false;
                 window.showToast("Maksimal 4 warna total! (Oranye + A-Roll + Kuning/Abu + 1 warna opsional) 🛑", "fa-triangle-exclamation", "text-amber-500");
@@ -698,7 +1015,6 @@
                 return;
             }
 
-            // Map existing clause colors by text content to preserve user edits
             const existingColorMap = new Map();
             parsedSentences.forEach(shot => {
                 if (shot.text && shot.category) {
@@ -726,17 +1042,11 @@
 
             let maxGray = customLimits.GRAY !== undefined && customLimits.GRAY !== null ? customLimits.GRAY : 999;
 
-            // Get user selected optional colors
             let activeOptional = OPTIONAL_COLOR_KEYS.filter(k => {
                 const el = document.getElementById(`chk_color_${k}`);
                 return el && el.checked;
             });
 
-            // STRICT 4-COLOR PALETTE FORMULA:
-            // Color 1: ORANGE (Mandatory / Wajib Ada)
-            // Color 2: A_ROLL (~40% ratio)
-            // Color 3: YELLOW or GRAY (Accent figures / data)
-            // Color 4: 1 Selected/Contextual Optional Color (Red, Cyan, Green, Blue, etc.)
             let optionalColorKey = activeOptional.length > 0 ? activeOptional[0] : null;
 
             if (!optionalColorKey) {
@@ -752,7 +1062,7 @@
                 } else if (fullLower.includes('sejarah') || fullLower.includes('nostalgia') || fullLower.includes('dulu')) {
                     optionalColorKey = 'LIGHTGREEN';
                 } else {
-                    optionalColorKey = 'RED'; // Dynamic 4th color
+                    optionalColorKey = 'RED';
                 }
             }
 
@@ -819,13 +1129,11 @@
             }
 
             const yellowIndexSet = new Set(candidateYellowIndices);
-
             let grayCount = 0;
 
             parsedSentences = rawClauseList.map((clause, idx) => {
                 const trimmedText = clause.text.trim();
                 
-                // PRESERVE PREVIOUS USER COLOR REVISIONS
                 if (existingColorMap.has(trimmedText)) {
                     const preserved = existingColorMap.get(trimmedText);
                     return {
@@ -841,8 +1149,6 @@
 
                 let assignedCat = CATEGORIES.ORANGE;
                 const textLower = clause.text.toLowerCase();
-
-                // A-Roll Slot (~40% ratio)
                 const isARollSlot = (idx % 5 === 1 || idx % 5 === 3);
 
                 if (yellowIndexSet.has(idx)) {
@@ -853,10 +1159,8 @@
                     assignedCat = CATEGORIES.GRAY;
                     grayCount++;
                 } else if (optionalColorKey && CATEGORIES[optionalColorKey] && (idx % 2 === 0)) {
-                    // Distribute the 4th color alongside Orange
                     assignedCat = CATEGORIES[optionalColorKey];
                 } else {
-                    // Default mandatory base color
                     assignedCat = CATEGORIES.ORANGE;
                 }
 
@@ -917,8 +1221,6 @@
                 if (document.getElementById('metricBRoll')) document.getElementById('metricBRoll').textContent = "0% (0)";
                 if (document.getElementById('metricARoll')) document.getElementById('metricARoll').textContent = "0% (0)";
                 if (document.getElementById('metricDuration')) document.getElementById('metricDuration').textContent = "0s";
-                if (document.getElementById('metricBRollMobile')) document.getElementById('metricBRollMobile').textContent = "0%";
-                if (document.getElementById('metricDurationMobile')) document.getElementById('metricDurationMobile').textContent = "0s";
                 return;
             }
 
@@ -933,8 +1235,6 @@
             if (document.getElementById('metricBRoll')) document.getElementById('metricBRoll').textContent = `${bRollPct}% (${bRollCount})`;
             if (document.getElementById('metricARoll')) document.getElementById('metricARoll').textContent = `${aRollPct}% (${aRollCount})`;
             if (document.getElementById('metricDuration')) document.getElementById('metricDuration').textContent = `${durationSec}s`;
-            if (document.getElementById('metricBRollMobile')) document.getElementById('metricBRollMobile').textContent = `${bRollPct}%`;
-            if (document.getElementById('metricDurationMobile')) document.getElementById('metricDurationMobile').textContent = `${durationSec}s`;
         }
 
         function positionPopoverNearEvent(e) {
@@ -967,16 +1267,12 @@
             if (left + popoverWidth > window.innerWidth - 12) {
                 left = clientX - popoverWidth - 12;
             }
-            if (left < 12) {
-                left = 12;
-            }
+            if (left < 12) left = 12;
 
             if (top + popoverHeight > window.innerHeight - 12) {
                 top = window.innerHeight - popoverHeight - 12;
             }
-            if (top < 12) {
-                top = 12;
-            }
+            if (top < 12) top = 12;
 
             popover.style.position = 'fixed';
             popover.style.left = `${left}px`;
@@ -1065,17 +1361,14 @@
                 return;
             }
 
-            // Remove target clause/text from input area
             const input = document.getElementById('articleInput');
             if (input && input.value) {
                 let updatedVal = input.value.replace(targetText, '').replace(/\s+/g, ' ').trim();
                 input.value = updatedVal;
             }
 
-            // Remove shot directly from parsedSentences
             if (activeInlineShotIdx !== null) {
                 parsedSentences.splice(activeInlineShotIdx, 1);
-                // Re-index shot IDs
                 parsedSentences.forEach((s, i) => s.id = i + 1);
             } else {
                 parsedSentences = parsedSentences.filter(s => !s.text.includes(targetText));
@@ -1285,7 +1578,6 @@
             }
 
             const resumeText = selectedSentences.join(' ');
-
             if (wordBadge) wordBadge.textContent = `${totalWords} / 100 Kata`;
 
             container.innerHTML = `
@@ -1626,7 +1918,6 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                     const writerSelect = document.getElementById('writerSelect');
                     if (writerSelect) {
                         const importedWriter = data.writer || data.author || data.penulis || '';
-                        // Pastikan opsi tersedia di dropdown, tambahkan jika inisial kustom
                         if (importedWriter && !Array.from(writerSelect.options).some(opt => opt.value === importedWriter)) {
                             const newOpt = document.createElement('option');
                             newOpt.value = importedWriter;
@@ -1672,7 +1963,6 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
             }
         });
 
-        // Global function assignments
         window.handleCustomTextSelection = handleCustomTextSelection;
         window.openCustomSelectionColorPicker = openCustomSelectionColorPicker;
         window.applyCustomSelectionColor = applyCustomSelectionColor;
@@ -1709,6 +1999,1324 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
         window.importLocalProject = importLocalProject;
         window.handleColorCheckboxChange = handleColorCheckboxChange;
 
+
+        /**
+         * ============================================================================
+         * 3. MODULE B: VOCACUT AI — FREE & SMART INTONATION VO CUTTER (ISOLATED IIFE)
+         * ============================================================================
+         */
+        (function initVocaCutModule() {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            const state = {
+                audioCtx: null,
+                audioBuffer: null,
+                fileName: 'Rekaman_VO',
+                waveformPeaks: [],
+                pitchContour: [],
+                rmsContour: [],
+                markers: [],
+                midpointTime: 0,
+                midNearestPeriod: null,
+                startTime: 0,
+                endTime: 5,
+                smartSnap: false,
+                cutOperation: 'keep',
+                microFadeMs: 40,
+                bitrate: 192,
+                draggingHandle: null,
+                isPlaying: false,
+                playMode: 'full',
+                playStartTime: 0,
+                playOffset: 0,
+                playEndLimit: null,
+                activeSourceNode: null,
+                animationFrameId: null,
+            };
+
+            window.vocacutState = state;
+
+            const dom = {
+                dropzone: document.getElementById('dropzone-section'),
+                workspace: document.getElementById('studio-workspace'),
+                fileInput: document.getElementById('audio-file-input'),
+                btnDemoTop: document.getElementById('btn-load-demo-top'),
+                btnDemoHero: document.getElementById('btn-load-demo-hero'),
+                audioFilename: document.getElementById('audio-filename'),
+                audioMeta: document.getElementById('audio-meta'),
+                badgeModeStatus: document.getElementById('badge-mode-status'),
+                toggleSmartSnap: document.getElementById('toggle-smart-snap'),
+                smartSnapLabel: document.getElementById('smart-snap-label'),
+                waveformContainer: document.getElementById('waveform-container'),
+                canvas: document.getElementById('waveform-canvas'),
+                outIntonationBadge: document.getElementById('out-intonation-badge'),
+                outBadgeDot: document.getElementById('out-badge-dot'),
+                outBadgeText: document.getElementById('out-badge-text'),
+                midNearestBanner: document.getElementById('mid-nearest-banner'),
+                midNearestText: document.getElementById('mid-nearest-text'),
+                timeMidpoint: document.getElementById('time-midpoint'),
+                timePlayhead: document.getElementById('time-playhead'),
+                timeSelectionDur: document.getElementById('time-selection-dur'),
+                btnCutMidPeriod: document.getElementById('btn-cut-mid-period'),
+                btnSetOutMidExact: document.getElementById('btn-set-out-mid-exact'),
+                btnRemoveMidZone: document.getElementById('btn-remove-mid-zone'),
+                btnSetInPlayhead: document.getElementById('btn-set-in-playhead'),
+                btnSetOutPlayhead: document.getElementById('btn-set-out-playhead'),
+                btnPlayPause: document.getElementById('btn-play-pause'),
+                iconPlay: document.getElementById('icon-play'),
+                iconPause: document.getElementById('icon-pause'),
+                labelPlayPause: document.getElementById('label-play-pause'),
+                btnPlaySelection: document.getElementById('btn-play-selection'),
+                btnPreview3s: document.getElementById('btn-preview-3s'),
+                btnStop: document.getElementById('btn-stop'),
+                inputStartTime: document.getElementById('input-start-time'),
+                inputEndTime: document.getElementById('input-end-time'),
+                selectBitrate: document.getElementById('select-bitrate'),
+                btnExportMp3: document.getElementById('btn-export-mp3'),
+                btnExportLabel: document.getElementById('btn-export-label'),
+            };
+
+            function ensureAudioContext() {
+                if (!state.audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    state.audioCtx = new AudioCtx();
+                }
+                if (state.audioCtx.state === 'suspended') {
+                    state.audioCtx.resume();
+                }
+                return state.audioCtx;
+            }
+
+            function vcToast(message, type = 'info') {
+                const map = {
+                    success: ['fa-circle-check', 'text-emerald-400'],
+                    warning: ['fa-triangle-exclamation', 'text-amber-400'],
+                    error: ['fa-circle-xmark', 'text-rose-400'],
+                    info: ['fa-wave-square', 'text-cyan-400']
+                };
+                const [icon, color] = map[type] || map.info;
+                window.showToast(message, icon, color);
+            }
+
+            function formatTime(sec) {
+                if (!isFinite(sec) || sec < 0) sec = 0;
+                const mins = Math.floor(sec / 60);
+                const secs = Math.floor(sec % 60);
+                const hundredths = Math.floor((sec % 1) * 100);
+                return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(hundredths).padStart(2, '0')}`;
+            }
+
+            async function generateDemoVoiceOver() {
+                try {
+                    const ctx = ensureAudioContext();
+                    const sampleRate = ctx.sampleRate;
+
+                    const segments = [
+                        {
+                            clauses: [
+                                { duration: 1.50, startF0: 155, peakF0: 192, endF0: 178, pauseAfter: 0.24, isPeriod: false },
+                                { duration: 1.75, startF0: 172, peakF0: 185, endF0: 112, pauseAfter: 0.62, isPeriod: true }
+                            ]
+                        },
+                        {
+                            clauses: [
+                                { duration: 1.45, startF0: 150, peakF0: 196, endF0: 182, pauseAfter: 0.25, isPeriod: false },
+                                { duration: 1.85, startF0: 176, peakF0: 188, endF0: 108, pauseAfter: 0.65, isPeriod: true }
+                            ]
+                        },
+                        {
+                            clauses: [
+                                { duration: 1.60, startF0: 158, peakF0: 195, endF0: 180, pauseAfter: 0.23, isPeriod: false },
+                                { duration: 1.75, startF0: 174, peakF0: 184, endF0: 110, pauseAfter: 0.60, isPeriod: true }
+                            ]
+                        },
+                        {
+                            clauses: [
+                                { duration: 1.55, startF0: 154, peakF0: 194, endF0: 179, pauseAfter: 0.25, isPeriod: false },
+                                { duration: 1.80, startF0: 170, peakF0: 182, endF0: 105, pauseAfter: 0.55, isPeriod: true }
+                            ]
+                        }
+                    ];
+
+                    let totalDuration = 0.35;
+                    segments.forEach(s => s.clauses.forEach(c => { totalDuration += c.duration + c.pauseAfter; }));
+
+                    const totalSamples = Math.ceil(totalDuration * sampleRate);
+                    const buffer = ctx.createBuffer(1, totalSamples, sampleRate);
+                    const data = buffer.getChannelData(0);
+
+                    let cursorSample = Math.floor(0.35 * sampleRate);
+                    let phase = 0;
+
+                    segments.forEach((seg) => {
+                        seg.clauses.forEach((clause) => {
+                            const clauseSamples = Math.floor(clause.duration * sampleRate);
+                            const syllableRate = 4.6;
+
+                            for (let i = 0; i < clauseSamples; i++) {
+                                const idx = cursorSample + i;
+                                if (idx >= totalSamples) break;
+
+                                const t = i / clauseSamples;
+                                let f0;
+                                if (t < 0.45) {
+                                    const localT = t / 0.45;
+                                    f0 = clause.startF0 + (clause.peakF0 - clause.startF0) * Math.sin(localT * Math.PI * 0.5);
+                                } else {
+                                    const localT = (t - 0.45) / 0.55;
+                                    const curve = clause.isPeriod ? Math.pow(localT, 1.35) : localT;
+                                    f0 = clause.peakF0 + (clause.endF0 - clause.peakF0) * curve;
+                                }
+
+                                const syllablePhase = (i / sampleRate) * syllableRate * Math.PI * 2;
+                                f0 += Math.sin(syllablePhase) * 6.5;
+                                phase += (2 * Math.PI * f0) / sampleRate;
+
+                                const voiceWave =
+                                    0.55 * Math.sin(phase) +
+                                    0.28 * Math.sin(phase * 2) +
+                                    0.14 * Math.sin(phase * 3) +
+                                    0.07 * Math.sin(phase * 4);
+
+                                const syllableEnv = 0.58 + 0.42 * Math.pow(Math.max(0, Math.sin(syllablePhase * 0.5)), 0.7);
+                                let clauseEnv = 1.0;
+                                if (t < 0.05) clauseEnv = t / 0.05;
+                                if (t > 0.88) clauseEnv = (1.0 - t) / 0.12;
+
+                                const breathNoise = (Math.random() * 2 - 1) * 0.012 * syllableEnv;
+                                data[idx] = (voiceWave * syllableEnv * clauseEnv * 0.65) + breathNoise;
+                            }
+
+                            cursorSample += clauseSamples + Math.floor(clause.pauseAfter * sampleRate);
+                        });
+                    });
+
+                    state.fileName = 'Contoh_VO_Narasi_Demo.mp3';
+                    await loadAndAnalyzeAudioBuffer(buffer);
+                    vcToast('Contoh VO Demo dimuat! Geser handle IN & OUT secara bebas di timeline.', 'success');
+                } catch (err) {
+                    console.error(err);
+                    vcToast('Gagal membuat audio demo: ' + err.message, 'error');
+                }
+            }
+
+            async function handleFileUpload(file) {
+                if (!file) return;
+                try {
+                    stopPlayback();
+                    vcToast(`Memindai kontur intonasi "${file.name}"...`, 'info');
+                    const ctx = ensureAudioContext();
+                    const arrayBuffer = await file.arrayBuffer();
+                    const decodedBuffer = await ctx.decodeAudioData(arrayBuffer);
+
+                    state.fileName = file.name;
+                    await loadAndAnalyzeAudioBuffer(decodedBuffer);
+                    vcToast(`Audio siap dipotong bebas! Ditemukan ${state.markers.filter(m => m.type === 'period').length} panduan titik berhenti (.).`, 'success');
+                } catch (err) {
+                    console.error(err);
+                    vcToast('Format audio tidak didukung atau file rusak.', 'error');
+                }
+            }
+
+            async function loadAndAnalyzeAudioBuffer(buffer) {
+                stopPlayback();
+                state.audioBuffer = buffer;
+
+                const channelData = buffer.getChannelData(0);
+                const sampleRate = buffer.sampleRate;
+                const duration = buffer.duration;
+
+                const frameDuration = 0.02;
+                const hopSamples = Math.floor(sampleRate * frameDuration);
+                const frameSize = Math.floor(sampleRate * 0.04);
+                const numFrames = Math.floor(channelData.length / hopSamples);
+
+                const rmsList = new Float32Array(numFrames);
+                const pitchList = new Float32Array(numFrames);
+                let maxRms = 0.0001;
+
+                for (let f = 0; f < numFrames; f++) {
+                    const start = f * hopSamples;
+                    let sumSq = 0;
+                    for (let i = 0; i < frameSize && start + i < channelData.length; i++) {
+                        const val = channelData[start + i];
+                        sumSq += val * val;
+                    }
+                    const rms = Math.sqrt(sumSq / frameSize);
+                    rmsList[f] = rms;
+                    if (rms > maxRms) maxRms = rms;
+
+                    if (rms > 0.012) {
+                        pitchList[f] = estimatePitchAutocorrelation(channelData, start, frameSize, sampleRate);
+                    } else {
+                        pitchList[f] = 0;
+                    }
+                }
+
+                const validPitches = [];
+                for (let f = 0; f < numFrames; f++) {
+                    rmsList[f] /= maxRms;
+                    if (pitchList[f] >= 75 && pitchList[f] <= 320) {
+                        validPitches.push(pitchList[f]);
+                    }
+                }
+
+                validPitches.sort((a, b) => a - b);
+                const medianPitch = validPitches.length > 0
+                    ? validPitches[Math.floor(validPitches.length * 0.5)]
+                    : 150;
+
+                state.rmsContour = rmsList;
+                state.pitchContour = pitchList;
+
+                const silenceThreshold = 0.085;
+                const minPauseFrames = Math.ceil(0.16 / frameDuration);
+                const detectedMarkers = [];
+
+                let inSilence = false;
+                let silenceStartFrame = 0;
+                let periodCounter = 0;
+
+                for (let f = 5; f < numFrames; f++) {
+                    const isSilent = rmsList[f] < silenceThreshold;
+
+                    if (isSilent && !inSilence) {
+                        inSilence = true;
+                        silenceStartFrame = f;
+                    } else if ((!isSilent || f === numFrames - 1) && inSilence) {
+                        const silenceEndFrame = f;
+                        const pauseFrames = silenceEndFrame - silenceStartFrame;
+                        const pauseDuration = pauseFrames * frameDuration;
+
+                        if (pauseFrames >= minPauseFrames && silenceStartFrame > 20) {
+                            const lookbackFrames = 22;
+                            const evalStart = Math.max(0, silenceStartFrame - lookbackFrames);
+                            const prePausePitches = [];
+
+                            for (let k = evalStart; k < silenceStartFrame; k++) {
+                                if (pitchList[k] >= 75 && pitchList[k] <= 320) {
+                                    prePausePitches.push(pitchList[k]);
+                                }
+                            }
+
+                            let isPeriod = false;
+                            let pitchDropRatio = 0;
+
+                            if (prePausePitches.length >= 4) {
+                                const half = Math.floor(prePausePitches.length / 2);
+                                const earlyAvg = average(prePausePitches.slice(0, half));
+                                const tailAvg = average(prePausePitches.slice(half));
+
+                                const dropFromPhrase = (earlyAvg - tailAvg) / Math.max(earlyAvg, 1);
+                                const belowMedianRatio = (medianPitch - tailAvg) / Math.max(medianPitch, 1);
+                                pitchDropRatio = Math.max(dropFromPhrase, belowMedianRatio);
+
+                                if ((pitchDropRatio >= 0.11 && pauseDuration >= 0.34) || (pitchDropRatio >= 0.16 && pauseDuration >= 0.24)) {
+                                    isPeriod = true;
+                                }
+                            } else if (pauseDuration >= 0.55) {
+                                isPeriod = true;
+                                pitchDropRatio = 0.15;
+                            }
+
+                            const rawCutTime = (silenceStartFrame * frameDuration) + Math.min(0.08, pauseDuration * 0.25);
+                            const clampedCutTime = Math.min(duration - 0.05, Math.max(0.1, rawCutTime));
+
+                            if (isPeriod) {
+                                periodCounter++;
+                                detectedMarkers.push({
+                                    id: `marker-${detectedMarkers.length}`,
+                                    time: clampedCutTime,
+                                    type: 'period',
+                                    periodIndex: periodCounter,
+                                    pauseDuration,
+                                    pitchDropPercent: Math.round(Math.max(8, pitchDropRatio * 100)),
+                                    label: `Titik Berhenti #${periodCounter} (.)`,
+                                    description: `Intonasi turun (-${Math.round(Math.max(8, pitchDropRatio * 100))}%) • Jeda ${pauseDuration.toFixed(2)}s`
+                                });
+                            } else {
+                                detectedMarkers.push({
+                                    id: `marker-${detectedMarkers.length}`,
+                                    time: clampedCutTime,
+                                    type: 'comma',
+                                    periodIndex: null,
+                                    pauseDuration,
+                                    pitchDropPercent: Math.round(pitchDropRatio * 100),
+                                    label: `Jeda Koma / Napas (,)`,
+                                    description: `Nada masih menggantung • Jeda ${pauseDuration.toFixed(2)}s`
+                                });
+                            }
+                        }
+                        inSilence = false;
+                    }
+                }
+
+                state.markers = detectedMarkers;
+                state.midpointTime = duration * 0.5;
+                state.midNearestPeriod = findNearestPeriodMarker(state.midpointTime);
+
+                const peakBins = 650;
+                const samplesPerBin = Math.max(1, Math.floor(channelData.length / peakBins));
+                const peaks = new Float32Array(peakBins);
+                for (let b = 0; b < peakBins; b++) {
+                    let maxVal = 0;
+                    const offset = b * samplesPerBin;
+                    for (let s = 0; s < samplesPerBin && offset + s < channelData.length; s += 4) {
+                        const abs = Math.abs(channelData[offset + s]);
+                        if (abs > maxVal) maxVal = abs;
+                    }
+                    peaks[b] = maxVal;
+                }
+                state.waveformPeaks = peaks;
+
+                state.startTime = 0;
+                state.endTime = state.midNearestPeriod
+                    ? Number(state.midNearestPeriod.time.toFixed(2))
+                    : Number(state.midpointTime.toFixed(2));
+                if (state.endTime <= 0.2) {
+                    state.endTime = Number(duration.toFixed(2));
+                }
+
+                state.playOffset = state.startTime;
+                updateWorkspaceUI();
+            }
+
+            function estimatePitchAutocorrelation(buffer, start, size, sampleRate) {
+                const minLag = Math.floor(sampleRate / 320);
+                const maxLag = Math.floor(sampleRate / 75);
+                if (start + size + maxLag >= buffer.length) return 0;
+
+                let bestLag = -1;
+                let bestCorr = 0;
+
+                for (let lag = minLag; lag <= maxLag; lag += 2) {
+                    let corr = 0, norm1 = 0, norm2 = 0;
+                    for (let i = 0; i < size; i += 2) {
+                        const x = buffer[start + i];
+                        const y = buffer[start + i + lag];
+                        corr += x * y;
+                        norm1 += x * x;
+                        norm2 += y * y;
+                    }
+                    const denom = Math.sqrt(norm1 * norm2);
+                    if (denom > 0) {
+                        const normalizedCorr = corr / denom;
+                        if (normalizedCorr > bestCorr) {
+                            bestCorr = normalizedCorr;
+                            bestLag = lag;
+                        }
+                    }
+                }
+                return (bestCorr > 0.55 && bestLag > 0) ? (sampleRate / bestLag) : 0;
+            }
+
+            function average(arr) {
+                if (!arr || arr.length === 0) return 0;
+                return arr.reduce((sum, v) => sum + v, 0) / arr.length;
+            }
+
+            function findNearestPeriodMarker(targetTime) {
+                const periodMarkers = state.markers.filter(m => m.type === 'period');
+                if (periodMarkers.length === 0) return null;
+
+                let best = periodMarkers[0];
+                let bestDist = Math.abs(best.time - targetTime);
+
+                for (const m of periodMarkers) {
+                    const d = Math.abs(m.time - targetTime);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        best = m;
+                    }
+                }
+                return best;
+            }
+
+            function updateWorkspaceUI() {
+                dom.dropzone.classList.add('hidden');
+                dom.workspace.classList.remove('hidden');
+                dom.workspace.classList.add('flex');
+
+                const buf = state.audioBuffer;
+
+                dom.audioFilename.textContent = state.fileName;
+                dom.audioMeta.textContent = `Durasi Total: ${formatTime(buf.duration)} • ${(buf.sampleRate / 1000).toFixed(1)} kHz • ${buf.numberOfChannels === 1 ? 'Mono' : 'Stereo'}`;
+                dom.timeMidpoint.textContent = formatTime(state.midpointTime);
+
+                if (state.midNearestPeriod) {
+                    const diffSec = (state.midNearestPeriod.time - state.midpointTime).toFixed(2);
+                    const sign = diffSec >= 0 ? '+' : '';
+                    dom.midNearestText.innerHTML = `Titik (.) terdekat tengah: <strong class="text-emerald-400">${state.midNearestPeriod.label}</strong> (${formatTime(state.midNearestPeriod.time)}, ${sign}${diffSec}s)`;
+                } else {
+                    dom.midNearestText.textContent = `Titik tengah 50% berada pada ${formatTime(state.midpointTime)}`;
+                }
+
+                dom.inputStartTime.max = buf.duration.toFixed(2);
+                dom.inputEndTime.max = buf.duration.toFixed(2);
+
+                syncSelectionUI();
+                resizeAndDrawCanvas();
+            }
+
+            function setSelectionRange(newStart, newEnd, applySnap = state.smartSnap) {
+                if (!state.audioBuffer) return;
+                const duration = state.audioBuffer.duration;
+                const minGap = 0.05;
+
+                let s = Math.max(0, Math.min(duration - minGap, newStart));
+                let e = Math.max(minGap, Math.min(duration, newEnd));
+
+                if (applySnap) {
+                    const snapIn = findNearestPeriodMarker(s);
+                    if (snapIn && Math.abs(snapIn.time - s) < 0.8) {
+                        s = snapIn.time;
+                    }
+                    const snapOut = findNearestPeriodMarker(e);
+                    if (snapOut && Math.abs(snapOut.time - e) < 0.8) {
+                        e = snapOut.time;
+                    }
+                }
+
+                if (e <= s + minGap) {
+                    if (newEnd !== state.endTime) {
+                        e = Math.min(duration, s + minGap);
+                    } else {
+                        s = Math.max(0, e - minGap);
+                    }
+                }
+
+                state.startTime = s;
+                state.endTime = e;
+
+                syncSelectionUI();
+                drawWaveform();
+            }
+
+            function syncSelectionUI() {
+                if (!state.audioBuffer) return;
+
+                const s = state.startTime;
+                const e = state.endTime;
+                const selDur = Math.max(0, e - s);
+
+                dom.inputStartTime.value = s.toFixed(2);
+                dom.inputEndTime.value = e.toFixed(2);
+                dom.timeSelectionDur.textContent = formatTime(selDur);
+
+                const nearPeriod = state.markers.find(m => m.type === 'period' && Math.abs(m.time - e) <= 0.12);
+                const nearComma = state.markers.find(m => m.type === 'comma' && Math.abs(m.time - e) <= 0.12);
+
+                if (nearPeriod) {
+                    dom.outIntonationBadge.className = 'absolute top-3 right-3 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/95 backdrop-blur border border-emerald-500/50 text-xs shadow-lg';
+                    dom.outBadgeDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+                    dom.outBadgeText.className = 'font-medium text-emerald-300';
+                    dom.outBadgeText.textContent = `OUT tepat di ${nearPeriod.label} — Nada berhenti alami`;
+                } else if (nearComma) {
+                    dom.outIntonationBadge.className = 'absolute top-3 right-3 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/95 backdrop-blur border border-amber-500/50 text-xs shadow-lg';
+                    dom.outBadgeDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                    dom.outBadgeText.className = 'font-medium text-amber-300';
+                    dom.outBadgeText.textContent = `OUT di Jeda Koma (,) — Nada masih menggantung`;
+                } else {
+                    dom.outIntonationBadge.className = 'absolute top-3 right-3 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/90 backdrop-blur border border-slate-700 text-xs shadow-lg';
+                    dom.outBadgeDot.className = 'w-2 h-2 rounded-full bg-cyan-400';
+                    dom.outBadgeText.className = 'font-medium text-slate-200';
+                    dom.outBadgeText.textContent = `Posisi OUT Bebas (${formatTime(e)})`;
+                }
+            }
+
+            function resizeAndDrawCanvas() {
+                const container = dom.waveformContainer;
+                const canvas = dom.canvas;
+                if (!container || !canvas) return;
+
+                const dpr = window.devicePixelRatio || 1;
+                const rect = container.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+
+                const ctx = canvas.getContext('2d');
+                ctx.scale(dpr, dpr);
+                drawWaveform();
+            }
+            window.resizeAndDrawVocacutCanvas = resizeAndDrawCanvas;
+
+            function drawWaveform() {
+                const canvas = dom.canvas;
+                const ctx = canvas.getContext('2d');
+                const dpr = window.devicePixelRatio || 1;
+                const width = canvas.width / dpr;
+                const height = canvas.height / dpr;
+
+                ctx.clearRect(0, 0, width, height);
+                if (!state.audioBuffer || width === 0 || height === 0) return;
+
+                const duration = state.audioBuffer.duration;
+                const startX = (state.startTime / duration) * width;
+                const endX = (state.endTime / duration) * width;
+                const selWidth = Math.max(2, endX - startX);
+
+                if (state.cutOperation === 'keep') {
+                    ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
+                    ctx.fillRect(startX, 0, selWidth, height);
+                } else {
+                    ctx.fillStyle = 'rgba(244, 63, 94, 0.13)';
+                    ctx.fillRect(startX, 0, selWidth, height);
+                }
+
+                ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+                ctx.lineWidth = 1;
+                const stepSec = duration <= 15 ? 1 : duration <= 45 ? 5 : 10;
+                for (let t = stepSec; t < duration; t += stepSec) {
+                    const gx = (t / duration) * width;
+                    ctx.beginPath();
+                    ctx.moveTo(gx, 0);
+                    ctx.lineTo(gx, height);
+                    ctx.stroke();
+
+                    ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+                    ctx.font = '10px "JetBrains Mono", monospace';
+                    ctx.fillText(`${t}s`, gx + 4, height - 8);
+                }
+
+                const centerY = height * 0.52;
+                ctx.strokeStyle = 'rgba(71, 85, 105, 0.3)';
+                ctx.beginPath();
+                ctx.moveTo(0, centerY);
+                ctx.lineTo(width, centerY);
+                ctx.stroke();
+
+                const peaks = state.waveformPeaks;
+                const barCount = peaks.length;
+                const barWidth = width / barCount;
+                const maxBarHeight = height * 0.36;
+
+                for (let i = 0; i < barCount; i++) {
+                    const x = i * barWidth;
+                    const amp = peaks[i];
+                    const barH = Math.max(2, amp * maxBarHeight);
+                    const insideSel = x >= startX && x <= endX;
+
+                    if (state.cutOperation === 'keep') {
+                        ctx.fillStyle = insideSel ? 'rgba(52, 211, 153, 0.85)' : 'rgba(100, 116, 139, 0.32)';
+                    } else {
+                        ctx.fillStyle = insideSel ? 'rgba(251, 113, 133, 0.65)' : 'rgba(56, 189, 248, 0.80)';
+                    }
+
+                    ctx.fillRect(x, centerY - barH, Math.max(1.2, barWidth - 0.8), barH * 2);
+                }
+
+                if (state.pitchContour && state.pitchContour.length > 0) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = 'rgba(167, 243, 208, 0.42)';
+                    ctx.lineWidth = 1.6;
+                    let started = false;
+                    for (let f = 0; f < state.pitchContour.length; f++) {
+                        const p = state.pitchContour[f];
+                        if (p > 70) {
+                            const px = (f / state.pitchContour.length) * width;
+                            const normP = Math.min(1, Math.max(0, (p - 85) / 140));
+                            const py = height * 0.86 - normP * (height * 0.26);
+                            if (!started) {
+                                ctx.moveTo(px, py);
+                                started = true;
+                            } else {
+                                ctx.lineTo(px, py);
+                            }
+                        } else {
+                            started = false;
+                        }
+                    }
+                    ctx.stroke();
+                }
+
+                state.markers.forEach((marker) => {
+                    const mx = (marker.time / duration) * width;
+                    const isPeriod = marker.type === 'period';
+                    const isNearestMid = state.midNearestPeriod && state.midNearestPeriod.id === marker.id;
+
+                    if (isPeriod) {
+                        ctx.save();
+                        ctx.strokeStyle = isNearestMid ? 'rgba(52, 211, 153, 0.9)' : 'rgba(52, 211, 153, 0.55)';
+                        ctx.lineWidth = isNearestMid ? 2 : 1.3;
+                        ctx.setLineDash([4, 4]);
+                        ctx.beginPath();
+                        ctx.moveTo(mx, 28);
+                        ctx.lineTo(mx, height - 18);
+                        ctx.stroke();
+                        ctx.restore();
+
+                        if (isNearestMid) {
+                            ctx.beginPath();
+                            ctx.arc(mx, height - 14, 8.5, 0, Math.PI * 2);
+                            ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+                            ctx.lineWidth = 1.5;
+                            ctx.stroke();
+                        }
+
+                        ctx.beginPath();
+                        ctx.arc(mx, height - 14, 4.8, 0, Math.PI * 2);
+                        ctx.fillStyle = '#34d399';
+                        ctx.fill();
+                        ctx.strokeStyle = '#09090b';
+                        ctx.lineWidth = 1.4;
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#34d399';
+                        ctx.font = 'bold 10px "JetBrains Mono", monospace';
+                        ctx.fillText(isNearestMid ? `.${marker.periodIndex} (Tengah)` : `.${marker.periodIndex}`, mx + 8, height - 11);
+                    } else {
+                        ctx.save();
+                        ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
+                        ctx.lineWidth = 1;
+                        ctx.setLineDash([2, 4]);
+                        ctx.beginPath();
+                        ctx.moveTo(mx, 44);
+                        ctx.lineTo(mx, height - 22);
+                        ctx.stroke();
+                        ctx.restore();
+
+                        ctx.beginPath();
+                        ctx.arc(mx, height - 14, 3, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(251, 191, 36, 0.6)';
+                        ctx.fill();
+                    }
+                });
+
+                const midX = (state.midpointTime / duration) * width;
+                ctx.save();
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 2.2;
+                ctx.setLineDash([6, 4]);
+                ctx.shadowColor = 'rgba(251, 191, 36, 0.7)';
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.moveTo(midX, 24);
+                ctx.lineTo(midX, height - 24);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.save();
+                const midLabel = `TENGAH VO (50%) • ${formatTime(state.midpointTime)}`;
+                ctx.font = 'bold 10px "JetBrains Mono", monospace';
+                const textMetrics = ctx.measureText(midLabel);
+                const pillW = textMetrics.width + 16;
+                const pillH = 20;
+                const pillX = Math.min(width - pillW - 6, Math.max(6, midX - pillW / 2));
+                const pillY = 26;
+
+                ctx.fillStyle = 'rgba(24, 24, 27, 0.94)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.roundRect(pillX, pillY, pillW, pillH, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#fde68a';
+                ctx.textAlign = 'center';
+                ctx.fillText(midLabel, pillX + pillW / 2, pillY + 13.5);
+
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.moveTo(midX, height - 26);
+                ctx.lineTo(midX + 5, height - 21);
+                ctx.lineTo(midX, height - 16);
+                ctx.lineTo(midX - 5, height - 21);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                ctx.save();
+                ctx.strokeStyle = '#22d3ee';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(startX, 0);
+                ctx.lineTo(startX, height);
+                ctx.stroke();
+
+                ctx.fillStyle = '#22d3ee';
+                ctx.beginPath();
+                ctx.roundRect(Math.max(2, startX - 13), 4, 26, 18, 5);
+                ctx.fill();
+                ctx.fillStyle = '#083344';
+                ctx.font = 'bold 10px "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('IN', Math.max(15, startX), 16);
+                ctx.restore();
+
+                ctx.save();
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(endX, 0);
+                ctx.lineTo(endX, height);
+                ctx.stroke();
+
+                ctx.fillStyle = '#10b981';
+                ctx.beginPath();
+                ctx.roundRect(Math.min(width - 32, endX - 15), 4, 30, 18, 5);
+                ctx.fill();
+                ctx.fillStyle = '#052e16';
+                ctx.font = 'bold 10px "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('OUT', Math.min(width - 17, endX), 16);
+                ctx.restore();
+
+                const currentPlayTime = getCurrentPlaybackTime();
+                const playX = (currentPlayTime / duration) * width;
+                dom.timePlayhead.textContent = formatTime(currentPlayTime);
+
+                ctx.save();
+                ctx.strokeStyle = '#f8fafc';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(playX, 0);
+                ctx.lineTo(playX, height);
+                ctx.stroke();
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.moveTo(playX - 5, 0);
+                ctx.lineTo(playX + 5, 0);
+                ctx.lineTo(playX, 8);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function getTimeFromClientX(clientX) {
+                const rect = dom.canvas.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                return ratio * state.audioBuffer.duration;
+            }
+
+            function onPointerDown(clientX) {
+                if (!state.audioBuffer || currentMasterStudio !== 'vocacut') return;
+                const rect = dom.canvas.getBoundingClientRect();
+                const clickX = clientX - rect.left;
+                const duration = state.audioBuffer.duration;
+
+                const startX = (state.startTime / duration) * rect.width;
+                const endX = (state.endTime / duration) * rect.width;
+
+                const distIn = Math.abs(clickX - startX);
+                const distOut = Math.abs(clickX - endX);
+                const grabThreshold = 18;
+
+                if (distIn <= grabThreshold && distIn <= distOut) {
+                    state.draggingHandle = 'in';
+                } else if (distOut <= grabThreshold) {
+                    state.draggingHandle = 'out';
+                } else {
+                    state.draggingHandle = 'playhead';
+                    const clickedTime = getTimeFromClientX(clientX);
+                    if (state.isPlaying) {
+                        startPlayback(clickedTime, state.playEndLimit, 'full');
+                    } else {
+                        state.playOffset = clickedTime;
+                        drawWaveform();
+                    }
+                }
+            }
+
+            function onPointerMove(clientX) {
+                if (!state.audioBuffer || currentMasterStudio !== 'vocacut') return;
+                const rect = dom.canvas.getBoundingClientRect();
+                const duration = state.audioBuffer.duration;
+
+                if (!state.draggingHandle) {
+                    const hoverX = clientX - rect.left;
+                    const startX = (state.startTime / duration) * rect.width;
+                    const endX = (state.endTime / duration) * rect.width;
+                    if (Math.abs(hoverX - startX) <= 16 || Math.abs(hoverX - endX) <= 16) {
+                        dom.canvas.style.cursor = 'ew-resize';
+                    } else {
+                        dom.canvas.style.cursor = 'text';
+                    }
+                    return;
+                }
+
+                const targetTime = getTimeFromClientX(clientX);
+                if (state.draggingHandle === 'in') {
+                    setSelectionRange(targetTime, state.endTime, state.smartSnap);
+                } else if (state.draggingHandle === 'out') {
+                    setSelectionRange(state.startTime, targetTime, state.smartSnap);
+                } else if (state.draggingHandle === 'playhead') {
+                    state.playOffset = targetTime;
+                    drawWaveform();
+                }
+            }
+
+            function onPointerUp() {
+                state.draggingHandle = null;
+            }
+
+            dom.canvas.addEventListener('mousedown', (e) => onPointerDown(e.clientX));
+            window.addEventListener('mousemove', (e) => onPointerMove(e.clientX));
+            window.addEventListener('mouseup', onPointerUp);
+
+            dom.canvas.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches[0]) onPointerDown(e.touches[0].clientX);
+            }, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (state.draggingHandle && e.touches && e.touches[0]) {
+                    onPointerMove(e.touches[0].clientX);
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', onPointerUp);
+
+            function getCurrentPlaybackTime() {
+                if (!state.audioBuffer) return 0;
+                if (!state.isPlaying) return state.playOffset;
+                const elapsed = state.audioCtx.currentTime - state.playStartTime;
+                return Math.min(state.audioBuffer.duration, state.playOffset + elapsed);
+            }
+
+            function startPlayback(startSec = state.playOffset, endLimitSec = null, mode = 'full') {
+                if (!state.audioBuffer) return;
+                stopPlayback(false);
+
+                const ctx = ensureAudioContext();
+                const duration = state.audioBuffer.duration;
+                if (startSec >= duration - 0.02) startSec = 0;
+
+                let bufferToPlay = state.audioBuffer;
+                let actualStart = startSec;
+                let actualEnd = endLimitSec;
+
+                if (mode === 'selection' && state.cutOperation === 'remove-middle') {
+                    bufferToPlay = buildCutAudioBuffer();
+                    actualStart = 0;
+                    actualEnd = bufferToPlay.duration;
+                    mode = 'full-temp';
+                }
+
+                const source = ctx.createBufferSource();
+                source.buffer = bufferToPlay;
+
+                const gainNode = ctx.createGain();
+                gainNode.gain.setValueAtTime(1.0, ctx.currentTime);
+
+                if ((mode === 'selection' || mode === 'preview3s') && actualEnd !== null && state.microFadeMs > 0) {
+                    const playDur = Math.max(0.05, actualEnd - actualStart);
+                    const fadeSec = Math.min(playDur * 0.5, state.microFadeMs / 1000);
+                    const fadeStartAt = ctx.currentTime + Math.max(0, playDur - fadeSec);
+                    gainNode.gain.setValueAtTime(1.0, fadeStartAt);
+                    gainNode.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + playDur);
+                }
+
+                source.connect(gainNode);
+                gainNode.connect(ctx.destination);
+
+                state.activeSourceNode = source;
+                state.playOffset = actualStart;
+                state.playStartTime = ctx.currentTime;
+                state.playEndLimit = actualEnd;
+                state.isPlaying = true;
+                state.playMode = mode;
+
+                if (actualEnd !== null) {
+                    const dur = Math.max(0.05, actualEnd - actualStart);
+                    source.start(0, actualStart, dur);
+                } else {
+                    source.start(0, actualStart);
+                }
+
+                updatePlayButtonUI();
+                playbackLoop();
+            }
+
+            function stopPlayback(resetToStart = false) {
+                if (state.isPlaying && state.playMode !== 'full-temp') {
+                    state.playOffset = getCurrentPlaybackTime();
+                }
+                if (state.activeSourceNode) {
+                    try {
+                        state.activeSourceNode.stop();
+                        state.activeSourceNode.disconnect();
+                    } catch (e) {}
+                    state.activeSourceNode = null;
+                }
+                state.isPlaying = false;
+                state.playEndLimit = null;
+
+                if (resetToStart) {
+                    state.playOffset = 0;
+                }
+
+                if (state.animationFrameId) {
+                    cancelAnimationFrame(state.animationFrameId);
+                    state.animationFrameId = null;
+                }
+
+                updatePlayButtonUI();
+                drawWaveform();
+            }
+
+            function playbackLoop() {
+                if (!state.isPlaying || !state.audioBuffer) return;
+
+                const now = getCurrentPlaybackTime();
+                const limit = state.playEndLimit !== null ? state.playEndLimit : state.audioBuffer.duration;
+
+                if (now >= limit - 0.01) {
+                    const prevMode = state.playMode;
+                    stopPlayback(false);
+                    if (prevMode === 'preview3s') {
+                        state.playOffset = Math.max(state.startTime, state.endTime - 3.0);
+                    } else if (prevMode === 'selection' || prevMode === 'full-temp') {
+                        state.playOffset = state.startTime;
+                    } else {
+                        state.playOffset = 0;
+                    }
+                    drawWaveform();
+                    return;
+                }
+
+                if (state.playMode !== 'full-temp') {
+                    drawWaveform();
+                }
+                state.animationFrameId = requestAnimationFrame(playbackLoop);
+            }
+
+            function updatePlayButtonUI() {
+                if (state.isPlaying) {
+                    dom.iconPlay.classList.add('hidden');
+                    dom.iconPause.classList.remove('hidden');
+                    dom.labelPlayPause.textContent = 'Jeda';
+                } else {
+                    dom.iconPlay.classList.remove('hidden');
+                    dom.iconPause.classList.add('hidden');
+                    dom.labelPlayPause.textContent = 'Putar Semua';
+                }
+            }
+
+            function buildCutAudioBuffer() {
+                const buffer = state.audioBuffer;
+                const sampleRate = buffer.sampleRate;
+                const numChannels = buffer.numberOfChannels;
+                const ctx = ensureAudioContext();
+
+                if (state.cutOperation === 'keep') {
+                    return sliceAudioBufferWithFade(buffer, state.startTime, state.endTime, 5, state.microFadeMs);
+                } else {
+                    const part1EndSample = Math.max(0, Math.floor(state.startTime * sampleRate));
+                    const part2StartSample = Math.min(buffer.length, Math.floor(state.endTime * sampleRate));
+                    const part2Len = Math.max(0, buffer.length - part2StartSample);
+                    const totalFrames = Math.max(1, part1EndSample + part2Len);
+
+                    const outBuffer = ctx.createBuffer(numChannels, totalFrames, sampleRate);
+                    const crossfadeSamples = Math.min(Math.floor(0.015 * sampleRate), part1EndSample, part2Len);
+                    const fadeOutSamples = Math.min(Math.floor(totalFrames * 0.4), Math.floor((state.microFadeMs / 1000) * sampleRate));
+
+                    for (let ch = 0; ch < numChannels; ch++) {
+                        const src = buffer.getChannelData(ch);
+                        const dst = outBuffer.getChannelData(ch);
+
+                        for (let i = 0; i < part1EndSample; i++) {
+                            let s = src[i];
+                            if (crossfadeSamples > 0 && i >= part1EndSample - crossfadeSamples) {
+                                const fadeRatio = (part1EndSample - i) / crossfadeSamples;
+                                s *= fadeRatio;
+                            }
+                            dst[i] = s;
+                        }
+
+                        for (let j = 0; j < part2Len; j++) {
+                            let s = src[part2StartSample + j];
+                            if (crossfadeSamples > 0 && j < crossfadeSamples) {
+                                const fadeRatio = j / crossfadeSamples;
+                                s *= fadeRatio;
+                            }
+                            const dstIdx = part1EndSample + j;
+                            if (fadeOutSamples > 0 && dstIdx >= totalFrames - fadeOutSamples) {
+                                const rem = totalFrames - 1 - dstIdx;
+                                s *= Math.max(0, rem / fadeOutSamples);
+                            }
+                            dst[dstIdx] = s;
+                        }
+                    }
+                    return outBuffer;
+                }
+            }
+
+            function sliceAudioBufferWithFade(buffer, startSec, endSec, fadeInMs, fadeOutMs) {
+                const sampleRate = buffer.sampleRate;
+                const numChannels = buffer.numberOfChannels;
+                const startSample = Math.max(0, Math.floor(startSec * sampleRate));
+                const endSample = Math.min(buffer.length, Math.floor(endSec * sampleRate));
+                const frameCount = Math.max(1, endSample - startSample);
+
+                const ctx = ensureAudioContext();
+                const newBuffer = ctx.createBuffer(numChannels, frameCount, sampleRate);
+
+                const fadeInSamples = Math.min(Math.floor(frameCount * 0.4), Math.floor((fadeInMs / 1000) * sampleRate));
+                const fadeOutSamples = Math.min(Math.floor(frameCount * 0.4), Math.floor((fadeOutMs / 1000) * sampleRate));
+
+                for (let ch = 0; ch < numChannels; ch++) {
+                    const srcData = buffer.getChannelData(ch);
+                    const dstData = newBuffer.getChannelData(ch);
+
+                    for (let i = 0; i < frameCount; i++) {
+                        let sample = srcData[startSample + i];
+                        if (fadeInSamples > 0 && i < fadeInSamples) {
+                            sample *= (i / fadeInSamples);
+                        }
+                        if (fadeOutSamples > 0 && i >= frameCount - fadeOutSamples) {
+                            const remaining = frameCount - 1 - i;
+                            sample *= Math.max(0, remaining / fadeOutSamples);
+                        }
+                        dstData[i] = sample;
+                    }
+                }
+                return newBuffer;
+            }
+
+            function encodeAudioBufferToMp3Blob(audioBuffer, kbps) {
+                if (typeof lamejs === 'undefined') {
+                    throw new Error('Library lamejs belum siap. Periksa koneksi internet Anda.');
+                }
+
+                const numChannels = Math.min(2, audioBuffer.numberOfChannels);
+                const sampleRate = audioBuffer.sampleRate;
+                const mp3Encoder = new lamejs.Mp3Encoder(numChannels, sampleRate, kbps);
+
+                const leftFloat = audioBuffer.getChannelData(0);
+                const rightFloat = numChannels > 1 ? audioBuffer.getChannelData(1) : leftFloat;
+
+                const leftInt16 = floatTo16BitPCM(leftFloat);
+                const rightInt16 = numChannels > 1 ? floatTo16BitPCM(rightFloat) : null;
+
+                const sampleBlockSize = 1152;
+                const mp3Data = [];
+
+                for (let i = 0; i < leftInt16.length; i += sampleBlockSize) {
+                    const leftChunk = leftInt16.subarray(i, i + sampleBlockSize);
+                    let mp3buf;
+                    if (numChannels === 1) {
+                        mp3buf = mp3Encoder.encodeBuffer(leftChunk);
+                    } else {
+                        const rightChunk = rightInt16.subarray(i, i + sampleBlockSize);
+                        mp3buf = mp3Encoder.encodeBuffer(leftChunk, rightChunk);
+                    }
+                    if (mp3buf.length > 0) {
+                        mp3Data.push(mp3buf);
+                    }
+                }
+
+                const endBuf = mp3Encoder.flush();
+                if (endBuf.length > 0) {
+                    mp3Data.push(endBuf);
+                }
+
+                return new Blob(mp3Data, { type: 'audio/mp3' });
+            }
+
+            function floatTo16BitPCM(float32Array) {
+                const int16 = new Int16Array(float32Array.length);
+                for (let i = 0; i < float32Array.length; i++) {
+                    const s = Math.max(-1, Math.min(1, float32Array[i]));
+                    int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                }
+                return int16;
+            }
+
+            async function handleExportMp3() {
+                if (!state.audioBuffer) return;
+
+                dom.btnExportMp3.disabled = true;
+                const originalText = dom.btnExportLabel.textContent;
+                dom.btnExportLabel.textContent = 'Mengenkode MP3...';
+
+                await new Promise(r => setTimeout(r, 30));
+
+                try {
+                    const baseName = state.fileName.replace(/\.[^/.]+$/, '');
+                    const kbps = state.bitrate;
+                    const cutBuffer = buildCutAudioBuffer();
+                    const mp3Blob = encodeAudioBufferToMp3Blob(cutBuffer, kbps);
+
+                    const suffix = state.cutOperation === 'keep' ? 'VocaCut_Seleksi' : 'VocaCut_Gabungan';
+                    const url = URL.createObjectURL(mp3Blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = `${baseName}_${suffix}_${kbps}kbps.mp3`;
+                    document.body.appendChild(a);
+                    a.click();
+
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    }, 500);
+
+                    vcToast(`Berhasil! File MP3 (${kbps} kbps) telah diunduh.`, 'success');
+                } catch (err) {
+                    console.error(err);
+                    vcToast('Gagal mengekspor MP3: ' + err.message, 'error');
+                } finally {
+                    dom.btnExportMp3.disabled = false;
+                    dom.btnExportLabel.textContent = originalText;
+                }
+            }
+
+            dom.fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0]);
+            });
+
+            ['dragenter', 'dragover'].forEach(evt => {
+                dom.dropzone.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    dom.dropzone.classList.add('border-emerald-400', 'bg-slate-900/90');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evt => {
+                dom.dropzone.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    dom.dropzone.classList.remove('border-emerald-400', 'bg-slate-900/90');
+                });
+            });
+            dom.dropzone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer?.files;
+                if (files && files[0]) handleFileUpload(files[0]);
+            });
+
+            dom.btnDemoTop.addEventListener('click', generateDemoVoiceOver);
+            dom.btnDemoHero.addEventListener('click', generateDemoVoiceOver);
+
+            dom.toggleSmartSnap.addEventListener('change', (e) => {
+                state.smartSnap = e.target.checked;
+                dom.smartSnapLabel.textContent = state.smartSnap
+                    ? 'Smart Snap Titik (.): AKTIF'
+                    : 'Smart Snap Titik (.): MATI (Bebas)';
+                dom.badgeModeStatus.textContent = state.smartSnap
+                    ? 'Smart Snap Titik (.)'
+                    : 'Mode Potong Bebas';
+                vcToast(
+                    state.smartSnap
+                        ? 'Smart Snap AKTIF: Handle otomatis menempel ke titik intonasi berhenti (.).'
+                        : 'Smart Snap MATI: Kamu bebas menggeser handle di titik mana pun.',
+                    'info'
+                );
+            });
+
+            function setCutOperationMode(mode) {
+                state.cutOperation = mode;
+                syncSelectionUI();
+                drawWaveform();
+            }
+
+            dom.btnCutMidPeriod.addEventListener('click', () => {
+                if (!state.audioBuffer) return;
+                setCutOperationMode('keep');
+                const targetPeriod = state.midNearestPeriod || findNearestPeriodMarker(state.midpointTime);
+                if (targetPeriod) {
+                    const newStart = targetPeriod.time <= state.startTime ? 0 : state.startTime;
+                    setSelectionRange(newStart, targetPeriod.time, false);
+                    vcToast(`OUT dikunci ke ${targetPeriod.label} (${formatTime(targetPeriod.time)}) — titik berhenti terdekat dari tengah VO!`, 'success');
+                } else {
+                    setSelectionRange(0, state.midpointTime, false);
+                    vcToast(`Tidak ada titik (.) terdeteksi, OUT diatur ke tengah VO (${formatTime(state.midpointTime)}).`, 'warning');
+                }
+            });
+
+            dom.btnSetOutMidExact.addEventListener('click', () => {
+                if (!state.audioBuffer) return;
+                const newStart = state.midpointTime <= state.startTime ? 0 : state.startTime;
+                setSelectionRange(newStart, state.midpointTime, false);
+                vcToast(`Handle OUT dipindahkan tepat ke tengah VO (50% • ${formatTime(state.midpointTime)}).`, 'info');
+            });
+
+            dom.btnRemoveMidZone.addEventListener('click', () => {
+                if (!state.audioBuffer) return;
+                const periodMarkers = state.markers.filter(m => m.type === 'period');
+                const mid = state.midpointTime;
+
+                const beforeMid = [...periodMarkers].reverse().find(m => m.time < mid - 0.15);
+                const afterMid = periodMarkers.find(m => m.time > mid + 0.15);
+
+                const zoneIn = beforeMid ? beforeMid.time : Math.max(0, mid - state.audioBuffer.duration * 0.15);
+                const zoneOut = afterMid ? afterMid.time : Math.min(state.audioBuffer.duration, mid + state.audioBuffer.duration * 0.15);
+
+                setCutOperationMode('remove-middle');
+                setSelectionRange(zoneIn, zoneOut, false);
+                vcToast(`Area tengah (${formatTime(zoneIn)} → ${formatTime(zoneOut)}) ditandai untuk dibuang & disambung.`, 'info');
+            });
+
+            dom.btnSetInPlayhead.addEventListener('click', () => {
+                if (!state.audioBuffer) return;
+                const now = getCurrentPlaybackTime();
+                const newEnd = now >= state.endTime ? Math.min(state.audioBuffer.duration, now + 1.0) : state.endTime;
+                setSelectionRange(now, newEnd, false);
+            });
+
+            dom.btnSetOutPlayhead.addEventListener('click', () => {
+                if (!state.audioBuffer) return;
+                const now = getCurrentPlaybackTime();
+                const newStart = now <= state.startTime ? Math.max(0, now - 1.0) : state.startTime;
+                setSelectionRange(newStart, now, false);
+            });
+
+            dom.inputStartTime.addEventListener('change', (e) => {
+                const val = parseFloat(e.target.value);
+                if (!isNaN(val)) {
+                    setSelectionRange(val, state.endTime, false);
+                }
+            });
+
+            dom.inputEndTime.addEventListener('change', (e) => {
+                const val = parseFloat(e.target.value);
+                if (!isNaN(val)) {
+                    setSelectionRange(state.startTime, val, false);
+                }
+            });
+
+            dom.btnPlayPause.addEventListener('click', () => {
+                if (state.isPlaying) {
+                    stopPlayback(false);
+                } else {
+                    startPlayback(state.playOffset, null, 'full');
+                }
+            });
+
+            dom.btnPlaySelection.addEventListener('click', () => {
+                if (!state.audioBuffer) return;
+                startPlayback(state.startTime, state.endTime, 'selection');
+            });
+
+            dom.btnPreview3s.addEventListener('click', () => {
+                if (!state.audioBuffer) return;
+                const previewStart = Math.max(state.startTime, state.endTime - 3.0);
+                startPlayback(previewStart, state.endTime, 'preview3s');
+                vcToast(`Memutar 3 detik terakhir sebelum titik OUT (${formatTime(state.endTime)})...`, 'info');
+            });
+
+            dom.btnStop.addEventListener('click', () => {
+                stopPlayback(true);
+            });
+
+            dom.selectBitrate.addEventListener('change', (e) => {
+                state.bitrate = parseInt(e.target.value, 10);
+            });
+
+            dom.btnExportMp3.addEventListener('click', handleExportMp3);
+
+            window.addEventListener('keydown', (e) => {
+                if (currentMasterStudio === 'vocacut' && e.code === 'Space' && state.audioBuffer && !['BUTTON', 'INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                    e.preventDefault();
+                    dom.btnPlayPause.click();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (currentMasterStudio === 'vocacut' && state.audioBuffer) {
+                    resizeAndDrawCanvas();
+                }
+            });
+        })();
+
         window.onload = function() {
             let savedTheme = 'dark';
             try {
@@ -1718,6 +3326,8 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
             updateWordCount();
             updateDisplayTitle();
             updateHeaderMetrics();
+            switchMasterStudio('storyboard');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         };
     </script>
 </body>
