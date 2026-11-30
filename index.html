@@ -82,7 +82,7 @@
 
         /* Dark Theme Highlight Styles */
         .dark .hl-red { background-color: rgba(239, 68, 68, 0.22); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-        .dark .hl-orange { background-color: rgba(0, 45, 114, 0.45); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.45); }
+        .dark .hl-orange { background-color: rgba(255, 127, 0, 0.25); color: #FFA84C; border: 1px solid rgba(255, 127, 0, 0.45); }
         .dark .hl-yellow { background-color: rgba(234, 179, 8, 0.25); color: #FDE047; border: 1px solid rgba(234, 179, 8, 0.35); }
         .dark .hl-brown { background-color: rgba(180, 83, 9, 0.25); color: #FDBA74; border: 1px solid rgba(180, 83, 9, 0.35); }
         .dark .hl-lightgreen { background-color: rgba(132, 204, 22, 0.22); color: #A3E635; border: 1px solid rgba(132, 204, 22, 0.3); }
@@ -98,7 +98,7 @@
 
         /* Light Theme Highlight Styles */
         html:not(.dark) .hl-red { background-color: rgba(239, 68, 68, 0.16); color: #B91C1C; border: 1px solid rgba(239, 68, 68, 0.3); }
-        html:not(.dark) .hl-orange { background-color: rgba(0, 45, 114, 0.14); color: #002D72; border: 1px solid rgba(0, 45, 114, 0.35); }
+        html:not(.dark) .hl-orange { background-color: rgba(255, 127, 0, 0.18); color: #C25E00; border: 1px solid rgba(255, 127, 0, 0.45); }
         html:not(.dark) .hl-yellow { background-color: rgba(234, 179, 8, 0.22); color: #A16207; border: 1px solid rgba(234, 179, 8, 0.35); }
         html:not(.dark) .hl-brown { background-color: rgba(180, 83, 9, 0.18); color: #78350F; border: 1px solid rgba(180, 83, 9, 0.35); }
         html:not(.dark) .hl-lightgreen { background-color: rgba(132, 204, 22, 0.22); color: #4D7C0F; border: 1px solid rgba(132, 204, 22, 0.3); }
@@ -114,7 +114,7 @@
 
         /* Block shot styles */
         .block-red { background-color: rgba(234, 67, 53, 0.12); border-left: 4px solid #EA4335; }
-        .block-orange { background-color: rgba(0, 45, 114, 0.16); border-left: 4px solid #002D72; }
+        .block-orange { background-color: rgba(255, 127, 0, 0.15); border-left: 4px solid #FF7F00; }
         .block-yellow { background-color: rgba(251, 188, 4, 0.12); border-left: 4px solid #FBBC04; }
         .block-brown { background-color: rgba(180, 83, 9, 0.12); border-left: 4px solid #D97706; }
         .block-lightgreen { background-color: rgba(132, 204, 22, 0.12); border-left: 4px solid #84CC16; }
@@ -349,14 +349,14 @@
                         <input type="checkbox" id="chk_color_RED" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
-                    <label class="flex items-center justify-between p-2 rounded-xl bg-[#002D72]/15 dark:bg-[#002D72]/35 border-l-4 border-[#002D72]">
+                    <label class="flex items-center justify-between p-2 rounded-xl bg-[#FF7F00]/15 dark:bg-[#FF7F00]/20 border-l-4 border-[#FF7F00]">
                         <div class="flex items-center gap-2 truncate">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#002D72] border border-blue-400 shrink-0"></span>
-                            <span class="truncate"><strong class="text-[#002D72] dark:text-[#93C5FD] font-bold">Biru Navy (#002D72):</strong> Pemberitaan & Eksplanasi 📰</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#FF7F00] shrink-0"></span>
+                            <span class="truncate"><strong class="text-[#FF7F00] dark:text-[#FFA84C] font-bold">Oranye (#FF7F00):</strong> Pemberitaan & Eksplanasi 📰</span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <span class="text-[10px] font-bold bg-[#002D72] text-white px-1.5 py-0.5 rounded border border-blue-400/30">Paten 📌</span>
-                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-[#002D72] rounded opacity-80 cursor-not-allowed">
+                            <span class="text-[10px] font-bold bg-[#FF7F00]/10 dark:bg-[#16171A]/80 text-[#C25E00] dark:text-[#FFA84C] px-1.5 py-0.5 rounded border border-[#FF7F00]">Paten 📌</span>
+                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-[#FF7F00] rounded opacity-80 cursor-not-allowed">
                         </div>
                     </label>
 
@@ -1389,7 +1389,7 @@
         };
 
         const CATEGORIES = {
-            ORANGE: { id: 'ORANGE', code: 'Eksplanasi/Berita', name: 'Biru Navy (#002D72)', colorClass: 'hl-orange', blockClass: 'block-orange', badgeBg: 'bg-[#002D72]/20 text-[#002D72] dark:text-[#93C5FD] border border-[#002D72]/40' },
+            ORANGE: { id: 'ORANGE', code: 'Eksplanasi/Berita', name: 'Oranye (#FF7F00)', colorClass: 'hl-orange', blockClass: 'block-orange', badgeBg: 'bg-[#FF7F00]/20 text-[#C25E00] dark:text-[#FFA84C] border border-[#FF7F00]/40' },
             BROWN: { id: 'BROWN', code: 'Formasi / Taktik Bola', name: 'Cokelat', colorClass: 'hl-brown', blockClass: 'block-brown', badgeBg: 'bg-amber-700/20 text-amber-700 dark:text-amber-400 border border-amber-700/30' },
             YELLOW: { id: 'YELLOW', code: 'Tokoh / Figures', name: 'Kuning (Paten Wajib)', colorClass: 'hl-yellow', blockClass: 'block-yellow', badgeBg: 'bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-500/30' },
             GRAY: { id: 'GRAY', code: 'GFX Data & Nama', name: 'Abu-abu (Paten)', colorClass: 'hl-gray', blockClass: 'block-gray', badgeBg: 'bg-slate-500/20 text-slate-700 dark:text-slate-300 border border-slate-500/30' },
@@ -1644,7 +1644,7 @@
         function generateVisualConcept(text, cat) {
             const cleanText = text.replace(/["']/g, '');
             switch (cat.id) {
-                case 'ORANGE': return `Klip eksplanasi b-roll liputan berita (#002D72): ${cleanText.substring(0, 35)}...`;
+                case 'ORANGE': return `Klip eksplanasi b-roll liputan berita (#FF7F00): ${cleanText.substring(0, 35)}...`;
                 case 'YELLOW': return `Close-up shot footage tokoh figure publik: ${cleanText.substring(0, 35)}...`;
                 case 'GRAY': return `Lower-third GFX animasi grafik data / teks nama media: ${cleanText.substring(0, 35)}...`;
                 case 'A_ROLL': return `Talking head presenter berbicara langsung ke kamera di studio`;
