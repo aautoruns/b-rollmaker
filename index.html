@@ -34,7 +34,7 @@
     
     <style>
         /* Highlight styles for prose view */
-        .hl-red, .hl-orange, .hl-yellow, .hl-brown, .hl-lightgreen, .hl-green, .hl-cyan, .hl-blue, .hl-purple, .hl-pink, .hl-black, .hl-gray, .hl-aroll {
+        .hl-red, .hl-orange, .hl-yellow, .hl-brown, .hl-lightgreen, .hl-green, .hl-cyan, .hl-blue, .hl-purple, .hl-pink, .hl-black, .hl-gray, .hl-white, .hl-aroll {
             display: inline;
             padding: 2px 6px;
             margin: 0 1px;
@@ -58,6 +58,7 @@
         .dark .hl-pink { background-color: rgba(236, 72, 153, 0.22); color: #F472B6; border: 1px solid rgba(236, 72, 153, 0.3); }
         .dark .hl-black { background-color: rgba(30, 41, 59, 0.7); color: #F1F5F9; border: 1px solid rgba(148, 163, 184, 0.3); }
         .dark .hl-gray { background-color: rgba(148, 163, 184, 0.22); color: #E2E8F0; border: 1px solid rgba(148, 163, 184, 0.3); }
+        .dark .hl-white { background-color: rgba(255, 255, 255, 0.9); color: #0F172A; border: 1px solid rgba(255, 255, 255, 0.95); font-weight: 600; }
         .dark .hl-aroll { background-color: transparent; color: inherit; font-weight: 400; opacity: 0.9; padding: 0; }
 
         /* Light Theme Highlight Styles */
@@ -73,6 +74,7 @@
         html:not(.dark) .hl-pink { background-color: rgba(236, 72, 153, 0.18); color: #BE185D; border: 1px solid rgba(236, 72, 153, 0.3); }
         html:not(.dark) .hl-black { background-color: rgba(15, 23, 42, 0.12); color: #0F172A; border: 1px solid rgba(15, 23, 42, 0.3); }
         html:not(.dark) .hl-gray { background-color: rgba(148, 163, 184, 0.22); color: #334155; border: 1px solid rgba(148, 163, 184, 0.3); }
+        html:not(.dark) .hl-white { background-color: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; box-shadow: 0 1px 2px rgba(0,0,0,0.06); font-weight: 600; }
         html:not(.dark) .hl-aroll { background-color: transparent; color: inherit; font-weight: 400; opacity: 0.9; padding: 0; }
 
         /* Block shot styles */
@@ -88,6 +90,7 @@
         .block-pink { background-color: rgba(236, 72, 153, 0.12); border-left: 4px solid #EC4899; }
         .block-black { background-color: rgba(30, 41, 59, 0.15); border-left: 4px solid #475569; }
         .block-gray { background-color: rgba(156, 163, 175, 0.12); border-left: 4px solid #9CA3AF; }
+        .block-white { background-color: rgba(255, 255, 255, 0.08); border-left: 4px solid #FFFFFF; }
         .block-aroll { background-color: rgba(0, 0, 0, 0.03); border-left: 4px solid #4B5563; }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -142,7 +145,7 @@
 
             <div class="flex items-center justify-between sm:justify-end gap-2 w-full xl:w-auto overflow-x-auto pb-1 xl:pb-0 scrollbar-none">
                 <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-[#141518] p-1 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
-                    <button onclick="exportLocalProject()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5">
+                    <button onclick="exportLocalProject()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5" title="Unduh File Proyek JSON">
                         <i class="fa-solid fa-download text-emerald-500"></i>
                         <span class="hidden sm:inline">Export</span>
                     </button>
@@ -308,6 +311,14 @@
                             <span class="truncate"><strong class="text-slate-800 dark:text-slate-300 font-bold">Hitam:</strong> Opini, Hipotesis & Netizen 🧠</span>
                         </div>
                         <input type="checkbox" id="chk_color_BLACK" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                    </label>
+
+                    <label class="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-white/10 border-l-4 border-slate-300 dark:border-white cursor-pointer hover:bg-slate-100 dark:hover:bg-white/20 transition shadow-sm">
+                        <div class="flex items-center gap-2 truncate">
+                            <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 shrink-0"></span>
+                            <span class="truncate"><strong class="text-slate-900 dark:text-white font-bold">Putih:</strong> Penanda Ilustrasi AI 🤖</span>
+                        </div>
+                        <input type="checkbox" id="chk_color_WHITE" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-slate-500/10 border-l-4 border-slate-400">
@@ -610,11 +621,11 @@
             BLUE: { id: 'BLUE', code: 'Cinematic / Vision', name: 'Biru', colorClass: 'hl-blue', blockClass: 'block-blue', badgeBg: 'bg-blue-500/20 text-blue-700 dark:text-blue-400 border border-blue-500/30' },
             PURPLE: { id: 'PURPLE', code: 'Direct Quote / Statement', name: 'Ungu', colorClass: 'hl-purple', blockClass: 'block-purple', badgeBg: 'bg-purple-500/20 text-purple-700 dark:text-purple-400 border border-purple-500/30' },
             PINK: { id: 'PINK', code: 'Drama Netizen / Viral', name: 'Pink', colorClass: 'hl-pink', blockClass: 'block-pink', badgeBg: 'bg-pink-500/20 text-pink-700 dark:text-pink-400 border border-pink-500/30' },
-            BLACK: { id: 'BLACK', code: 'Opini & Netizen', name: 'Hitam', colorClass: 'hl-black', blockClass: 'block-black', badgeBg: 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-400 dark:border-slate-600' }
+            BLACK: { id: 'BLACK', code: 'Opini & Netizen', name: 'Hitam', colorClass: 'hl-black', blockClass: 'block-black', badgeBg: 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-400 dark:border-slate-600' },
+            WHITE: { id: 'WHITE', code: 'Ilustrasi AI', name: 'Putih', colorClass: 'hl-white', blockClass: 'block-white', badgeBg: 'bg-white text-slate-900 border border-slate-300 shadow-sm' }
         };
 
-        const OPTIONAL_COLOR_KEYS = ['RED', 'BROWN', 'LIGHTGREEN', 'GREEN', 'CYAN', 'BLUE', 'PURPLE', 'PINK', 'BLACK'];
-
+        const OPTIONAL_COLOR_KEYS = ['RED', 'BROWN', 'LIGHTGREEN', 'GREEN', 'CYAN', 'BLUE', 'PURPLE', 'PINK', 'BLACK', 'WHITE'];
         // APP STATE
         let parsedSentences = [];
         let articleFormat = 'prose';
@@ -865,19 +876,6 @@
             window.showToast("Breakdown Sukses: Oranye Wajib + Maksimal 4 Warna! 🔥", "fa-wand-magic-sparkles", "text-blue-500");
         }
 
-        function setCategoryLimit(catKey, val) {
-            const parsedVal = parseInt(val);
-            if (isNaN(parsedVal) || parsedVal < 0) return;
-            customLimits[catKey] = parsedVal;
-            processArticle();
-        }
-
-        function resetCustomLimits() {
-            customLimits = {};
-            processArticle();
-            window.showToast("Limit klip otomatis dipulihkan!", "fa-rotate-left", "text-emerald-500");
-        }
-
         function generateVisualConcept(text, cat) {
             const cleanText = text.replace(/["']/g, '');
             switch (cat.id) {
@@ -894,6 +892,7 @@
                 case 'PURPLE': return `Kutipan langsung teks ucapan tokoh di layar`;
                 case 'PINK': return `Tampilan komentar reaksi netizen di media sosial`;
                 case 'BLACK': return `Shot konseptual opini publik & persepsi netizen`;
+                case 'WHITE': return `Generate visual ilustrasi AI (Midjourney/DALL-E): ${cleanText.substring(0, 35)}...`;
                 default: return `Footage B-Roll relevan dengan naskah`;
             }
         }
@@ -1578,6 +1577,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
         function exportLocalProject() {
             const rawText = document.getElementById('articleInput')?.value || '';
             const titleVal = document.getElementById('articleTitleInput')?.value || '';
+            const writerVal = document.getElementById('writerSelect')?.value || '';
             if (!rawText.trim() && parsedSentences.length === 0) {
                 window.showToast("Belum ada data script buat di-export nih!", "fa-triangle-exclamation", "text-amber-500");
                 return;
@@ -1588,6 +1588,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                 version: "1.0",
                 exportedAt: new Date().toISOString(),
                 title: titleVal,
+                writer: writerVal,
                 rawText: rawText,
                 parsedSentences: parsedSentences
             };
@@ -1597,7 +1598,8 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `Storyboard_Draft_${new Date().toISOString().slice(0, 10)}.json`;
+            const writerSuffix = writerVal ? `_${writerVal}` : '';
+            link.download = `Storyboard_Draft${writerSuffix}_${new Date().toISOString().slice(0, 10)}.json`;
             link.click();
             URL.revokeObjectURL(url);
 
@@ -1620,6 +1622,20 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                         const titleInput = document.getElementById('articleTitleInput');
                         if (titleInput) titleInput.value = data.title;
                     }
+                    
+                    const writerSelect = document.getElementById('writerSelect');
+                    if (writerSelect) {
+                        const importedWriter = data.writer || data.author || data.penulis || '';
+                        // Pastikan opsi tersedia di dropdown, tambahkan jika inisial kustom
+                        if (importedWriter && !Array.from(writerSelect.options).some(opt => opt.value === importedWriter)) {
+                            const newOpt = document.createElement('option');
+                            newOpt.value = importedWriter;
+                            newOpt.textContent = importedWriter;
+                            writerSelect.appendChild(newOpt);
+                        }
+                        writerSelect.value = importedWriter;
+                    }
+
                     if (data.rawText !== undefined) {
                         const input = document.getElementById('articleInput');
                         if (input) input.value = data.rawText;
@@ -1628,6 +1644,7 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
                     if (data.parsedSentences && Array.isArray(data.parsedSentences) && data.parsedSentences.length > 0) {
                         parsedSentences = data.parsedSentences;
                     } else if (data.rawText) {
+                        updateDisplayTitle();
                         processArticle();
                         return;
                     }
