@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Storyboard & VocaCut AI</title>
+    <title>AMD Work Studio</title>
     <!-- App Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%231A73E8'><path d='M448 32H64C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zM160 96l64 96H128L64 96h96zm128 0l64 96H256l-64-96h96zm128 0v32l-64 64h-32l64-96h32zM64 416V224h384v192H64z'/></svg>">
     <!-- Tailwind CSS -->
@@ -37,6 +37,37 @@
     </script>
     
     <style>
+        /* AMD Media Solid Color Utilities (#002D72 Dominan Tanpa Warna Oranye) */
+        .amd-btn-primary {
+            background-color: #002D72 !important;
+            background-image: none !important;
+            color: #FFFFFF !important;
+            border: 1px solid #002D72 !important;
+            box-shadow: 0 4px 14px rgba(0, 45, 114, 0.35) !important;
+            transition: all 0.2s ease !important;
+        }
+        .amd-btn-primary:hover {
+            background-color: #003d99 !important;
+            border-color: #003d99 !important;
+            transform: translateY(-0.5px);
+        }
+        .amd-text-gradient {
+            color: #60A5FA !important;
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: #60A5FA !important;
+        }
+        .amd-icon-gradient {
+            color: #38BDF8 !important;
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: #38BDF8 !important;
+        }
+        .amd-pill-active {
+            border-color: #002D72 !important;
+            background-color: rgba(0, 45, 114, 0.22) !important;
+        }
+
         /* Highlight styles for prose view */
         .hl-red, .hl-orange, .hl-yellow, .hl-brown, .hl-lightgreen, .hl-green, .hl-cyan, .hl-blue, .hl-purple, .hl-pink, .hl-black, .hl-gray, .hl-white, .hl-aroll {
             display: inline;
@@ -51,7 +82,7 @@
 
         /* Dark Theme Highlight Styles */
         .dark .hl-red { background-color: rgba(239, 68, 68, 0.22); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-        .dark .hl-orange { background-color: rgba(249, 115, 22, 0.22); color: #FB923C; border: 1px solid rgba(249, 115, 22, 0.3); }
+        .dark .hl-orange { background-color: rgba(0, 45, 114, 0.45); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.45); }
         .dark .hl-yellow { background-color: rgba(234, 179, 8, 0.25); color: #FDE047; border: 1px solid rgba(234, 179, 8, 0.35); }
         .dark .hl-brown { background-color: rgba(180, 83, 9, 0.25); color: #FDBA74; border: 1px solid rgba(180, 83, 9, 0.35); }
         .dark .hl-lightgreen { background-color: rgba(132, 204, 22, 0.22); color: #A3E635; border: 1px solid rgba(132, 204, 22, 0.3); }
@@ -67,7 +98,7 @@
 
         /* Light Theme Highlight Styles */
         html:not(.dark) .hl-red { background-color: rgba(239, 68, 68, 0.16); color: #B91C1C; border: 1px solid rgba(239, 68, 68, 0.3); }
-        html:not(.dark) .hl-orange { background-color: rgba(249, 115, 22, 0.16); color: #C2410C; border: 1px solid rgba(249, 115, 22, 0.3); }
+        html:not(.dark) .hl-orange { background-color: rgba(0, 45, 114, 0.14); color: #002D72; border: 1px solid rgba(0, 45, 114, 0.35); }
         html:not(.dark) .hl-yellow { background-color: rgba(234, 179, 8, 0.22); color: #A16207; border: 1px solid rgba(234, 179, 8, 0.35); }
         html:not(.dark) .hl-brown { background-color: rgba(180, 83, 9, 0.18); color: #78350F; border: 1px solid rgba(180, 83, 9, 0.35); }
         html:not(.dark) .hl-lightgreen { background-color: rgba(132, 204, 22, 0.22); color: #4D7C0F; border: 1px solid rgba(132, 204, 22, 0.3); }
@@ -83,7 +114,7 @@
 
         /* Block shot styles */
         .block-red { background-color: rgba(234, 67, 53, 0.12); border-left: 4px solid #EA4335; }
-        .block-orange { background-color: rgba(249, 115, 22, 0.12); border-left: 4px solid #F97316; }
+        .block-orange { background-color: rgba(0, 45, 114, 0.16); border-left: 4px solid #002D72; }
         .block-yellow { background-color: rgba(251, 188, 4, 0.12); border-left: 4px solid #FBBC04; }
         .block-brown { background-color: rgba(180, 83, 9, 0.12); border-left: 4px solid #D97706; }
         .block-lightgreen { background-color: rgba(132, 204, 22, 0.12); border-left: 4px solid #84CC16; }
@@ -131,121 +162,146 @@
             margin: 0;
         }
 
+        /* Animasi halus untuk kursor streaming ParafraseAI */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .streaming-cursor::after {
+            content: '▋';
+            display: inline-block;
+            margin-left: 3px;
+            color: #6366f1;
+            animation: blink 0.8s infinite;
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
-        .dark ::-webkit-scrollbar-thumb { background: #2E3137; }
-        ::-webkit-scrollbar-thumb:hover { background: #64748B; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        ::-webkit-scrollbar-thumb:hover { background: #002D72; }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-[#141518] text-slate-800 dark:text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200 overflow-x-hidden">
+<body class="bg-slate-100 dark:bg-[#141518] text-slate-800 dark:text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-[#002D72] selection:text-white transition-colors duration-200 overflow-x-hidden">
 
     <!-- Unified Master Header -->
-    <header class="border-b border-slate-200 dark:border-[#2E3137] bg-white/95 dark:bg-[#1A1C20]/95 backdrop-blur-md sticky top-0 z-40 px-3 sm:px-6 lg:px-8 py-2.5 shadow-sm">
+    <header class="border-b border-slate-200 dark:border-[#2E3137] bg-white/95 dark:bg-[#1F2125]/95 backdrop-blur-md sticky top-0 z-40 px-3 sm:px-6 lg:px-8 py-2.5 shadow-sm">
         <div class="max-w-[1850px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-3">
             
             <!-- Brand & Master Studio Switcher -->
             <div class="flex flex-wrap items-center justify-between w-full xl:w-auto gap-3">
                 <div class="flex items-center space-x-3 shrink-0">
-                    <div id="brandLogoBox" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0 transition-colors">
+                    <div id="brandLogoBox" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl amd-btn-primary flex items-center justify-center shrink-0 transition-colors">
                         <i id="brandLogoIcon" class="fa-solid fa-clapperboard text-white text-lg sm:text-xl"></i>
                     </div>
                     <div>
-                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5 leading-tight">
-                            Studio Storyboard <span class="text-blue-500">&</span> <span class="text-emerald-400">VocaCut AI</span>
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5 leading-tight flex-wrap">
+                            AMD <span class="text-[#002D72] dark:text-[#60A5FA]">Work Studio</span>
                         </h1>
-                        <p id="brandSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Auto-Highlight B-Roll & Smart Intonation VO Cutter ✨</p>
+                        <p id="brandSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">B-Roll Highlight, Smart VO Cutter & Parafrase Multi-Gaya ✨</p>
                     </div>
                 </div>
 
-                <!-- Master Workspace Switcher (Storyboard B-Roll vs VocaCut AI) -->
-                <div class="flex items-center gap-1 bg-slate-200/80 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] p-1 rounded-xl shadow-inner">
-                    <button id="appSwitchStoryboard" onclick="switchMasterStudio('storyboard')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white shadow transition flex items-center gap-1.5">
+                <!-- Master Workspace Switcher (Storyboard B-Roll vs VocaCut AI vs ParafraseAI) -->
+                <div class="flex items-center gap-1 bg-slate-200/80 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] p-1 rounded-xl shadow-inner overflow-x-auto max-w-full">
+                    <button id="appSwitchStoryboard" onclick="switchMasterStudio('storyboard')" class="px-3 py-1.5 text-xs font-bold rounded-lg amd-btn-primary flex items-center gap-1.5 shrink-0">
                         <i class="fa-solid fa-clapperboard"></i>
                         <span>Storyboard B-Roll 🎬</span>
                     </button>
-                    <button id="appSwitchVocacut" onclick="switchMasterStudio('vocacut')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-wave-square text-emerald-400"></i>
-                        <span>VocaCut AI (VO Cutter) 🎙️</span>
+                    <button id="appSwitchVocacut" onclick="switchMasterStudio('vocacut')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#002D72] dark:hover:text-[#60A5FA] transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-wave-square text-cyan-400"></i>
+                        <span>VocaCut AI 🎙️</span>
+                    </button>
+                    <button id="appSwitchParafrase" onclick="switchMasterStudio('parafrase')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#002D72] dark:hover:text-[#60A5FA] transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
+                        <span>ParafraseAI ✍️</span>
                     </button>
                 </div>
             </div>
 
             <!-- Storyboard Specific Header Metrics -->
-            <div id="storyboardHeaderMetrics" class="hidden xl:flex items-center gap-2 bg-slate-200/70 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] rounded-xl p-1 text-xs font-medium">
-                <div class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono flex items-center gap-1.5 text-xs">
-                    <i class="fa-solid fa-film"></i>
+            <div id="storyboardHeaderMetrics" class="hidden xl:flex items-center gap-1.5 bg-slate-200/70 dark:bg-[#141518] border border-slate-300 dark:border-[#2E3137] rounded-xl p-1 text-xs font-medium shrink-0">
+                <div class="h-7 px-2.5 rounded-lg bg-[#002D72]/15 dark:bg-[#002D72]/35 text-[#002D72] dark:text-[#93C5FD] font-mono inline-flex items-center gap-1.5 text-xs border border-[#002D72]/40 whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-film text-sky-400"></i>
                     <span>B-Roll: <strong id="metricBRoll">0% (0)</strong></span>
                 </div>
-                <div class="px-3 py-1 rounded-lg bg-slate-300 dark:bg-slate-800 text-slate-800 dark:text-slate-300 font-mono flex items-center gap-1.5 text-xs">
-                    <i class="fa-solid fa-user-large"></i>
+                <div class="h-7 px-2.5 rounded-lg bg-slate-300 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono inline-flex items-center gap-1.5 text-xs whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-user-large text-emerald-400"></i>
                     <span>A-Roll: <strong id="metricARoll">0% (0)</strong></span>
                 </div>
-                <div class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono flex items-center gap-1.5 text-xs">
-                    <i class="fa-solid fa-clock"></i>
+                <div class="h-7 px-2.5 rounded-lg bg-[#002D72]/15 dark:bg-[#002D72]/35 text-[#002D72] dark:text-[#93C5FD] font-mono inline-flex items-center gap-1.5 text-xs border border-[#002D72]/40 whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-clock text-amber-400"></i>
                     <span>Durasi: <strong id="metricDuration">0s</strong></span>
                 </div>
             </div>
 
             <!-- Right Global Controls -->
-            <div class="flex items-center justify-between sm:justify-end gap-2 w-full xl:w-auto overflow-x-auto pb-1 xl:pb-0 scrollbar-none">
+            <div class="flex items-center justify-between sm:justify-end gap-2 w-full xl:w-auto overflow-x-auto pb-1 xl:pb-0 scrollbar-none shrink-0">
                 
                 <!-- Controls Khusus Storyboard -->
                 <div id="storyboardHeaderActions" class="flex items-center gap-2 shrink-0">
                     <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-[#141518] p-1 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
-                        <button onclick="exportLocalProject()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5" title="Unduh File Proyek JSON">
-                            <i class="fa-solid fa-download text-emerald-500"></i>
+                        <button onclick="exportLocalProject()" class="h-7 px-2.5 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0" title="Unduh File Proyek JSON">
+                            <i class="fa-solid fa-download text-sky-400"></i>
                             <span class="hidden sm:inline">Export</span>
                         </button>
                         
-                        <button onclick="triggerLocalImport()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-import text-amber-500"></i>
+                        <button onclick="triggerLocalImport()" class="h-7 px-2.5 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                            <i class="fa-solid fa-file-import text-emerald-400"></i>
                             <span class="hidden sm:inline">Import</span>
                         </button>
                         <input type="file" id="localFileInput" accept=".json" onchange="importLocalProject(event)" class="hidden">
 
-                        <button onclick="openHistoryModal()" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-clock-rotate-left text-amber-500"></i>
+                        <button onclick="openHistoryModal()" class="h-7 px-2.5 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                            <i class="fa-solid fa-clock-rotate-left text-purple-400"></i>
                             <span class="hidden md:inline">History</span>
                         </button>
                     </div>
 
-                    <button onclick="openTeleprompter()" class="px-2.5 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition flex items-center gap-1.5 shadow-sm shrink-0">
-                        <i class="fa-solid fa-circle-play text-amber-400"></i> <span>Prompter 📺</span>
+                    <button onclick="openTeleprompter()" class="h-9 px-2.5 text-xs font-bold amd-btn-primary rounded-xl transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-circle-play text-cyan-300"></i> <span>Prompter 📺</span>
                     </button>
 
                     <div class="flex items-center gap-1 shrink-0">
-                        <button onclick="loadSampleArticle()" class="px-2.5 py-1.5 text-xs font-semibold bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-xl transition flex items-center gap-1 shadow-sm">
-                            <i class="fa-solid fa-folder-open text-blue-500"></i> <span class="hidden sm:inline">Contoh</span>
+                        <button onclick="loadSampleArticle()" class="h-9 px-2.5 text-xs font-semibold bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] hover:border-[#002D72] text-slate-800 dark:text-slate-200 rounded-xl transition inline-flex items-center gap-1 shadow-sm whitespace-nowrap shrink-0">
+                            <i class="fa-solid fa-folder-open text-amber-400"></i> <span class="hidden sm:inline">Contoh</span>
                         </button>
                         
-                        <button onclick="resetAll()" class="px-2.5 py-1.5 text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl border border-red-500/20 transition flex items-center gap-1">
-                            <i class="fa-solid fa-rotate-right"></i>
+                        <button onclick="resetAll()" class="h-9 px-2.5 text-xs font-semibold bg-[#002D72]/15 hover:bg-[#002D72]/25 text-[#002D72] dark:text-[#93C5FD] rounded-xl border border-[#002D72]/40 transition inline-flex items-center gap-1 shrink-0">
+                            <i class="fa-solid fa-rotate-right text-rose-400"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- Controls Khusus VocaCut AI -->
                 <div id="vocacutHeaderActions" class="hidden items-center gap-2 shrink-0">
-                    <button id="btn-load-demo-top" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <button id="btn-load-demo-top" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:border-[#002D72] text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-300 dark:border-slate-700 transition flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-400"></i>
                         <span>Muat Contoh VO Demo</span>
                     </button>
 
-                    <label for="audio-file-input" class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition shadow-lg shadow-emerald-500/20 flex items-center gap-1.5">
-                        <i data-lucide="upload" class="w-3.5 h-3.5 stroke-[2.3]"></i>
+                    <label for="audio-file-input" class="cursor-pointer px-3.5 py-1.5 rounded-xl amd-btn-primary text-xs font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 stroke-[2.3] text-white"></i>
                         <span>Unggah VO</span>
                     </label>
                     <input id="audio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="hidden" />
                 </div>
 
+                <!-- Controls Khusus ParafraseAI -->
+                <div id="parafraseHeaderActions" class="hidden items-center gap-2 shrink-0">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-[#002D72]/15 dark:bg-[#002D72]/40 text-[#002D72] dark:text-[#93C5FD] border border-[#002D72]/40">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                        Turbo Stream (< 5dtk)
+                    </span>
+                </div>
+
                 <!-- Theme Toggle (Selalu Tampil) -->
                 <div class="flex items-center p-0.5 bg-slate-200 dark:bg-slate-800 rounded-xl border border-slate-300 dark:border-[#2E3137] shrink-0">
                     <button id="themeBtnLight" onclick="setThemeMode('light')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1">
-                        <i class="fa-solid fa-sun text-amber-500"></i>
+                        <i class="fa-solid fa-sun text-amber-400"></i>
                     </button>
                     <button id="themeBtnDark" onclick="setThemeMode('dark')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1">
-                        <i class="fa-solid fa-moon text-blue-400"></i>
+                        <i class="fa-solid fa-moon text-sky-300"></i>
                     </button>
                 </div>
 
@@ -263,24 +319,24 @@
             <div class="bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] rounded-2xl p-4 shadow-md">
                 <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200 dark:border-[#2E3137]">
                     <h2 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                        <i class="fa-solid fa-palette text-blue-500"></i>
+                        <i class="fa-solid fa-palette text-sky-400"></i>
                         Palet Warna B-Roll 🌈
                     </h2>
-                    <span class="text-[10px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded-full font-mono">Real-time ⚡</span>
+                    <span class="text-[10px] font-semibold bg-[#002D72]/15 dark:bg-[#002D72]/40 text-[#002D72] dark:text-[#93C5FD] border border-[#002D72]/40 px-2 py-0.5 rounded-full font-mono">Real-time ⚡</span>
                 </div>
 
                 <div class="mb-3 flex flex-col gap-1.5 bg-slate-100 dark:bg-[#16171A] border border-slate-200 dark:border-[#282B30] p-2.5 rounded-xl text-xs">
                     <div class="flex items-center justify-between mb-0.5">
-                        <span class="text-slate-800 dark:text-slate-300 font-bold flex items-center gap-1 text-[11px]"><i class="fa-solid fa-bolt text-amber-500"></i> Preset Vibe:</span>
-                        <button onclick="applyPreset('all')" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-semibold">Reset Warna 🔄</button>
+                        <span class="text-slate-800 dark:text-slate-200 font-bold flex items-center gap-1 text-[11px]"><i class="fa-solid fa-bolt text-amber-400"></i> Preset Vibe:</span>
+                        <button onclick="applyPreset('all')" class="text-[11px] text-[#002D72] dark:text-[#60A5FA] hover:underline font-semibold">Reset Warna 🔄</button>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5 w-full">
-                        <button onclick="applyPreset('problem_stakes')" id="preset_problem_stakes" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-300 hover:border-blue-500 transition text-left text-[11px] font-medium truncate">🚨 1. Problem</button>
-                        <button onclick="applyPreset('curiosity_gap')" id="preset_curiosity_gap" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-300 hover:border-blue-500 transition text-left text-[11px] font-medium truncate">🔍 2. Curiosity</button>
-                        <button onclick="applyPreset('shock_numbers')" id="preset_shock_numbers" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-300 hover:border-blue-500 transition text-left text-[11px] font-medium truncate">📊 3. Data GFX</button>
-                        <button onclick="applyPreset('human_story')" id="preset_human_story" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-300 hover:border-blue-500 transition text-left text-[11px] font-medium truncate">👤 4. Story</button>
-                        <button onclick="applyPreset('micro_reveal')" id="preset_micro_reveal" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-300 hover:border-blue-500 transition text-left text-[11px] font-medium truncate">🔓 5. Reveal</button>
-                        <button onclick="applyPreset('before_after')" id="preset_before_after" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-300 hover:border-blue-500 transition text-left text-[11px] font-medium truncate">🔄 6. Before/After</button>
+                        <button onclick="applyPreset('problem_stakes')" id="preset_problem_stakes" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-200 hover:border-[#002D72] transition text-left text-[11px] font-medium truncate">🚨 1. Problem</button>
+                        <button onclick="applyPreset('curiosity_gap')" id="preset_curiosity_gap" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-200 hover:border-[#002D72] transition text-left text-[11px] font-medium truncate">🔍 2. Curiosity</button>
+                        <button onclick="applyPreset('shock_numbers')" id="preset_shock_numbers" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-200 hover:border-[#002D72] transition text-left text-[11px] font-medium truncate">📊 3. Data GFX</button>
+                        <button onclick="applyPreset('human_story')" id="preset_human_story" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-200 hover:border-[#002D72] transition text-left text-[11px] font-medium truncate">👤 4. Story</button>
+                        <button onclick="applyPreset('micro_reveal')" id="preset_micro_reveal" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-200 hover:border-[#002D72] transition text-left text-[11px] font-medium truncate">🔓 5. Reveal</button>
+                        <button onclick="applyPreset('before_after')" id="preset_before_after" class="preset-btn p-1.5 rounded-lg bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] text-slate-700 dark:text-slate-200 hover:border-[#002D72] transition text-left text-[11px] font-medium truncate">🔄 6. Before/After</button>
                     </div>
                 </div>
 
@@ -290,17 +346,17 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
                             <span class="truncate"><strong class="text-red-700 dark:text-red-400 font-bold">Merah:</strong> Drama, Conflict & Chaos Vibe 🚨</span>
                         </div>
-                        <input type="checkbox" id="chk_color_RED" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_RED" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
-                    <label class="flex items-center justify-between p-2 rounded-xl bg-orange-500/10 border-l-4 border-orange-500">
+                    <label class="flex items-center justify-between p-2 rounded-xl bg-[#002D72]/15 dark:bg-[#002D72]/35 border-l-4 border-[#002D72]">
                         <div class="flex items-center gap-2 truncate">
-                            <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
-                            <span class="truncate"><strong class="text-orange-700 dark:text-orange-400 font-bold">Oranye:</strong> Pemberitaan & Eksplanasi 📰</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#002D72] border border-blue-400 shrink-0"></span>
+                            <span class="truncate"><strong class="text-[#002D72] dark:text-[#93C5FD] font-bold">Biru Navy (#002D72):</strong> Pemberitaan & Eksplanasi 📰</span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <span class="text-[10px] font-bold bg-slate-300 dark:bg-slate-800 text-amber-700 dark:text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/30">Paten 📌</span>
-                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-blue-600 rounded opacity-60 cursor-not-allowed">
+                            <span class="text-[10px] font-bold bg-[#002D72] text-white px-1.5 py-0.5 rounded border border-blue-400/30">Paten 📌</span>
+                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-[#002D72] rounded opacity-80 cursor-not-allowed">
                         </div>
                     </label>
 
@@ -309,7 +365,7 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-amber-700 shrink-0"></span>
                             <span class="truncate"><strong class="text-amber-800 dark:text-amber-400 font-bold">Cokelat:</strong> Formasi & Taktik Sepakbola ⚽</span>
                         </div>
-                        <input type="checkbox" id="chk_color_BROWN" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_BROWN" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-amber-500/10 border-l-4 border-amber-400">
@@ -319,7 +375,7 @@
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[10px] font-bold bg-slate-300 dark:bg-slate-800 text-amber-700 dark:text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/30">Paten 📌</span>
-                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-blue-600 rounded opacity-60 cursor-not-allowed">
+                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-[#002D72] rounded opacity-60 cursor-not-allowed">
                         </div>
                     </label>
 
@@ -328,7 +384,7 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-lime-500 shrink-0"></span>
                             <span class="truncate"><strong class="text-lime-700 dark:text-lime-400 font-bold">Hijau Muda:</strong> Sejarah, Nostalgia & Unik 📜</span>
                         </div>
-                        <input type="checkbox" id="chk_color_LIGHTGREEN" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_LIGHTGREEN" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-emerald-500/10 border-l-4 border-emerald-500 cursor-pointer hover:bg-emerald-500/20 transition">
@@ -336,7 +392,7 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
                             <span class="truncate"><strong class="text-emerald-700 dark:text-emerald-400 font-bold">Hijau:</strong> Bisnis, Keuangan & Ekonomi 💸</span>
                         </div>
-                        <input type="checkbox" id="chk_color_GREEN" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_GREEN" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-cyan-500/10 border-l-4 border-cyan-500 cursor-pointer hover:bg-cyan-500/20 transition">
@@ -344,15 +400,15 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 shrink-0"></span>
                             <span class="truncate"><strong class="text-cyan-700 dark:text-cyan-400 font-bold">Cyan:</strong> Info Terhangat & Investigation 🕵️‍♂️</span>
                         </div>
-                        <input type="checkbox" id="chk_color_CYAN" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_CYAN" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-blue-500/10 border-l-4 border-blue-500 cursor-pointer hover:bg-blue-500/20 transition">
                         <div class="flex items-center gap-2 truncate">
                             <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
-                            <span class="truncate"><strong class="text-blue-700 dark:text-blue-400 font-bold">Biru:</strong> Visi Masa Depan & Cinematic 🎥</span>
+                            <span class="truncate"><strong class="text-blue-700 dark:text-blue-400 font-bold">Biru Langit:</strong> Visi Masa Depan & Cinematic 🎥</span>
                         </div>
-                        <input type="checkbox" id="chk_color_BLUE" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_BLUE" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-purple-500/10 border-l-4 border-purple-500 cursor-pointer hover:bg-purple-500/20 transition">
@@ -360,7 +416,7 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shrink-0"></span>
                             <span class="truncate"><strong class="text-purple-700 dark:text-purple-400 font-bold">Ungu:</strong> Direct Quote / Statement 💬</span>
                         </div>
-                        <input type="checkbox" id="chk_color_PURPLE" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_PURPLE" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-pink-500/10 border-l-4 border-pink-500 cursor-pointer hover:bg-pink-500/20 transition">
@@ -368,7 +424,7 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-pink-500 shrink-0"></span>
                             <span class="truncate"><strong class="text-pink-700 dark:text-pink-400 font-bold">Pink:</strong> Bentrokan & Drama Netizen 🔥</span>
                         </div>
-                        <input type="checkbox" id="chk_color_PINK" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_PINK" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-slate-200 dark:bg-slate-700/20 border-l-4 border-slate-600 cursor-pointer hover:bg-slate-300 dark:hover:bg-slate-700/30 transition">
@@ -376,7 +432,7 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
                             <span class="truncate"><strong class="text-slate-800 dark:text-slate-300 font-bold">Hitam:</strong> Opini, Hipotesis & Netizen 🧠</span>
                         </div>
-                        <input type="checkbox" id="chk_color_BLACK" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_BLACK" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-white/10 border-l-4 border-slate-300 dark:border-white cursor-pointer hover:bg-slate-100 dark:hover:bg-white/20 transition shadow-sm">
@@ -384,7 +440,7 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 shrink-0"></span>
                             <span class="truncate"><strong class="text-slate-900 dark:text-white font-bold">Putih:</strong> Penanda Ilustrasi AI 🤖</span>
                         </div>
-                        <input type="checkbox" id="chk_color_WHITE" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer rounded">
+                        <input type="checkbox" id="chk_color_WHITE" onchange="handleColorCheckboxChange(this)" class="w-3.5 h-3.5 accent-[#002D72] cursor-pointer rounded">
                     </label>
 
                     <label class="flex items-center justify-between p-2 rounded-xl bg-slate-500/10 border-l-4 border-slate-400">
@@ -394,7 +450,7 @@
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[10px] font-bold bg-slate-300 dark:bg-slate-800 text-amber-700 dark:text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/30">Paten 📌</span>
-                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-blue-600 rounded opacity-60 cursor-not-allowed">
+                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-[#002D72] rounded opacity-60 cursor-not-allowed">
                         </div>
                     </label>
 
@@ -405,7 +461,7 @@
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[10px] font-bold bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded">Paten 📌</span>
-                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-blue-600 rounded opacity-60 cursor-not-allowed">
+                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-[#002D72] rounded opacity-60 cursor-not-allowed">
                         </div>
                     </label>
                 </div>
@@ -416,12 +472,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <div class="sm:col-span-7">
                         <label for="articleTitleInput" class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">Judul Naskah 📝:</label>
-                        <input type="text" id="articleTitleInput" oninput="updateDisplayTitle()" placeholder="Ketik judul naskah lu..." class="w-full bg-slate-100 dark:bg-[#16171A] border border-slate-300 dark:border-[#2E3137] text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-blue-500 transition">
+                        <input type="text" id="articleTitleInput" oninput="updateDisplayTitle()" placeholder="Ketik judul naskah lu..." class="w-full bg-slate-100 dark:bg-[#16171A] border border-slate-300 dark:border-[#2E3137] text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#002D72] transition">
                     </div>
                     <div class="sm:col-span-5">
                         <label for="writerSelect" class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">Penulis Artikel 👤:</label>
                         <div class="flex items-center gap-1">
-                            <select id="writerSelect" onchange="updateDisplayTitle()" class="w-full bg-slate-100 dark:bg-[#16171A] border border-slate-300 dark:border-[#2E3137] text-slate-900 dark:text-slate-100 rounded-xl px-2.5 py-2 text-xs font-bold focus:outline-none focus:border-blue-500 transition cursor-pointer">
+                            <select id="writerSelect" onchange="updateDisplayTitle()" class="w-full bg-slate-100 dark:bg-[#16171A] border border-slate-300 dark:border-[#2E3137] text-slate-900 dark:text-slate-100 rounded-xl px-2.5 py-2 text-xs font-bold focus:outline-none focus:border-[#002D72] transition cursor-pointer">
                                 <option value="">- Pilih Writer -</option>
                                 <option value="MA">MA</option>
                                 <option value="MLL">MLL</option>
@@ -429,7 +485,7 @@
                                 <option value="ZR">ZR</option>
                             </select>
                             <button onclick="copyWriterTag()" class="px-2.5 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-[#2E3137] rounded-xl text-xs font-bold transition shrink-0" title="Copas Inisial Penulis">
-                                <i class="fa-solid fa-copy text-blue-500"></i> Copas
+                                <i class="fa-solid fa-copy text-sky-400"></i> Copas
                             </button>
                         </div>
                     </div>
@@ -437,15 +493,15 @@
 
                 <div class="flex items-center justify-between">
                     <label for="articleInput" class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-lines text-blue-500"></i> Script / Naskah
+                        <i class="fa-solid fa-file-lines text-emerald-400"></i> Script / Naskah
                     </label>
-                    <span class="text-xs font-mono font-semibold text-slate-600 dark:text-slate-400 bg-slate-200 dark:bg-slate-800 px-2.5 py-0.5 rounded-md" id="wordCountLabel">0 Kata</span>
+                    <span class="text-xs font-mono font-semibold text-[#002D72] dark:text-[#93C5FD] bg-slate-200 dark:bg-slate-800 px-2.5 py-0.5 rounded-md" id="wordCountLabel">0 Kata</span>
                 </div>
                 
-                <textarea id="articleInput" oninput="updateWordCount()" class="w-full flex-1 min-h-[160px] bg-slate-100 dark:bg-[#16171A] border border-slate-300 dark:border-[#2E3137] text-slate-900 dark:text-slate-200 rounded-xl p-3 text-xs font-mono resize-y leading-relaxed focus:outline-none focus:border-blue-500 transition" placeholder="[Paste naskah/script lu di sini, langsung di-highlight auto sat-set...]"></textarea>
+                <textarea id="articleInput" oninput="updateWordCount()" class="w-full flex-1 min-h-[160px] bg-slate-100 dark:bg-[#16171A] border border-slate-300 dark:border-[#2E3137] text-slate-900 dark:text-slate-200 rounded-xl p-3 text-xs font-mono resize-y leading-relaxed focus:outline-none focus:border-[#002D72] transition" placeholder="[Paste naskah/script lu di sini, langsung di-highlight auto sat-set...]"></textarea>
                 
-                <button onclick="processArticle()" class="w-full py-2.5 px-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> Gaskeun Highlight & Breakdown! 🔥
+                <button onclick="processArticle()" class="w-full py-2.5 px-3 amd-btn-primary font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs text-cyan-300"></i> Gaskeun Highlight & Breakdown! 🔥
                 </button>
             </div>
         </section>
@@ -453,26 +509,26 @@
         <section class="lg:col-span-8 flex flex-col gap-4">
             <div class="bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-md">
                 <div class="flex items-center gap-1 bg-slate-100 dark:bg-[#16171A] border border-slate-200 dark:border-[#282B30] p-1 rounded-xl">
-                    <button id="tabBtn1" onclick="switchTab('highlightedText')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition flex items-center gap-1.5 shadow">
-                        <i class="fa-solid fa-highlighter"></i> Script Ber-Highlight 🎨
+                    <button id="tabBtn1" onclick="switchTab('highlightedText')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg amd-btn-primary transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-highlighter text-cyan-300"></i> Script Ber-Highlight 🎨
                     </button>
-                    <button id="tabBtn3" onclick="switchTab('assetSummary')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-list-check"></i> Spill Aset B-Roll 📦
+                    <button id="tabBtn3" onclick="switchTab('assetSummary')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#002D72] dark:hover:text-[#60A5FA] transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-emerald-400"></i> Spill Aset B-Roll 📦
                     </button>
-                    <button id="tabBtnResume" onclick="switchTab('articleResume')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-bolt text-amber-500"></i> Resume Artikel ⚡
+                    <button id="tabBtnResume" onclick="switchTab('articleResume')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#002D72] dark:hover:text-[#60A5FA] transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt text-amber-400"></i> Resume Artikel ⚡
                     </button>
                 </div>
 
                 <div class="flex items-center gap-1.5 flex-wrap">
-                    <button onclick="copyFormattedScript()" class="px-2.5 py-1.5 text-xs font-semibold bg-slate-200 dark:bg-slate-800/80 border border-slate-300 dark:border-[#2E3137] hover:bg-slate-300 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg shadow-sm transition flex items-center gap-1.5" title="Salin naskah ke clipboard">
-                        <i class="fa-solid fa-copy text-blue-500"></i> Copy 📋
+                    <button onclick="copyFormattedScript()" class="px-2.5 py-1.5 text-xs font-semibold bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-[#2E3137] hover:border-[#002D72] text-slate-800 dark:text-slate-200 rounded-lg shadow-sm transition flex items-center gap-1.5" title="Salin naskah ke clipboard">
+                        <i class="fa-solid fa-copy text-sky-400"></i> Copy 📋
                     </button>
-                    <button onclick="exportToPDF()" class="px-2.5 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-pdf"></i> PDF 📄
+                    <button onclick="exportToPDF()" class="px-2.5 py-1.5 text-xs font-bold amd-btn-primary rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-pdf text-rose-300"></i> PDF 📄
                     </button>
-                    <button onclick="exportToImage('jpg')" class="px-2.5 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-image"></i> JPG 🖼️
+                    <button onclick="exportToImage('jpg')" class="px-2.5 py-1.5 text-xs font-bold amd-btn-primary rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-image text-emerald-300"></i> JPG 🖼️
                     </button>
                 </div>
             </div>
@@ -487,14 +543,14 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <label class="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 font-medium cursor-pointer bg-slate-100 dark:bg-[#16171A] border border-slate-200 dark:border-[#282B30] px-2.5 py-1 rounded-xl" title="Tampilkan catatan visual langsung di sela-sela paragraf">
-                                <input type="checkbox" id="showInlineVisuals" onchange="renderHighlightedOutput()" class="accent-blue-600 rounded">
+                                <input type="checkbox" id="showInlineVisuals" onchange="renderHighlightedOutput()" class="accent-[#002D72] rounded">
                                 <span>Tampil Catatan Visual Inline 👁️</span>
                             </label>
                             <div class="flex items-center gap-1 bg-slate-100 dark:bg-[#16171A] border border-slate-200 dark:border-[#282B30] p-1 rounded-xl text-xs">
-                                <button id="viewProseBtn" onclick="toggleArticleFormat('prose')" class="px-2.5 py-0.5 rounded bg-blue-600 text-white font-bold transition">
+                                <button id="viewProseBtn" onclick="toggleArticleFormat('prose')" class="px-2.5 py-0.5 rounded amd-btn-primary font-bold transition">
                                     Paragraf Docs
                                 </button>
-                                <button id="viewBlocksBtn" onclick="toggleArticleFormat('blocks')" class="px-2.5 py-0.5 rounded text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium transition">
+                                <button id="viewBlocksBtn" onclick="toggleArticleFormat('blocks')" class="px-2.5 py-0.5 rounded text-slate-500 dark:text-slate-400 hover:text-[#002D72] dark:hover:text-[#60A5FA] font-medium transition">
                                     Block Shot
                                 </button>
                             </div>
@@ -502,16 +558,16 @@
                     </div>
 
                     <div class="bg-slate-100 dark:bg-[#16171A] border border-slate-200 dark:border-[#282B30] rounded-xl p-3.5 text-center shadow-inner">
-                        <span class="text-[10px] uppercase font-mono font-bold tracking-wider text-blue-600 dark:text-blue-400 block mb-0.5">Judul Naskah:</span>
+                        <span class="text-[10px] uppercase font-mono font-bold tracking-wider amd-text-gradient block mb-0.5">Judul Naskah:</span>
                         <h2 id="displayArticleTitle" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">
                             [ Belum Ada Judul Naskah ]
                         </h2>
                     </div>
 
-                    <div id="highlightedScriptOutput" onmouseup="handleCustomTextSelection(event)" class="p-4 bg-slate-50 dark:bg-[#16171A] border border-slate-200 dark:border-[#282B30] rounded-xl min-h-[360px] relative select-text">
-                        <div class="text-center py-14 text-slate-500 flex flex-col items-center gap-3">
-                            <i class="fa-solid fa-wand-magic-sparkles text-4xl text-blue-500/30 animate-pulse"></i>
-                            <p class="text-xs font-medium">Belum ada script nih! Paste naskah lu di panel kiri terus klik <strong>"Gaskeun Highlight & Breakdown!"</strong> ✨</p>
+                    <div id="highlightedScriptOutput" onmouseup="handleCustomTextSelection(event)" class="p-4 bg-slate-50 dark:bg-[#121212] border border-slate-200 dark:border-[#282B30] rounded-xl min-h-[360px] relative select-text">
+                        <div class="text-center py-14 text-slate-500 dark:text-slate-400 flex flex-col items-center gap-3">
+                            <i class="fa-solid fa-wand-magic-sparkles text-4xl text-sky-400/70 animate-pulse"></i>
+                            <p class="text-xs font-medium">Belum ada script nih! Paste naskah lu di panel kiri terus klik <strong class="text-[#002D72] dark:text-[#60A5FA]">"Gaskeun Highlight & Breakdown!"</strong> ✨</p>
                         </div>
                     </div>
                 </div>
@@ -567,22 +623,22 @@
     <main id="vocacutMainWorkspace" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-col gap-6">
 
         <!-- Dropzone Awal -->
-        <section id="dropzone-section" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-800 hover:border-emerald-500/50 bg-white dark:bg-slate-900/50 p-8 sm:p-12 text-center transition-all duration-200 flex flex-col items-center justify-center gap-4 shadow-sm">
-            <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-emerald-500 dark:text-emerald-400 shadow-inner">
+        <section id="dropzone-section" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700/80 hover:border-[#002D72] bg-white dark:bg-slate-900/50 p-8 sm:p-12 text-center transition-all duration-200 flex flex-col items-center justify-center gap-4 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-cyan-400 shadow-inner">
                 <i data-lucide="mic" class="w-8 h-8"></i>
             </div>
             <div class="max-w-xl space-y-1.5">
                 <h2 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">Tarik & Lepas File Rekaman Voice Over di Sini</h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Potong bagian tengah atau rentang bebas mana pun (<span class="text-slate-800 dark:text-slate-200 font-medium">MP3, WAV, M4A, OGG</span>). Sistem tetap memetakan kurva nada bicara dan titik berhenti (<span class="text-emerald-500 dark:text-emerald-400 font-bold">.</span>) sebagai panduan visual agar akhir potongan tetap alami.
+                    Potong bagian tengah atau rentang bebas mana pun (<span class="text-slate-800 dark:text-slate-200 font-medium">MP3, WAV, M4A, OGG</span>). Sistem tetap memetakan kurva nada bicara dan titik berhenti (<span class="text-[#002D72] dark:text-[#60A5FA] font-bold">.</span>) sebagai panduan visual agar akhir potongan tetap alami.
                 </p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <label for="audio-file-input" class="cursor-pointer px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
+                <label for="audio-file-input" class="cursor-pointer px-5 py-2.5 rounded-xl amd-btn-primary font-semibold text-sm transition">
                     Pilih File Audio dari Perangkat
                 </label>
-                <button id="btn-load-demo-hero" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 font-medium text-sm border border-slate-300 dark:border-slate-700 transition flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <button id="btn-load-demo-hero" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:border-[#002D72] text-slate-900 dark:text-slate-100 font-medium text-sm border border-slate-300 dark:border-slate-700 transition flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
                     <span>Muat Contoh VO Demo</span>
                 </button>
             </div>
@@ -594,13 +650,13 @@
             <!-- Bar Atas: Info File, Legenda Panduan Intonasi & Sakelar Smart Snap -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-sm">
                 <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#002D72]/15 dark:bg-[#002D72]/40 border border-[#002D72]/40 flex items-center justify-center text-sky-400 shrink-0">
                         <i data-lucide="file-audio" class="w-5 h-5"></i>
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <h3 id="audio-filename" class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white truncate">Contoh_VO_Narasi.mp3</h3>
-                            <span id="badge-mode-status" class="px-2 py-0.5 rounded-md text-xs font-mono bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 shrink-0">
+                            <span id="badge-mode-status" class="px-2 py-0.5 rounded-md text-xs font-mono bg-[#002D72]/15 dark:bg-[#002D72]/40 text-[#002D72] dark:text-[#93C5FD] border border-[#002D72]/40 shrink-0">
                                 Mode Potong Bebas
                             </span>
                         </div>
@@ -713,29 +769,28 @@
                     </div>
 
                     <!-- Input Waktu Manual Presisi (Start IN & End OUT) -->
-                    <div class="flex flex-wrap items-center gap-3 bg-slate-100 dark:bg-slate-950/70 p-2 rounded-xl border border-slate-300 dark:border-slate-800">
+                    <div class="flex flex-wrap items-center gap-3 bg-slate-100 dark:bg-slate-950 p-2 rounded-xl border border-slate-300 dark:border-slate-800">
                         <div class="flex items-center gap-2">
-                            <label for="input-start-time" class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">IN (Detik):</label>
-                            <input id="input-start-time" type="number" step="0.01" min="0" value="0.00" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400" />
+                            <label for="input-start-time" class="text-xs font-semibold text-[#002D72] dark:text-[#60A5FA]">IN (Detik):</label>
+                            <input id="input-start-time" type="number" step="0.01" min="0" value="0.00" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-[#002D72]" />
                         </div>
-                        <span class="text-slate-500">→</span>
+                        <span class="text-sky-400">→</span>
                         <div class="flex items-center gap-2">
-                            <label for="input-end-time" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">OUT (Detik):</label>
-                            <input id="input-end-time" type="number" step="0.01" min="0" value="5.00" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-400" />
+                            <label for="input-end-time" class="text-xs font-semibold text-[#002D72] dark:text-[#60A5FA]">OUT (Detik):</label>
+                            <input id="input-end-time" type="number" step="0.01" min="0" value="5.00" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-[#002D72]" />
                         </div>
 
                         <div class="h-5 w-px bg-slate-300 dark:bg-slate-800 hidden sm:block"></div>
 
-                        <!-- Kontrol Ekspor MP3 Ringkas -->
                         <div class="flex items-center gap-2">
-                            <select id="select-bitrate" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-400" title="Pilih kualitas bitrate MP3">
+                            <select id="select-bitrate" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#002D72]" title="Pilih kualitas bitrate MP3">
                                 <option value="128">128 kbps</option>
                                 <option value="192" selected>192 kbps</option>
                                 <option value="320">320 kbps</option>
                             </select>
 
-                            <button id="btn-export-mp3" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                                <i data-lucide="download" class="w-4 h-4 stroke-[2.4]"></i>
+                            <button id="btn-export-mp3" class="px-4 py-1.5 rounded-lg amd-btn-primary font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <i data-lucide="download" class="w-4 h-4 stroke-[2.4] text-cyan-300"></i>
                                 <span id="btn-export-label">Ekspor MP3</span>
                             </button>
                         </div>
@@ -744,6 +799,398 @@
             </section>
         </div>
     </main>
+
+    <!-- =========================================================================
+         WORKSPACE 3: PARAFRASE AI — PARAFRASE & TRANSLATE CERDAS
+    ========================================================================== -->
+    <main id="parafraseMainWorkspace" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-col">
+        
+        <!-- Mode Switcher Utama: PARAFRASE vs TRANSLATE -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start shadow-xs">
+                <button type="button" id="pf_modeParaphraseBtn" class="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 amd-btn-primary">
+                    <i data-lucide="repeat" class="w-4 h-4 text-cyan-300"></i>
+                    <span>Parafrase</span>
+                </button>
+                <button type="button" id="pf_modeTranslateBtn" class="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-600 dark:text-slate-300 hover:text-[#002D72] dark:hover:text-[#60A5FA] border border-transparent">
+                    <i data-lucide="languages" class="w-4 h-4 text-indigo-400"></i>
+                    <span>Translate</span>
+                </button>
+            </div>
+
+            <!-- Bar Pemilih Bahasa (Muncul saat Mode Translate aktif) -->
+            <div id="pf_languageSelectorBar" class="hidden flex-wrap items-center gap-2 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                <div class="flex items-center gap-1.5 flex-1 sm:flex-initial">
+                    <span class="text-[11px] font-medium text-slate-400 pl-2 hidden md:inline">Dari:</span>
+                    <select id="pf_sourceLangSelect" class="w-full sm:w-40 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                        <option value="Deteksi Otomatis" selected>Deteksi Otomatis</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Inggris">Inggris</option>
+                        <option value="Jepang">Jepang</option>
+                        <option value="Korea">Korea</option>
+                        <option value="Arab">Arab</option>
+                        <option value="Mandarin">Mandarin</option>
+                        <option value="Spanyol">Spanyol</option>
+                        <option value="Prancis">Prancis</option>
+                        <option value="Jerman">Jerman</option>
+                        <option value="Belanda">Belanda</option>
+                        <option value="Jawa">Jawa</option>
+                        <option value="Sunda">Sunda</option>
+                    </select>
+                </div>
+
+                <button type="button" id="pf_swapLangBtn" title="Tukar Bahasa" class="p-2 rounded-xl bg-slate-100 hover:bg-indigo-100 dark:bg-slate-800 dark:hover:bg-indigo-950 text-slate-600 dark:text-indigo-400 border border-transparent dark:hover:border-indigo-500/50 transition-all active:scale-95">
+                    <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <div class="flex items-center gap-1.5 flex-1 sm:flex-initial">
+                    <span class="text-[11px] font-medium text-slate-400 pl-1 hidden md:inline">Ke:</span>
+                    <select id="pf_targetLangSelect" class="w-full sm:w-40 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50/70 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/60 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Inggris" selected>Inggris</option>
+                        <option value="Jepang">Jepang</option>
+                        <option value="Korea">Korea</option>
+                        <option value="Arab">Arab</option>
+                        <option value="Mandarin">Mandarin</option>
+                        <option value="Spanyol">Spanyol</option>
+                        <option value="Prancis">Prancis</option>
+                        <option value="Jerman">Jerman</option>
+                        <option value="Belanda">Belanda</option>
+                        <option value="Jawa">Jawa</option>
+                        <option value="Sunda">Sunda</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Konfigurasi Gaya Bahasa & Parameter -->
+        <section class="mb-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm transition-colors duration-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-500"></i>
+                        <span>Gaya Bahasa (<span id="pf_modeContextLabel">Parafrase</span>)</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih nuansa formal atau non-formal agar hasil sesuai konteks audiens Anda.</p>
+                </div>
+
+                <!-- Tab Sub-Kategori: Formal vs Non-Formal -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 self-start sm:self-auto border border-slate-200/60 dark:border-slate-700/60">
+                    <button type="button" id="pf_tabFormal" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 amd-btn-primary">
+                        Format Formal
+                    </button>
+                    <button type="button" id="pf_tabNonFormal" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-[#002D72] dark:hover:text-[#60A5FA] border border-transparent">
+                        Format Non-Formal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pilihan Sub-Gaya Bahasa -->
+            <div class="pt-4">
+                <!-- Daftar Gaya Formal -->
+                <div id="pf_stylesFormal" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button type="button" data-style="Akademik & Ilmiah" class="pf-style-pill active amd-pill-active group text-left p-3.5 rounded-xl border-2 border-[#002D72] transition-all shadow-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="pill-title text-xs font-bold text-[#002D72] dark:text-[#93C5FD]">Akademik & Ilmiah</span>
+                            <i data-lucide="graduation-cap" class="pill-icon w-4 h-4 text-sky-400"></i>
+                        </div>
+                        <p class="pill-desc text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">Objektif, terstruktur, kosakata baku & akademis.</p>
+                    </button>
+
+                    <button type="button" data-style="Profesional & Bisnis" class="pf-style-pill group text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-700 bg-slate-50/60 dark:bg-slate-800/50 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="pill-title text-xs font-bold text-slate-800 dark:text-slate-200">Profesional & Bisnis</span>
+                            <i data-lucide="briefcase" class="pill-icon w-4 h-4 text-slate-400 group-hover:text-indigo-400"></i>
+                        </div>
+                        <p class="pill-desc text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Sopan, persuasif, ideal untuk email kerja, laporan, & proposal.</p>
+                    </button>
+
+                    <button type="button" data-style="Bahasa Baku / Standar" class="pf-style-pill group text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-700 bg-slate-50/60 dark:bg-slate-800/50 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="pill-title text-xs font-bold text-slate-800 dark:text-slate-200">Bahasa Baku / Standar</span>
+                            <i data-lucide="book-open-check" class="pill-icon w-4 h-4 text-slate-400 group-hover:text-indigo-400"></i>
+                        </div>
+                        <p class="pill-desc text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Sesuai kaidah tata bahasa resmi & ejaan yang benar.</p>
+                    </button>
+                </div>
+
+                <!-- Daftar Gaya Non-Formal -->
+                <div id="pf_stylesNonFormal" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <button type="button" data-style="Santai Sehari-hari" class="pf-style-pill group text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-700 bg-slate-50/60 dark:bg-slate-800/50 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="pill-title text-xs font-bold text-slate-800 dark:text-slate-200">Santai Sehari-hari</span>
+                            <i data-lucide="coffee" class="pill-icon w-4 h-4 text-slate-400 group-hover:text-indigo-400"></i>
+                        </div>
+                        <p class="pill-desc text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Natural, ramah, seperti obrolan sehari-hari.</p>
+                    </button>
+
+                    <button type="button" data-style="Kreatif & Naratif" class="pf-style-pill group text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-700 bg-slate-50/60 dark:bg-slate-800/50 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="pill-title text-xs font-bold text-slate-800 dark:text-slate-200">Kreatif & Naratif</span>
+                            <i data-lucide="feather" class="pill-icon w-4 h-4 text-slate-400 group-hover:text-indigo-400"></i>
+                        </div>
+                        <p class="pill-desc text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Ekspresif, mengalir, menarik untuk konten & cerita.</p>
+                    </button>
+
+                    <button type="button" data-style="Ringkas & To-the-Point" class="pf-style-pill group text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-700 bg-slate-50/60 dark:bg-slate-800/50 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="pill-title text-xs font-bold text-slate-800 dark:text-slate-200">Ringkas & To-the-Point</span>
+                            <i data-lucide="zap" class="pill-icon w-4 h-4 text-slate-400 group-hover:text-indigo-400"></i>
+                        </div>
+                        <p class="pill-desc text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Padat, langsung ke inti pesan tanpa bertele-tele.</p>
+                    </button>
+
+                    <button type="button" data-style="Gaul / Kasual" class="pf-style-pill group text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-700 bg-slate-50/60 dark:bg-slate-800/50 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="pill-title text-xs font-bold text-slate-800 dark:text-slate-200">Gaul / Kasual</span>
+                            <i data-lucide="message-circle-heart" class="pill-icon w-4 h-4 text-slate-400 group-hover:text-indigo-400"></i>
+                        </div>
+                        <p class="pill-desc text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Kekinian, akrab, cocok untuk media sosial & chat teman.</p>
+                    </button>
+                </div>
+
+                <!-- Pengaturan Tambahan Dinamis: PARAFRASE -->
+                <div id="pf_paraphraseControls" class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Tingkat Perubahan Kata -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/50 dark:border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-500"></i>
+                            <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Tingkat Perubahan Kata:</span>
+                        </div>
+                        <div class="inline-flex rounded-lg bg-slate-200/70 dark:bg-slate-900 p-0.5" id="pf_changeLevelGroup">
+                            <button type="button" data-type="changeLevel" data-val="Rendah" class="pf-opt-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 transition-all">Rendah</button>
+                            <button type="button" data-type="changeLevel" data-val="Sedang" class="pf-opt-btn active px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-transparent dark:border-indigo-500/40 shadow-xs transition-all">Sedang</button>
+                            <button type="button" data-type="changeLevel" data-val="Tinggi" class="pf-opt-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 transition-all">Tinggi</button>
+                        </div>
+                    </div>
+
+                    <!-- Opsi Panjang Hasil -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/50 dark:border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="align-left" class="w-4 h-4 text-indigo-500"></i>
+                            <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Panjang Hasil:</span>
+                        </div>
+                        <div class="inline-flex flex-wrap rounded-lg bg-slate-200/70 dark:bg-slate-900 p-0.5" id="pf_lengthOptionGroup">
+                            <button type="button" data-type="lengthOption" data-val="Lebih Pendek" class="pf-opt-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 transition-all">Lebih Pendek</button>
+                            <button type="button" data-type="lengthOption" data-val="Sama" class="pf-opt-btn active px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-transparent dark:border-indigo-500/40 shadow-xs transition-all">Sama</button>
+                            <button type="button" data-type="lengthOption" data-val="Lebih Panjang" class="pf-opt-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 transition-all">Lebih Panjang</button>
+                            <button type="button" data-type="lengthOption" data-val="Custom Kata" class="pf-opt-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 transition-all flex items-center gap-1">
+                                <i data-lucide="hash" class="w-3 h-3"></i>
+                                <span>Custom Kata</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Target Jumlah Kata Custom -->
+                    <div id="pf_customWordTargetBox" class="hidden md:col-span-2 flex-col sm:flex-row sm:items-center justify-between gap-3 bg-indigo-50/60 dark:bg-indigo-950/40 p-3.5 rounded-xl border border-indigo-200 dark:border-indigo-500/40 transition-all">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex items-center gap-1.5 text-indigo-700 dark:text-indigo-300">
+                                <i data-lucide="target" class="w-4 h-4"></i>
+                                <span class="text-xs font-semibold">Target Jumlah Kata:</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <input 
+                                    type="number" 
+                                    id="pf_customWordCountInput" 
+                                    min="1" 
+                                    max="500" 
+                                    value="10" 
+                                    class="w-20 px-2.5 py-1 rounded-lg text-xs font-bold text-center bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-500/60 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                />
+                                <span class="text-xs font-medium text-slate-600 dark:text-slate-400">kata</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 ml-0 sm:ml-2">
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400 hidden lg:inline">Preset:</span>
+                                <button type="button" data-preset="5" class="pf-preset-word-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors">5 Kata</button>
+                                <button type="button" data-preset="10" class="pf-preset-word-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white border border-indigo-500 transition-colors">10 Kata</button>
+                                <button type="button" data-preset="15" class="pf-preset-word-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors">15 Kata</button>
+                                <button type="button" data-preset="25" class="pf-preset-word-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors">25 Kata</button>
+                            </div>
+                        </div>
+
+                        <!-- Mode Batas Kata (Tepat vs Maksimal) -->
+                        <div class="inline-flex rounded-lg bg-slate-200/80 dark:bg-slate-900 p-0.5 self-start sm:self-auto" id="pf_wordLimitModeGroup">
+                            <button type="button" data-type="wordLimitMode" data-val="Maksimal" class="pf-opt-btn active px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-transparent dark:border-indigo-500/40 shadow-xs transition-all">Maksimal</button>
+                            <button type="button" data-type="wordLimitMode" data-val="Tepat" class="pf-opt-btn px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 dark:text-slate-400 transition-all">Tepat</button>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Instruksi Custom Tambahan -->
+                    <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-2.5 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/50 dark:border-slate-800">
+                        <div class="flex items-center gap-2 shrink-0">
+                            <i data-lucide="message-square-plus" class="w-4 h-4 text-indigo-500"></i>
+                            <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Instruksi Custom:</span>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="pf_customInstructionInput" 
+                            placeholder="Opsional: misal hanya 10 kata, buat seperti headline berita, atau pertahankan istilah teknis..." 
+                            class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                        />
+                    </div>
+                </div>
+
+                <!-- Pengaturan Tambahan Dinamis: TRANSLATE -->
+                <div id="pf_translateControls" class="hidden mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Gaya Terjemahan -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/50 dark:border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-indigo-500"></i>
+                            <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Gaya Terjemahan:</span>
+                        </div>
+                        <div class="inline-flex rounded-lg bg-slate-200/70 dark:bg-slate-900 p-0.5" id="pf_transStyleGroup">
+                            <button type="button" data-type="transStyle" data-val="Natural / Kontekstual" class="pf-opt-btn active px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-transparent dark:border-indigo-500/40 shadow-xs transition-all">Natural</button>
+                            <button type="button" data-type="transStyle" data-val="Literal / Akurat" class="pf-opt-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 transition-all">Literal</button>
+                            <button type="button" data-type="transStyle" data-val="Lokal / Idiomatik" class="pf-opt-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 transition-all">Idiomatik</button>
+                        </div>
+                    </div>
+
+                    <!-- Opsi Pelafalan / Romaji / Pinyin -->
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/50 dark:border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="volume-2" class="w-4 h-4 text-indigo-500"></i>
+                            <div>
+                                <span class="text-xs font-medium text-slate-700 dark:text-slate-300 block">Sertakan Pelafalan (Romaji / Pinyin)</span>
+                                <span id="pf_nonLatinHint" class="text-[10px] text-slate-400 dark:text-slate-500">Otomatis aktif untuk Jepang, Korea, Arab, Mandarin</span>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="pf_includePronunciation" class="sr-only peer" checked>
+                            <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dual Panel Editor: Input (Kiri) & Output (Kanan) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            
+            <!-- PANEL KIRI: Input Teks -->
+            <div class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors duration-200">
+                <!-- Toolbar Input -->
+                <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/60">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-indigo-500"></i>
+                        <span id="pf_inputPanelTitle">Teks Asli</span>
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="pf_sampleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-indigo-600 dark:text-indigo-300 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/80 border border-transparent dark:border-indigo-500/30 transition-colors">
+                            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                            <span>Contoh Teks</span>
+                        </button>
+                        <button type="button" id="pf_pasteBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Tempel dari clipboard">
+                            <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Tempel</span>
+                        </button>
+                        <button type="button" id="pf_clearBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors" title="Hapus teks">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Hapus</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Ketik -->
+                <div class="relative flex-1 flex flex-col">
+                    <textarea 
+                        id="pf_inputText" 
+                        rows="10" 
+                        placeholder="Ketik atau tempel kalimat maupun paragraf yang ingin Anda parafrasekan di sini... (Tekan Ctrl + Enter untuk memproses)"
+                        class="w-full flex-1 p-4 sm:p-5 bg-transparent resize-none border-0 focus:ring-0 focus:outline-none text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600"
+                    ></textarea>
+                </div>
+
+                <!-- Footer Input: Counter & Tombol Eksekusi -->
+                <div class="px-4 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                        <span id="pf_wordCount">0 Kata</span>
+                        <span class="text-slate-300 dark:text-slate-700">•</span>
+                        <span id="pf_charCount">0 Karakter</span>
+                        <span class="hidden md:inline text-slate-300 dark:text-slate-700">•</span>
+                        <span class="hidden md:inline text-[11px] text-slate-400 dark:text-slate-500">Ctrl+Enter</span>
+                    </div>
+
+                    <button 
+                        type="button" 
+                        id="pf_actionBtn" 
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl amd-btn-primary font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150"
+                    >
+                        <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                        <span id="pf_btnText">Parafrasekan Sekarang</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL KANAN: Output Variasi -->
+            <div class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors duration-200 min-h-[420px]">
+                <!-- Toolbar Output -->
+                <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/50 dark:bg-slate-900/60">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <span id="pf_outputPanelTitle">Hasil Parafrase (3 Variasi)</span>
+                        </span>
+                        <!-- Badge Timer Real-time -->
+                        <span id="pf_timerBadge" class="hidden inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#002D72]/15 dark:bg-[#002D72]/40 text-[#002D72] dark:text-[#93C5FD] border border-[#002D72]/40">
+                            <i data-lucide="zap" class="w-3 h-3 text-amber-400"></i>
+                            <span id="pf_timerText">0.00 detik</span>
+                        </span>
+                    </div>
+                    <span id="pf_activeStyleBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-500/40">
+                        Akademik & Ilmiah
+                    </span>
+                </div>
+
+                <!-- Konten Hasil / Empty State / Error -->
+                <div id="pf_outputContainer" class="flex-1 p-4 sm:p-5 flex flex-col justify-center">
+                    
+                    <!-- State 1: Empty State (Awal) -->
+                    <div id="pf_emptyState" class="text-center max-w-sm mx-auto py-8">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-indigo-400 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="bot" class="w-7 h-7"></i>
+                        </div>
+                        <h3 id="pf_emptyStateTitle" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Siap Memparafrase Teks Anda</h3>
+                        <p id="pf_emptyStateDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                            Masukkan teks di sebelah kiri, pilih format gaya bahasa, lalu klik <strong class="text-slate-700 dark:text-slate-300">Parafrasekan Sekarang</strong> untuk hasil instan dalam hitungan detik.
+                        </p>
+                    </div>
+
+                    <!-- State 2: Error State -->
+                    <div id="pf_errorState" class="hidden text-center max-w-md mx-auto py-6 px-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60">
+                        <div class="w-11 h-11 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="alert-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-rose-800 dark:text-rose-300">Gagal Memproses Permintaan</h3>
+                        <p id="pf_errorMessage" class="text-xs text-rose-600 dark:text-rose-400 mt-1 leading-relaxed">
+                            Terjadi kesalahan koneksi saat menghubungi layanan AI. Silakan coba lagi.
+                        </p>
+                        <button type="button" id="pf_retryBtn" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors">
+                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                            Coba Lagi
+                        </button>
+                    </div>
+
+                    <!-- State 3: Results List (3 Variasi Real-Time Streaming) -->
+                    <div id="pf_resultsList" class="hidden space-y-3.5 w-full self-start">
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Floating Selection Copy Popover (ParafraseAI Custom Text Selection) -->
+    <div id="pf_selectionCopyPopover" class="fixed z-50 hidden bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-semibold transition-all duration-150">
+        <button type="button" id="pf_copySelectedBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-200"></i>
+            <span>Salin Pilihan</span>
+        </button>
+        <button type="button" id="pf_sendSelectedToSbBtn" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors cursor-pointer" title="Kirim teks terpilih ke Storyboard B-Roll">
+            <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-emerald-500"></i>
+            <span class="hidden sm:inline">Storyboard</span>
+        </button>
+    </div>
 
     <!-- Floating Cursor Color Picker Popover (Storyboard) -->
     <div id="inlineColorPickerPopover" class="fixed z-50 hidden bg-white dark:bg-[#1F2125] border border-slate-300 dark:border-[#2E3137] rounded-2xl p-3 shadow-2xl space-y-2 w-64 font-sans text-xs transition-opacity duration-150">
@@ -803,49 +1250,55 @@
             currentMasterStudio = studioName;
             const sbWorkspace = document.getElementById('storyboardMainWorkspace');
             const vcWorkspace = document.getElementById('vocacutMainWorkspace');
+            const pfWorkspace = document.getElementById('parafraseMainWorkspace');
             
             const sbBtn = document.getElementById('appSwitchStoryboard');
             const vcBtn = document.getElementById('appSwitchVocacut');
+            const pfBtn = document.getElementById('appSwitchParafrase');
 
             const sbHeaderMetrics = document.getElementById('storyboardHeaderMetrics');
             const sbHeaderActions = document.getElementById('storyboardHeaderActions');
             const vcHeaderActions = document.getElementById('vocacutHeaderActions');
+            const pfHeaderActions = document.getElementById('parafraseHeaderActions');
 
-            const brandLogoBox = document.getElementById('brandLogoBox');
             const brandLogoIcon = document.getElementById('brandLogoIcon');
+
+            const inactiveNavClass = "px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#002D72] dark:hover:text-[#60A5FA] transition flex items-center gap-1.5 shrink-0";
+            const activeNavClass = "px-3 py-1.5 text-xs font-bold rounded-lg amd-btn-primary transition flex items-center gap-1.5 shrink-0";
+
+            sbWorkspace?.classList.add('hidden');
+            vcWorkspace?.classList.add('hidden');
+            vcWorkspace?.classList.remove('flex');
+            pfWorkspace?.classList.add('hidden');
+            pfWorkspace?.classList.remove('flex');
+
+            if (sbBtn) sbBtn.className = inactiveNavClass;
+            if (vcBtn) vcBtn.className = inactiveNavClass;
+            if (pfBtn) pfBtn.className = inactiveNavClass;
+
+            sbHeaderMetrics?.classList.remove('xl:flex');
+            sbHeaderActions?.classList.add('hidden');
+            vcHeaderActions?.classList.add('hidden');
+            vcHeaderActions?.classList.remove('flex');
+            pfHeaderActions?.classList.add('hidden');
+            pfHeaderActions?.classList.remove('flex');
 
             if (studioName === 'storyboard') {
                 sbWorkspace?.classList.remove('hidden');
-                vcWorkspace?.classList.add('hidden');
-                vcWorkspace?.classList.remove('flex');
-
-                if (sbBtn) sbBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white shadow transition flex items-center gap-1.5";
-                if (vcBtn) vcBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5";
+                if (sbBtn) sbBtn.className = activeNavClass;
 
                 sbHeaderMetrics?.classList.add('xl:flex');
                 sbHeaderActions?.classList.remove('hidden');
-                vcHeaderActions?.classList.add('hidden');
-                vcHeaderActions?.classList.remove('flex');
-
-                if (brandLogoBox) brandLogoBox.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0 transition-colors";
                 if (brandLogoIcon) brandLogoIcon.className = "fa-solid fa-clapperboard text-white text-lg sm:text-xl";
-            } else {
-                sbWorkspace?.classList.add('hidden');
+            } else if (studioName === 'vocacut') {
                 vcWorkspace?.classList.remove('hidden');
                 vcWorkspace?.classList.add('flex');
+                if (vcBtn) vcBtn.className = activeNavClass;
 
-                if (vcBtn) vcBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-500 text-slate-950 shadow transition flex items-center gap-1.5";
-                if (sbBtn) sbBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5";
-
-                sbHeaderMetrics?.classList.remove('xl:flex');
-                sbHeaderActions?.classList.add('hidden');
                 vcHeaderActions?.classList.remove('hidden');
                 vcHeaderActions?.classList.add('flex');
+                if (brandLogoIcon) brandLogoIcon.className = "fa-solid fa-wave-square text-white text-lg sm:text-xl";
 
-                if (brandLogoBox) brandLogoBox.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/30 shrink-0 transition-colors";
-                if (brandLogoIcon) brandLogoIcon.className = "fa-solid fa-wave-square text-slate-950 text-lg sm:text-xl";
-
-                // Render ulang canvas VocaCut saat berpindah tab jika audio sudah dimuat
                 if (window.vocacutState && window.vocacutState.audioBuffer) {
                     setTimeout(() => {
                         if (typeof window.resizeAndDrawVocacutCanvas === 'function') {
@@ -853,6 +1306,14 @@
                         }
                     }, 30);
                 }
+            } else if (studioName === 'parafrase') {
+                pfWorkspace?.classList.remove('hidden');
+                pfWorkspace?.classList.add('flex');
+                if (pfBtn) pfBtn.className = activeNavClass;
+
+                pfHeaderActions?.classList.remove('hidden');
+                pfHeaderActions?.classList.add('flex');
+                if (brandLogoIcon) brandLogoIcon.className = "fa-solid fa-wand-magic-sparkles text-white text-lg sm:text-xl";
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         };
@@ -884,12 +1345,12 @@
 
             if (mode === 'light') {
                 document.documentElement.classList.remove('dark');
-                if (lightBtn) lightBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 bg-white text-slate-800 shadow";
-                if (darkBtn) darkBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-500 hover:text-slate-800";
+                if (lightBtn) lightBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 amd-btn-primary";
+                if (darkBtn) darkBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-500 hover:text-[#002D72]";
             } else {
                 document.documentElement.classList.add('dark');
-                if (lightBtn) lightBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-400 hover:text-slate-200";
-                if (darkBtn) darkBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 bg-blue-600 text-white shadow";
+                if (lightBtn) lightBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-400 hover:text-[#60A5FA]";
+                if (darkBtn) darkBtn.className = "px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 amd-btn-primary";
             }
             try { localStorage.setItem('studio_theme_mode', mode); } catch(e) {}
         };
@@ -928,7 +1389,7 @@
         };
 
         const CATEGORIES = {
-            ORANGE: { id: 'ORANGE', code: 'Eksplanasi/Berita', name: 'Oranye (Paten)', colorClass: 'hl-orange', blockClass: 'block-orange', badgeBg: 'bg-orange-500/20 text-orange-600 dark:text-orange-400 border border-orange-500/30' },
+            ORANGE: { id: 'ORANGE', code: 'Eksplanasi/Berita', name: 'Biru Navy (#002D72)', colorClass: 'hl-orange', blockClass: 'block-orange', badgeBg: 'bg-[#002D72]/20 text-[#002D72] dark:text-[#93C5FD] border border-[#002D72]/40' },
             BROWN: { id: 'BROWN', code: 'Formasi / Taktik Bola', name: 'Cokelat', colorClass: 'hl-brown', blockClass: 'block-brown', badgeBg: 'bg-amber-700/20 text-amber-700 dark:text-amber-400 border border-amber-700/30' },
             YELLOW: { id: 'YELLOW', code: 'Tokoh / Figures', name: 'Kuning (Paten Wajib)', colorClass: 'hl-yellow', blockClass: 'block-yellow', badgeBg: 'bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-500/30' },
             GRAY: { id: 'GRAY', code: 'GFX Data & Nama', name: 'Abu-abu (Paten)', colorClass: 'hl-gray', blockClass: 'block-gray', badgeBg: 'bg-slate-500/20 text-slate-700 dark:text-slate-300 border border-slate-500/30' },
@@ -1177,13 +1638,13 @@
 
             pushHistoryState("Highlight Naskah Baru");
             renderAllViews();
-            window.showToast("Breakdown Sukses: Oranye Wajib + Maksimal 4 Warna! 🔥", "fa-wand-magic-sparkles", "text-blue-500");
+            window.showToast("Breakdown Sukses: Biru #002D72 Wajib + Maksimal 4 Warna! 🔥", "fa-wand-magic-sparkles", "text-sky-400");
         }
 
         function generateVisualConcept(text, cat) {
             const cleanText = text.replace(/["']/g, '');
             switch (cat.id) {
-                case 'ORANGE': return `Klip eksplanasi b-roll liputan berita: ${cleanText.substring(0, 35)}...`;
+                case 'ORANGE': return `Klip eksplanasi b-roll liputan berita (#002D72): ${cleanText.substring(0, 35)}...`;
                 case 'YELLOW': return `Close-up shot footage tokoh figure publik: ${cleanText.substring(0, 35)}...`;
                 case 'GRAY': return `Lower-third GFX animasi grafik data / teks nama media: ${cleanText.substring(0, 35)}...`;
                 case 'A_ROLL': return `Talking head presenter berbicara langsung ke kamera di studio`;
@@ -1442,7 +1903,7 @@
                     if (cat.id === 'A_ROLL') {
                         html += `<span onclick="openInlineColorPicker(event, ${idx})" class="hl-aroll opacity-90 cursor-pointer hover:underline inline" title="Klik untuk ganti warna A-Roll">${escapeHtml(s.text)}</span> `;
                     } else {
-                        html += `<span onclick="openInlineColorPicker(event, ${idx})" class="${cat.colorClass} cursor-pointer inline rounded px-1.5 py-0.5 transition-all hover:border-blue-400" title="Klik langsung untuk ubah warna | ${cat.name}: ${escapeHtml(s.visualPrompt)}">${escapeHtml(s.text)}${s.isRevised ? '<sup class="text-[9px] text-amber-500 font-bold ml-0.5">[Revisi]</sup>' : ''}</span> `;
+                        html += `<span onclick="openInlineColorPicker(event, ${idx})" class="${cat.colorClass} cursor-pointer inline rounded px-1.5 py-0.5 transition-all hover:border-blue-400" title="Klik langsung untuk ubah warna | ${cat.name}: ${escapeHtml(s.visualPrompt)}">${escapeHtml(s.text)}</span> `;
                     }
 
                     if (showInline && cat.id !== 'A_ROLL') {
@@ -1465,7 +1926,6 @@
                                         <span>Shot #${s.id} • ${cat.code}</span>
                                         <i class="fa-solid fa-paintbrush text-[8px]"></i>
                                     </button>
-                                    ${s.isRevised ? '<span class="text-[9px] bg-amber-500/20 text-amber-500 border border-amber-500/30 px-1.5 py-0.2 rounded font-semibold">[DIREVISI]</span>' : ''}
                                 </span>
                                 <span class="text-[10px] text-slate-500 dark:text-slate-400 font-sans italic">Visual: ${escapeHtml(s.visualPrompt)}</span>
                             </div>
@@ -1631,8 +2091,8 @@
             const tabBtn3 = document.getElementById('tabBtn3');
             const tabBtnResume = document.getElementById('tabBtnResume');
 
-            const activeBtnClass = "px-3.5 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition flex items-center gap-1.5 shadow";
-            const inactiveBtnClass = "px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition flex items-center gap-1.5";
+            const activeBtnClass = "px-3.5 py-1.5 text-xs font-bold rounded-lg amd-btn-primary transition flex items-center gap-1.5";
+            const inactiveBtnClass = "px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#002D72] dark:hover:text-[#60A5FA] transition flex items-center gap-1.5";
 
             tabHighlightedText?.classList.add('hidden');
             tabAssetSummary?.classList.add('hidden');
@@ -1657,8 +2117,8 @@
 
         function toggleArticleFormat(fmt) {
             articleFormat = fmt;
-            const activeBtn = "px-2.5 py-0.5 rounded bg-blue-600 text-white font-bold transition";
-            const inactiveBtn = "px-2.5 py-0.5 rounded text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium transition";
+            const activeBtn = "px-2.5 py-0.5 rounded amd-btn-primary font-bold transition";
+            const inactiveBtn = "px-2.5 py-0.5 rounded text-slate-500 dark:text-slate-400 hover:text-[#002D72] dark:hover:text-[#60A5FA] font-medium transition";
 
             const btnProse = document.getElementById('viewProseBtn');
             const btnBlocks = document.getElementById('viewBlocksBtn');
@@ -3313,6 +3773,795 @@ Menurut menteri terkait, alokasi anggaran tersebut akan difokuskan pada perluasa
             window.addEventListener('resize', () => {
                 if (currentMasterStudio === 'vocacut' && state.audioBuffer) {
                     resizeAndDrawCanvas();
+                }
+            });
+        })();
+
+        /**
+         * ============================================================================
+         * 4. MODULE C: PARAFRASE AI — PARAFRASE & TRANSLATE CERDAS (ISOLATED IIFE)
+         * ============================================================================
+         */
+        (function initParafraseModule() {
+            const nonLatinLanguages = ['Jepang', 'Korea', 'Arab', 'Mandarin'];
+
+            // Konfigurasi palet multi-warna agar variasi & elemen tidak monokrom
+            const variationColorThemes = [
+                {
+                    card: "group p-4 rounded-xl border border-indigo-200/80 dark:border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-950/25 hover:border-indigo-400 dark:hover:border-indigo-400/60 hover:bg-white dark:hover:bg-slate-900/80 transition-all duration-150 shadow-2xs",
+                    badge: "w-5 h-5 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-xs",
+                    label: "text-xs font-semibold text-indigo-800 dark:text-indigo-200",
+                    accentBar: "border-l-4 border-l-indigo-500"
+                },
+                {
+                    card: "group p-4 rounded-xl border border-teal-200/80 dark:border-teal-500/30 bg-teal-50/40 dark:bg-teal-950/20 hover:border-teal-400 dark:hover:border-teal-400/60 hover:bg-white dark:hover:bg-slate-900/80 transition-all duration-150 shadow-2xs",
+                    badge: "w-5 h-5 rounded-md bg-teal-600 text-white text-xs font-bold flex items-center justify-center shadow-xs",
+                    label: "text-xs font-semibold text-teal-800 dark:text-teal-200",
+                    accentBar: "border-l-4 border-l-teal-500"
+                },
+                {
+                    card: "group p-4 rounded-xl border border-violet-200/80 dark:border-violet-500/30 bg-violet-50/40 dark:bg-violet-950/20 hover:border-violet-400 dark:hover:border-violet-400/60 hover:bg-white dark:hover:bg-slate-900/80 transition-all duration-150 shadow-2xs",
+                    badge: "w-5 h-5 rounded-md bg-violet-600 text-white text-xs font-bold flex items-center justify-center shadow-xs",
+                    label: "text-xs font-semibold text-violet-800 dark:text-violet-200",
+                    accentBar: "border-l-4 border-l-violet-500"
+                }
+            ];
+
+            const pfState = {
+                appMode: 'paraphrase',
+                category: 'formal',
+                style: 'Akademik & Ilmiah',
+                changeLevel: 'Sedang',
+                lengthOption: 'Sama',
+                customWordCount: 10,
+                wordLimitMode: 'Maksimal',
+                transStyle: 'Natural / Kontekstual',
+                sourceLang: 'Deteksi Otomatis',
+                targetLang: 'Inggris',
+                isLoading: false,
+                currentSelectionText: ''
+            };
+
+            const sampleTextsParaphrase = [
+                "Perkembangan teknologi kecerdasan buatan saat ini memberikan dampak yang sangat besar terhadap cara manusia bekerja dan berkomunikasi sehari-hari. Banyak perusahaan mulai mengadopsi sistem otomatis untuk meningkatkan efisiensi operasional mereka.",
+                "Saya mau mengabarkan kalau rapat yang rencananya diadakan besok pagi terpaksa harus diundur ke hari Kamis karena masih ada beberapa dokumen laporan keuangan yang belum selesai diperiksa oleh tim.",
+                "Perubahan iklim global menyebabkan pola cuaca menjadi semakin sulit diprediksi, sehingga sektor pertanian menghadapi tantangan serius dalam menjaga stabilitas produksi pangan nasional."
+            ];
+
+            const sampleTextsTranslate = [
+                "Terima kasih atas kerja sama yang luar biasa selama proyek ini berlangsung. Kami berharap kolaborasi strategis ini dapat terus berlanjut di masa mendatang.",
+                "Permisi, bolehkah saya bertanya di mana stasiun kereta terdekat dari sini? Saya perlu mengejar jadwal keberangkatan pukul tiga sore.",
+                "Innovation distinguishes between a leader and a follower, especially in an era where digital transformation reshapes every industry."
+            ];
+            let sampleIdx = 0;
+
+            const inputTextEl = document.getElementById('pf_inputText');
+            const wordCountEl = document.getElementById('pf_wordCount');
+            const charCountEl = document.getElementById('pf_charCount');
+            const actionBtn = document.getElementById('pf_actionBtn');
+            const btnText = document.getElementById('pf_btnText');
+            const activeStyleBadge = document.getElementById('pf_activeStyleBadge');
+            const timerBadge = document.getElementById('pf_timerBadge');
+            const timerText = document.getElementById('pf_timerText');
+
+            const emptyState = document.getElementById('pf_emptyState');
+            const emptyStateTitle = document.getElementById('pf_emptyStateTitle');
+            const emptyStateDesc = document.getElementById('pf_emptyStateDesc');
+            const errorState = document.getElementById('pf_errorState');
+            const errorMessage = document.getElementById('pf_errorMessage');
+            const resultsList = document.getElementById('pf_resultsList');
+
+            const selectionPopover = document.getElementById('pf_selectionCopyPopover');
+            const copySelectedBtn = document.getElementById('pf_copySelectedBtn');
+            const sendSelectedToSbBtn = document.getElementById('pf_sendSelectedToSbBtn');
+
+            function pfToast(msg, type = 'success') {
+                const map = {
+                    success: ['fa-circle-check', 'text-emerald-400'],
+                    error: ['fa-circle-exclamation', 'text-rose-400'],
+                    info: ['fa-circle-info', 'text-sky-400']
+                };
+                const [icon, color] = map[type] || map.info;
+                window.showToast(msg, icon, color);
+            }
+
+            // Popover salin khusus untuk teks yang diblok manual (bukan select-all seluruh paragraf)
+            function hideSelectionPopover() {
+                if (selectionPopover) selectionPopover.classList.add('hidden');
+                pfState.currentSelectionText = '';
+            }
+
+            function handleResultTextSelection(e) {
+                if (currentMasterStudio !== 'parafrase' || !resultsList || !selectionPopover) return;
+
+                const sel = window.getSelection();
+                if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+                    hideSelectionPopover();
+                    return;
+                }
+
+                const selectedText = sel.toString().trim();
+                if (!selectedText) {
+                    hideSelectionPopover();
+                    return;
+                }
+
+                const anchorNode = sel.anchorNode;
+                const focusNode = sel.focusNode;
+                const anchorEl = anchorNode ? (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement) : null;
+                const focusEl = focusNode ? (focusNode.nodeType === 1 ? focusNode : focusNode.parentElement) : null;
+
+                const insideResults = (anchorEl && anchorEl.closest('#pf_resultsList .var-text')) ||
+                                      (focusEl && focusEl.closest('#pf_resultsList .var-text'));
+
+                if (!insideResults) {
+                    hideSelectionPopover();
+                    return;
+                }
+
+                pfState.currentSelectionText = selectedText;
+
+                const range = sel.getRangeAt(0);
+                const rect = range.getBoundingClientRect();
+
+                selectionPopover.classList.remove('hidden');
+                const popW = selectionPopover.offsetWidth || 190;
+                const popH = selectionPopover.offsetHeight || 40;
+
+                let left = rect.left + (rect.width / 2) - (popW / 2);
+                if (!isFinite(left)) left = (e.clientX || window.innerWidth / 2) - (popW / 2);
+                left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+
+                let top = rect.top - popH - 8;
+                if (!isFinite(top) || top < 12) {
+                    top = (rect.bottom || e.clientY || 80) + 8;
+                }
+                top = Math.max(12, Math.min(window.innerHeight - popH - 12, top));
+
+                selectionPopover.style.position = 'fixed';
+                selectionPopover.style.left = `${left}px`;
+                selectionPopover.style.top = `${top}px`;
+                if (typeof lucide !== 'undefined') lucide.createIcons({ root: selectionPopover });
+            }
+
+            copySelectedBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!pfState.currentSelectionText) return;
+                copyToClipboard(pfState.currentSelectionText, copySelectedBtn);
+                hideSelectionPopover();
+            });
+
+            sendSelectedToSbBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!pfState.currentSelectionText) return;
+                sendToStoryboard(pfState.currentSelectionText);
+                hideSelectionPopover();
+            });
+
+            document.addEventListener('mouseup', (e) => {
+                if (selectionPopover && selectionPopover.contains(e.target)) return;
+                setTimeout(() => handleResultTextSelection(e), 10);
+            });
+
+            document.addEventListener('mousedown', (e) => {
+                if (selectionPopover && !selectionPopover.contains(e.target)) {
+                    hideSelectionPopover();
+                }
+            });
+
+            function switchAppMode(mode) {
+                pfState.appMode = mode;
+                hideSelectionPopover();
+                const modeParaBtn = document.getElementById('pf_modeParaphraseBtn');
+                const modeTransBtn = document.getElementById('pf_modeTranslateBtn');
+                const langBar = document.getElementById('pf_languageSelectorBar');
+                const paraControls = document.getElementById('pf_paraphraseControls');
+                const transControls = document.getElementById('pf_translateControls');
+                const modeContextLabel = document.getElementById('pf_modeContextLabel');
+                const inputPanelTitle = document.getElementById('pf_inputPanelTitle');
+                const outputPanelTitle = document.getElementById('pf_outputPanelTitle');
+
+                const activeClasses = "flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 amd-btn-primary";
+                const inactiveClasses = "flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-teal-500/10 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 hover:bg-teal-500/20 border border-teal-500/30";
+
+                if (mode === 'paraphrase') {
+                    modeParaBtn.className = activeClasses;
+                    modeTransBtn.className = inactiveClasses;
+
+                    langBar.classList.add('hidden');
+                    langBar.classList.remove('flex');
+                    paraControls.classList.remove('hidden');
+                    paraControls.classList.add('grid');
+                    transControls.classList.add('hidden');
+                    transControls.classList.remove('grid');
+
+                    modeContextLabel.textContent = 'Parafrase';
+                    inputPanelTitle.textContent = 'Teks Asli';
+                    outputPanelTitle.textContent = 'Hasil Parafrase (3 Variasi)';
+                    btnText.textContent = 'Parafrasekan Sekarang';
+                    inputTextEl.placeholder = "Ketik atau tempel kalimat maupun paragraf yang ingin Anda parafrasekan di sini... (Tekan Ctrl + Enter untuk memproses)";
+                    emptyStateTitle.textContent = 'Siap Memparafrase Teks Anda';
+                    emptyStateDesc.innerHTML = 'Masukkan teks di sebelah kiri, pilih format gaya bahasa, lalu klik <strong class="text-slate-700 dark:text-slate-300">Parafrasekan Sekarang</strong> untuk hasil instan dalam hitungan detik.';
+                } else {
+                    modeTransBtn.className = activeClasses;
+                    modeParaBtn.className = inactiveClasses;
+
+                    langBar.classList.remove('hidden');
+                    langBar.classList.add('flex');
+                    paraControls.classList.add('hidden');
+                    paraControls.classList.remove('grid');
+                    transControls.classList.remove('hidden');
+                    transControls.classList.add('grid');
+
+                    modeContextLabel.textContent = 'Translate';
+                    inputPanelTitle.textContent = `Teks Sumber (${pfState.sourceLang})`;
+                    outputPanelTitle.textContent = `Hasil Terjemahan ke ${pfState.targetLang} (3 Variasi)`;
+                    btnText.textContent = 'Terjemahkan Sekarang';
+                    inputTextEl.placeholder = "Ketik atau tempel teks yang ingin diterjemahkan di sini... (Tekan Ctrl + Enter untuk menerjemahkan)";
+                    emptyStateTitle.textContent = `Siap Menerjemahkan ke Bahasa ${pfState.targetLang}`;
+                    emptyStateDesc.innerHTML = 'Pilih bahasa sumber & target, tentukan gaya formal/non-formal, lalu klik <strong class="text-slate-700 dark:text-slate-300">Terjemahkan Sekarang</strong>.';
+                    
+                    handleLanguageChange();
+                }
+            }
+
+            function handleLanguageChange() {
+                pfState.sourceLang = document.getElementById('pf_sourceLangSelect').value;
+                pfState.targetLang = document.getElementById('pf_targetLangSelect').value;
+
+                if (pfState.appMode === 'translate') {
+                    document.getElementById('pf_inputPanelTitle').textContent = `Teks Sumber (${pfState.sourceLang})`;
+                    document.getElementById('pf_outputPanelTitle').textContent = `Hasil Terjemahan ke ${pfState.targetLang} (3 Variasi)`;
+                    emptyStateTitle.textContent = `Siap Menerjemahkan ke Bahasa ${pfState.targetLang}`;
+                }
+
+                const pronCheckbox = document.getElementById('pf_includePronunciation');
+                const nonLatinHint = document.getElementById('pf_nonLatinHint');
+                if (nonLatinLanguages.includes(pfState.targetLang)) {
+                    pronCheckbox.checked = true;
+                    nonLatinHint.textContent = `Aktif otomatis untuk aksara ${pfState.targetLang}`;
+                    nonLatinHint.className = "text-[10px] text-teal-600 dark:text-teal-400 font-medium";
+                } else {
+                    pronCheckbox.checked = false;
+                    nonLatinHint.textContent = "Opsional (diutamakan untuk Jepang, Korea, Arab, Mandarin)";
+                    nonLatinHint.className = "text-[10px] text-slate-400 dark:text-slate-500";
+                }
+            }
+
+            function swapLanguages() {
+                const sourceSelect = document.getElementById('pf_sourceLangSelect');
+                const targetSelect = document.getElementById('pf_targetLangSelect');
+
+                if (sourceSelect.value === 'Deteksi Otomatis') {
+                    const prevTarget = targetSelect.value;
+                    targetSelect.value = prevTarget === 'Indonesia' ? 'Inggris' : 'Indonesia';
+                    sourceSelect.value = prevTarget;
+                } else {
+                    const temp = sourceSelect.value;
+                    sourceSelect.value = targetSelect.value;
+                    targetSelect.value = temp;
+                }
+
+                handleLanguageChange();
+                pfToast(`Bahasa ditukar: ${pfState.sourceLang} → ${pfState.targetLang}`, 'info');
+            }
+
+            function updateCounters() {
+                const text = inputTextEl.value;
+                const charCount = text.length;
+                const words = text.trim().split(/\s+/).filter(w => w.length > 0);
+                const wordCount = words.length;
+
+                wordCountEl.textContent = `${wordCount} Kata`;
+                charCountEl.textContent = `${charCount} Karakter`;
+            }
+
+            function fillSampleText() {
+                const list = pfState.appMode === 'paraphrase' ? sampleTextsParaphrase : sampleTextsTranslate;
+                inputTextEl.value = list[sampleIdx % list.length];
+                sampleIdx++;
+                updateCounters();
+                pfToast('Contoh teks berhasil dimuat', 'info');
+            }
+
+            async function pasteFromClipboard() {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    if (text) {
+                        inputTextEl.value = text;
+                        updateCounters();
+                        pfToast('Teks berhasil ditempel', 'info');
+                    }
+                } catch (err) {
+                    inputTextEl.focus();
+                    pfToast('Gunakan Ctrl+V pada kotak teks untuk menempel', 'info');
+                }
+            }
+
+            function clearText() {
+                if (!inputTextEl.value.trim()) return;
+                hideSelectionPopover();
+                inputTextEl.value = '';
+                updateCounters();
+                timerBadge.classList.add('hidden');
+                showViewState('empty');
+                pfToast('Teks berhasil dihapus', 'info');
+            }
+
+            function switchCategory(cat) {
+                pfState.category = cat;
+                const tabFormal = document.getElementById('pf_tabFormal');
+                const tabNonFormal = document.getElementById('pf_tabNonFormal');
+                const stylesFormal = document.getElementById('pf_stylesFormal');
+                const stylesNonFormal = document.getElementById('pf_stylesNonFormal');
+
+                const activeTabClass = "px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 amd-btn-primary";
+                const inactiveTabClass = "px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-violet-500/10 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 border border-violet-500/30";
+
+                if (cat === 'formal') {
+                    tabFormal.className = activeTabClass;
+                    tabNonFormal.className = inactiveTabClass;
+                    
+                    stylesFormal.classList.remove('hidden');
+                    stylesFormal.classList.add('grid');
+                    stylesNonFormal.classList.add('hidden');
+                    stylesNonFormal.classList.remove('grid');
+
+                    const firstBtn = stylesFormal.querySelector('.pf-style-pill');
+                    selectStyle(firstBtn);
+                } else {
+                    tabNonFormal.className = activeTabClass;
+                    tabFormal.className = inactiveTabClass;
+                    
+                    stylesNonFormal.classList.remove('hidden');
+                    stylesNonFormal.classList.add('grid');
+                    stylesFormal.classList.add('hidden');
+                    stylesFormal.classList.remove('grid');
+
+                    const firstBtn = stylesNonFormal.querySelector('.pf-style-pill');
+                    selectStyle(firstBtn);
+                }
+            }
+
+            const styleCardColors = [
+                { activeBorder: 'border-sky-500', activeBg: 'bg-sky-500/10 dark:bg-sky-950/50', title: 'text-sky-700 dark:text-sky-300', icon: 'text-sky-500' },
+                { activeBorder: 'border-emerald-500', activeBg: 'bg-emerald-500/10 dark:bg-emerald-950/50', title: 'text-emerald-700 dark:text-emerald-300', icon: 'text-emerald-500' },
+                { activeBorder: 'border-violet-500', activeBg: 'bg-violet-500/10 dark:bg-violet-950/50', title: 'text-violet-700 dark:text-violet-300', icon: 'text-violet-500' },
+                { activeBorder: 'border-rose-500', activeBg: 'bg-rose-500/10 dark:bg-rose-950/50', title: 'text-rose-700 dark:text-rose-300', icon: 'text-rose-500' }
+            ];
+
+            function selectStyle(btnElement) {
+                if (!btnElement) return;
+                const allPills = Array.from(document.querySelectorAll('.pf-style-pill'));
+
+                allPills.forEach((pill, idx) => {
+                    const palette = styleCardColors[idx % styleCardColors.length];
+                    pill.className = `pf-style-pill group text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:${palette.activeBorder} bg-slate-50/70 dark:bg-slate-800/40 transition-all`;
+                    
+                    const title = pill.querySelector('.pill-title');
+                    const icon = pill.querySelector('.pill-icon');
+                    const desc = pill.querySelector('.pill-desc');
+                    if (title) title.className = "pill-title text-xs font-bold text-slate-800 dark:text-slate-200";
+                    if (icon) icon.className = `pill-icon w-4 h-4 ${palette.icon} opacity-80 group-hover:opacity-100`;
+                    if (desc) desc.className = "pill-desc text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed";
+                });
+
+                const activeIdx = Math.max(0, allPills.indexOf(btnElement));
+                const activePalette = styleCardColors[activeIdx % styleCardColors.length];
+
+                btnElement.className = `pf-style-pill active group text-left p-3.5 rounded-xl border-2 ${activePalette.activeBorder} ${activePalette.activeBg} transition-all shadow-xs`;
+
+                const activeTitle = btnElement.querySelector('.pill-title');
+                const activeIcon = btnElement.querySelector('.pill-icon');
+                const activeDesc = btnElement.querySelector('.pill-desc');
+                if (activeTitle) activeTitle.className = `pill-title text-xs font-bold ${activePalette.title}`;
+                if (activeIcon) activeIcon.className = `pill-icon w-4 h-4 ${activePalette.icon}`;
+                if (activeDesc) activeDesc.className = "pill-desc text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed";
+
+                pfState.style = btnElement.getAttribute('data-style');
+                activeStyleBadge.textContent = pfState.style;
+            }
+
+            function setOption(type, btnElement) {
+                const val = btnElement.getAttribute('data-val');
+                pfState[type] = val;
+
+                const parent = btnElement.parentElement;
+                parent.querySelectorAll('.pf-opt-btn').forEach(btn => {
+                    btn.className = "pf-opt-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 transition-all flex items-center gap-1";
+                });
+                btnElement.className = "pf-opt-btn active px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-600 text-white shadow-xs transition-all flex items-center gap-1";
+
+                if (type === 'lengthOption') {
+                    const customBox = document.getElementById('pf_customWordTargetBox');
+                    if (val === 'Custom Kata') {
+                        customBox.classList.remove('hidden');
+                        customBox.classList.add('flex');
+                    } else {
+                        customBox.classList.add('hidden');
+                        customBox.classList.remove('flex');
+                    }
+                }
+            }
+
+            function setCustomWordPreset(count) {
+                const input = document.getElementById('pf_customWordCountInput');
+                input.value = count;
+                pfState.customWordCount = count;
+                updatePresetButtonHighlight(count);
+            }
+
+            function handleCustomWordInput(rawVal) {
+                const parsed = parseInt(rawVal, 10);
+                if (!isNaN(parsed) && parsed > 0) {
+                    pfState.customWordCount = parsed;
+                    updatePresetButtonHighlight(parsed);
+                }
+            }
+
+            function updatePresetButtonHighlight(activeCount) {
+                document.querySelectorAll('.pf-preset-word-btn').forEach(btn => {
+                    const btnVal = parseInt(btn.getAttribute('data-preset'), 10);
+                    if (btnVal === activeCount) {
+                        btn.className = "pf-preset-word-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-teal-600 text-white border border-teal-500 transition-colors";
+                    } else {
+                        btn.className = "pf-preset-word-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 hover:bg-teal-500/15 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors";
+                    }
+                });
+            }
+
+            function showViewState(view) {
+                emptyState.classList.add('hidden');
+                errorState.classList.add('hidden');
+                resultsList.classList.add('hidden');
+
+                if (view === 'empty') emptyState.classList.remove('hidden');
+                if (view === 'error') errorState.classList.remove('hidden');
+                if (view === 'results') resultsList.classList.remove('hidden');
+            }
+
+            function copyToClipboard(text, btnElement) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        const originalHTML = btnElement.innerHTML;
+                        btnElement.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> <span class="text-emerald-600 dark:text-emerald-400">Tersalin!</span>`;
+                        if (typeof lucide !== 'undefined') lucide.createIcons({ root: btnElement });
+                        pfToast('Teks berhasil disalin!', 'success');
+                        
+                        setTimeout(() => {
+                            btnElement.innerHTML = originalHTML;
+                            if (typeof lucide !== 'undefined') lucide.createIcons({ root: btnElement });
+                        }, 1800);
+                    } else {
+                        pfToast('Gagal menyalin teks.', 'error');
+                    }
+                } catch (err) {
+                    pfToast('Browser tidak mendukung penyalinan otomatis.', 'error');
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            }
+
+            function useAsInput(text) {
+                inputTextEl.value = text;
+                updateCounters();
+                inputTextEl.focus();
+                pfToast('Teks dipindahkan ke kotak input!', 'info');
+            }
+
+            function sendToStoryboard(text) {
+                const sbInput = document.getElementById('articleInput');
+                if (sbInput) {
+                    sbInput.value = text;
+                    if (typeof window.updateWordCount === 'function') window.updateWordCount();
+                    window.switchMasterStudio('storyboard');
+                    if (typeof window.processArticle === 'function') window.processArticle();
+                    pfToast('Teks dikirim ke Storyboard B-Roll & langsung di-highlight! 🎬', 'success');
+                }
+            }
+
+            const variationLabels = {
+                paraphrase: [
+                    'Variasi 1 • Fokus Kejelasan & Alur',
+                    'Variasi 2 • Struktur Kalimat Alternatif',
+                    'Variasi 3 • Diksi Segar & Ekspresif'
+                ],
+                translate: [
+                    'Variasi 1 • Terjemahan Utama',
+                    'Variasi 2 • Nuansa Alternatif',
+                    'Variasi 3 • Pilihan Kosakata Lain'
+                ]
+            };
+
+            function initStreamingCards() {
+                hideSelectionPopover();
+                resultsList.innerHTML = '';
+                const labels = variationLabels[pfState.appMode];
+
+                for (let i = 0; i < 3; i++) {
+                    const theme = variationColorThemes[i % variationColorThemes.length];
+                    const card = document.createElement('div');
+                    card.id = `pf_varCard-${i}`;
+                    card.className = `${theme.card} ${theme.accentBar}`;
+
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="${theme.badge}">
+                                    ${i + 1}
+                                </span>
+                                <span class="${theme.label}">
+                                    ${labels[i]}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-1.5 ml-auto flex-wrap">
+                                <span class="var-word-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                                    0 kata
+                                </span>
+                                <div class="card-actions hidden items-center gap-1.5 flex-wrap">
+                                    <button type="button" class="send-sb-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 transition-colors" title="Kirim hasil ini ke naskah Storyboard B-Roll">
+                                        <i data-lucide="clapperboard" class="w-3 h-3 text-cyan-500"></i>
+                                        <span>Ke Storyboard</span>
+                                    </button>
+                                    <button type="button" class="use-input-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors" title="Gunakan sebagai teks input">
+                                        <i data-lucide="arrow-up-left" class="w-3 h-3 text-amber-500"></i>
+                                        <span class="hidden sm:inline">Jadikan Input</span>
+                                    </button>
+                                    <button type="button" class="copy-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 transition-colors">
+                                        <i data-lucide="copy" class="w-3 h-3 text-emerald-500"></i>
+                                        <span>Salin</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="var-text text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-100 whitespace-pre-line select-text streaming-cursor">Menunggu respons...</p>
+                        <div class="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                            <span class="var-words">0 Kata • 0 Karakter</span>
+                            <span class="font-medium">${window.escapeHtml(pfState.style)}</span>
+                        </div>
+                    `;
+                    resultsList.appendChild(card);
+                }
+                if (typeof lucide !== 'undefined') lucide.createIcons({ root: resultsList });
+            }
+
+            function updateStreamingUI(fullText, isDone = false) {
+                const cleaned = fullText.replace(/^===VARIASI===\s*/i, '');
+                const parts = cleaned.split(/===VARIASI===/i).map(p => p.trim());
+
+                const isCustomTarget = pfState.appMode === 'paraphrase' && pfState.lengthOption === 'Custom Kata';
+                const targetCount = pfState.customWordCount;
+
+                for (let i = 0; i < 3; i++) {
+                    const card = document.getElementById(`pf_varCard-${i}`);
+                    if (!card) continue;
+
+                    const textEl = card.querySelector('.var-text');
+                    const wordsEl = card.querySelector('.var-words');
+                    const badgeEl = card.querySelector('.var-word-badge');
+                    const actionsEl = card.querySelector('.card-actions');
+
+                    const content = parts[i] || '';
+                    if (content) {
+                        textEl.textContent = content;
+                        const count = content.split(/\s+/).filter(Boolean).length;
+                        wordsEl.textContent = `${count} Kata • ${content.length} Karakter`;
+
+                        if (isCustomTarget) {
+                            const isMatch = pfState.wordLimitMode === 'Tepat' ? count === targetCount : count <= targetCount;
+                            badgeEl.textContent = `${count} / ${targetCount} kata`;
+                            badgeEl.className = isMatch
+                                ? "var-word-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                                : "var-word-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30";
+                        } else {
+                            badgeEl.textContent = `${count} kata`;
+                            badgeEl.className = "var-word-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-300/50 dark:border-slate-700";
+                        }
+                    } else if (!isDone) {
+                        textEl.textContent = i === 0 ? 'Menulis variasi 1...' : 'Menyiapkan variasi...';
+                    }
+
+                    if (!isDone && i === Math.min(parts.length - 1, 2)) {
+                        textEl.classList.add('streaming-cursor');
+                    } else {
+                        textEl.classList.remove('streaming-cursor');
+                    }
+
+                    if (content && (isDone || parts.length > i + 1)) {
+                        actionsEl.classList.remove('hidden');
+                        actionsEl.classList.add('flex');
+
+                        const copyBtn = actionsEl.querySelector('.copy-btn');
+                        const useInputBtn = actionsEl.querySelector('.use-input-btn');
+                        const sendSbBtn = actionsEl.querySelector('.send-sb-btn');
+                        copyBtn.onclick = () => copyToClipboard(content, copyBtn);
+                        useInputBtn.onclick = () => useAsInput(content);
+                        if (sendSbBtn) sendSbBtn.onclick = () => sendToStoryboard(content);
+                    }
+                }
+            }
+
+            async function handleProcess() {
+                const sourceText = inputTextEl.value.trim();
+                
+                if (!sourceText) {
+                    pfToast('Silakan masukkan teks terlebih dahulu.', 'error');
+                    inputTextEl.focus();
+                    return;
+                }
+
+                if (pfState.isLoading) return;
+
+                pfState.isLoading = true;
+                actionBtn.disabled = true;
+                btnText.textContent = pfState.appMode === 'paraphrase' ? 'Memparafrase...' : 'Menerjemahkan...';
+
+                const startTime = performance.now();
+                timerBadge.classList.remove('hidden');
+                timerBadge.classList.add('inline-flex');
+                const timerInterval = setInterval(() => {
+                    const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+                    timerText.textContent = `${elapsed} detik...`;
+                }, 50);
+
+                showViewState('results');
+                initStreamingCards();
+
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                let systemPrompt = "";
+                const customInstructionText = document.getElementById('pf_customInstructionInput').value.trim();
+
+                if (pfState.appMode === 'paraphrase') {
+                    let lengthRule = `- Panjang Hasil: "${pfState.lengthOption}"`;
+                    if (pfState.lengthOption === 'Custom Kata') {
+                        const targetWords = Math.max(1, parseInt(document.getElementById('pf_customWordCountInput').value, 10) || pfState.customWordCount);
+                        if (pfState.wordLimitMode === 'Tepat') {
+                            lengthRule = `- BATAS PANJANG KETAT: Setiap variasi WAJIB berjumlah TEPAT ${targetWords} KATA (hitung setiap kata yang dipisahkan spasi secara akurat, tidak boleh kurang dan tidak boleh lebih dari ${targetWords} kata).`;
+                        } else {
+                            lengthRule = `- BATAS PANJANG KETAT: Setiap variasi WAJIB berjumlah MAKSIMAL ${targetWords} KATA (tidak boleh melebihi ${targetWords} kata per variasi, padatkan makna inti agar muat dalam batas ${targetWords} kata).`;
+                        }
+                    }
+
+                    const extraInstruction = customInstructionText 
+                        ? `- Instruksi Tambahan Pengguna (WAJIB DIPATUHI): "${customInstructionText}"` 
+                        : '';
+
+                    systemPrompt = `Anda adalah pakar bahasa dan editor profesional. Parafrasekan teks pengguna dalam BAHASA YANG SAMA dengan teks asli menjadi tepat 3 variasi berbeda.
+Aturan:
+- Kategori: ${pfState.category === 'formal' ? 'FORMAL' : 'NON-FORMAL'}
+- Gaya Bahasa: "${pfState.style}"
+- Tingkat Perubahan Kata: "${pfState.changeLevel}"
+${lengthRule}
+${extraInstruction}
+- Makna inti harus akurat dan natural.
+- LANGSUNG tulis 3 variasi hasil parafrase yang dipisahkan persis oleh baris baru berisi ===VARIASI=== tanpa judul, tanpa nomor urut (1., 2.), tanpa catatan jumlah kata, dan tanpa teks pembuka atau penutup apa pun.`;
+                } else {
+                    const includePron = document.getElementById('pf_includePronunciation').checked;
+                    const pronInstruction = includePron 
+                        ? `Jika bahasa target menggunakan aksara non-Latin (Jepang, Korea, Arab, Mandarin), sertakan cara baca/pelafalan (Romaji/Romanisasi/Transliterasi/Pinyin) di dalam tanda kurung tepat di bawah tiap variasi.` 
+                        : `Tulis hasil terjemahan langsung tanpa romanisasi.`;
+
+                    systemPrompt = `Anda adalah penerjemah profesional multibahasa. Terjemahkan teks pengguna dari "${pfState.sourceLang}" ke bahasa "${pfState.targetLang}" dalam tepat 3 variasi berbeda.
+Aturan:
+- Kategori: ${pfState.category === 'formal' ? 'FORMAL' : 'NON-FORMAL'}
+- Gaya Bahasa: "${pfState.style}"
+- Pendekatan Terjemahan: "${pfState.transStyle}"
+- ${pronInstruction}
+- LANGSUNG tulis 3 variasi hasil terjemahan yang dipisahkan persis oleh baris baru berisi ===VARIASI=== tanpa judul, tanpa nomor urut (1., 2.), tanpa teks pembuka atau penutup apa pun.`;
+                }
+
+                const payload = {
+                    contents: [{ parts: [{ text: sourceText }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    generationConfig: {
+                        temperature: 0.7
+                    }
+                };
+
+                const fetchWithBackoff = async (url, options, maxRetries = 5) => {
+                    let delay = 1000;
+                    for (let attempt = 0; attempt < maxRetries; attempt++) {
+                        try {
+                            const res = await fetch(url, options);
+                            if (res.ok) return res;
+                            if (res.status !== 429 && res.status < 500) {
+                                const errData = await res.json().catch(() => ({}));
+                                throw new Error(errData?.error?.message || `HTTP Error ${res.status}`);
+                            }
+                        } catch (err) {
+                            if (attempt === maxRetries - 1) throw err;
+                        }
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                    }
+                    throw new Error("Gagal terhubung ke layanan AI setelah beberapa kali percobaan.");
+                };
+
+                try {
+                    const response = await fetchWithBackoff(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const fullText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+
+                    if (!fullText.trim()) {
+                        throw new Error("Respons AI kosong. Silakan coba lagi.");
+                    }
+
+                    // Efek ketik bertahap agar tampilan streaming tetap mulus dan responsif
+                    const stepSize = Math.max(8, Math.ceil(fullText.length / 25));
+                    for (let pos = stepSize; pos < fullText.length; pos += stepSize) {
+                        updateStreamingUI(fullText.slice(0, pos), false);
+                        await new Promise(r => setTimeout(r, 15));
+                    }
+
+                    updateStreamingUI(fullText, true);
+
+                    clearInterval(timerInterval);
+                    const finalTime = ((performance.now() - startTime) / 1000).toFixed(2);
+                    timerText.textContent = `Selesai dalam ${finalTime} detik`;
+
+                } catch (error) {
+                    clearInterval(timerInterval);
+                    timerBadge.classList.add('hidden');
+                    errorMessage.textContent = error.message || "Terjadi gangguan koneksi saat memproses teks. Silakan coba lagi.";
+                    showViewState('error');
+                } finally {
+                    pfState.isLoading = false;
+                    actionBtn.disabled = false;
+                    btnText.textContent = pfState.appMode === 'paraphrase' ? 'Parafrasekan Sekarang' : 'Terjemahkan Sekarang';
+                }
+            }
+
+            // Event Listeners ParafraseAI
+            document.getElementById('pf_modeParaphraseBtn')?.addEventListener('click', () => switchAppMode('paraphrase'));
+            document.getElementById('pf_modeTranslateBtn')?.addEventListener('click', () => switchAppMode('translate'));
+            document.getElementById('pf_sourceLangSelect')?.addEventListener('change', handleLanguageChange);
+            document.getElementById('pf_targetLangSelect')?.addEventListener('change', handleLanguageChange);
+            document.getElementById('pf_swapLangBtn')?.addEventListener('click', swapLanguages);
+
+            document.getElementById('pf_tabFormal')?.addEventListener('click', () => switchCategory('formal'));
+            document.getElementById('pf_tabNonFormal')?.addEventListener('click', () => switchCategory('nonformal'));
+
+            document.querySelectorAll('.pf-style-pill').forEach(btn => {
+                btn.addEventListener('click', () => selectStyle(btn));
+            });
+
+            document.querySelectorAll('.pf-opt-btn').forEach(btn => {
+                btn.addEventListener('click', () => setOption(btn.getAttribute('data-type'), btn));
+            });
+
+            document.getElementById('pf_customWordCountInput')?.addEventListener('input', (e) => handleCustomWordInput(e.target.value));
+            document.querySelectorAll('.pf-preset-word-btn').forEach(btn => {
+                btn.addEventListener('click', () => setCustomWordPreset(parseInt(btn.getAttribute('data-preset'), 10)));
+            });
+
+            document.getElementById('pf_sampleBtn')?.addEventListener('click', fillSampleText);
+            document.getElementById('pf_pasteBtn')?.addEventListener('click', pasteFromClipboard);
+            document.getElementById('pf_clearBtn')?.addEventListener('click', clearText);
+            actionBtn?.addEventListener('click', handleProcess);
+            document.getElementById('pf_retryBtn')?.addEventListener('click', handleProcess);
+
+            inputTextEl?.addEventListener('input', updateCounters);
+            inputTextEl?.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    handleProcess();
                 }
             });
         })();
