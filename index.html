@@ -2034,12 +2034,11 @@
                 const cat = s.category || CATEGORIES.ORANGE;
                 const isARoll = cat.id === 'A_ROLL';
                 const formattedContentHtml = CurrencyConverter.formatTextWithTopBadges(s.text, cat.colorClass, isARoll);
-                const revisedBadge = s.isRevised ? `<sup class="text-[9px] font-mono font-bold text-sky-500 ml-0.5">*</sup>` : '';
 
                 if (isARoll) {
-                    html += `<span data-shot-index="${idx}" onclick="openInlineColorPicker(event, ${idx})" class="cursor-pointer hover:underline inline" title="Klik untuk ganti warna A-Roll">${formattedContentHtml}${revisedBadge}</span> `;
+                    html += `<span data-shot-index="${idx}" onclick="openInlineColorPicker(event, ${idx})" class="cursor-pointer hover:underline inline" title="Klik untuk ganti warna A-Roll">${formattedContentHtml}</span> `;
                 } else {
-                    html += `<span data-shot-index="${idx}" onclick="openInlineColorPicker(event, ${idx})" class="cursor-pointer inline" title="Klik langsung untuk ubah warna | ${cat.name}: ${escapeHtml(s.visualPrompt || '')}">${formattedContentHtml}${revisedBadge}</span> `;
+                    html += `<span data-shot-index="${idx}" onclick="openInlineColorPicker(event, ${idx})" class="cursor-pointer inline" title="Klik langsung untuk ubah warna | ${cat.name}: ${escapeHtml(s.visualPrompt || '')}">${formattedContentHtml}</span> `;
                 }
             });
 
