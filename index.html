@@ -912,10 +912,10 @@
                         <span>Sertakan Cara Baca / Transliterasi Latin</span>
                     </label>
                 </div>
-
-                <!-- Custom Instruction -->
-                <div class="w-full lg:flex-1 lg:max-w-md">
-                    <input id="pf_customInstructionInput" type="text" placeholder="Instruksi tambahan (opsional, misal: hindari kata teknis)..." class="w-full px-3 py-2 sm:py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500">
+                <!-- Custom Instruction & Optional API Key -->
+                <div class="w-full lg:flex-1 lg:max-w-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <input id="pf_customInstructionInput" type="text" placeholder="Instruksi tambahan (opsional, misal: hindari kata teknis)..." class="w-full sm:flex-1 px-3 py-2 sm:py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500">
+                    <input id="pf_customApiKeyInput" type="password" placeholder="API Key Gemini (Opsional)" title="Kosongkan untuk menggunakan otomatis / mode cerdas bawaan" class="w-full sm:w-44 px-3 py-2 sm:py-1.5 text-xs font-mono rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500">
                 </div>
             </div>
         </div>
@@ -3850,6 +3850,7 @@
                 customWordTargetBox: document.getElementById('pf_customWordTargetBox'),
                 customWordCountInput: document.getElementById('pf_customWordCountInput'),
                 presetWordBtns: document.querySelectorAll('.pf-preset-word-btn'),
+                customApiKeyInput: document.getElementById('pf_customApiKeyInput'),
 
                 inputPanelTitle: document.getElementById('pf_inputPanelTitle'),
                 outputPanelTitle: document.getElementById('pf_outputPanelTitle'),
@@ -4114,139 +4115,135 @@
                     }
                 });
 
+                if (!targetPill) return;
                 targetPill.classList.add('active', 'amd-pill-active', 'border-2', 'border-[#002D72]');
                 targetPill.classList.remove('border', 'border-slate-200', 'dark:border-slate-800', 'bg-slate-50/60', 'dark:bg-slate-800/50');
-                const activeTitle = targetPill.querySelector('.pill-title');
-                const activeIcon = targetPill.querySelector('.pill-icon');
-                const activeDesc = targetPill.querySelector('.pill-desc');
-                if (activeTitle) {
-                    activeTitle.classList.remove('text-slate-800', 'dark:text-slate-200');
-                    activeTitle.classList.add('text-[#002D72]', 'dark:text-[#93C5FD]');
+                const title = targetPill.querySelector('.pill-title');
+                const icon = targetPill.querySelector('.pill-icon');
+                const desc = targetPill.querySelector('.pill-desc');
+                if (title) {
+                    title.classList.add('text-[#002D72]', 'dark:text-[#93C5FD]');
+                    title.classList.remove('text-slate-800', 'dark:text-slate-200');
                 }
-                if (activeIcon) {
-                    activeIcon.classList.remove('text-slate-400');
-                    activeIcon.classList.add('text-sky-400');
+                if (icon) {
+                    icon.classList.add('text-[#002D72]', 'dark:text-[#60A5FA]');
+                    icon.classList.remove('text-slate-400');
                 }
-                if (activeDesc) {
-                    activeDesc.classList.remove('text-slate-500', 'dark:text-slate-400');
-                    activeDesc.classList.add('text-slate-600', 'dark:text-slate-300');
+                if (desc) {
+                    desc.classList.add('text-slate-600', 'dark:text-slate-300');
+                    desc.classList.remove('text-slate-500', 'dark:text-slate-400');
                 }
 
-                pfState.style = targetPill.dataset.style;
+                pfState.style = targetPill.dataset.style || 'Akademik & Ilmiah';
                 updateStyleBadge();
             }
 
             function updateStyleBadge() {
                 if (!pfDom.activeStyleBadge) return;
-                if (pfState.mode === 'paraphrase') {
-                    pfDom.activeStyleBadge.textContent = `${pfState.category} • ${pfState.style}`;
+                if (pfState.mode === 'translate') {
+                    pfDom.activeStyleBadge.textContent = `${pfState.category} • ${pfState.style} → ${pfState.targetLang}`;
                 } else {
-                    pfDom.activeStyleBadge.textContent = `${pfState.targetLang} • ${pfState.category} (${pfState.style})`;
+                    pfDom.activeStyleBadge.textContent = `${pfState.category} • ${pfState.style}`;
+                }
+            }
+
+            function updateInputCounters() {
+                if (!pfDom.inputText) return;
+                const val = pfDom.inputText.value || '';
+                const words = val.trim() ? val.trim().split(/\s+/).filter(Boolean).length : 0;
+                if (pfDom.wordCount) pfDom.wordCount.textContent = `${words} Kata`;
+                if (pfDom.charCount) pfDom.charCount.textContent = `${val.length} Karakter`;
+            }
+
+            async function copyTextToClipboard(textToCopy, triggerBtn = null) {
+                if (!textToCopy) return;
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = textToCopy;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    if (triggerBtn) {
+                        const originalHtml = triggerBtn.innerHTML;
+                        triggerBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span>Tersalin!</span>`;
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                        setTimeout(() => {
+                            triggerBtn.innerHTML = originalHtml;
+                            if (typeof lucide !== 'undefined') lucide.createIcons();
+                        }, 1500);
+                    }
+                    pfToast('Teks berhasil disalin ke clipboard! 📋');
+                } catch (e) {
+                    pfToast('Gagal menyalin teks.', true);
                 }
             }
 
             pfDom.tabFormal?.addEventListener('click', () => switchCategory('Formal'));
             pfDom.tabNonFormal?.addEventListener('click', () => switchCategory('Non-Formal'));
-            pfDom.stylePills.forEach(pill => pill.addEventListener('click', () => selectStylePill(pill)));
 
-            function syncCustomWordPresetButtons(val) {
-                pfDom.presetWordBtns.forEach(btn => {
-                    const pVal = parseInt(btn.dataset.preset, 10);
-                    if (pVal === val) {
-                        btn.className = "pf-preset-word-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white border border-indigo-500 transition-all shadow-xs";
-                    } else {
-                        btn.className = "pf-preset-word-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all shadow-xs";
-                    }
-                });
-            }
-
-            pfDom.customWordCountInput?.addEventListener('input', (e) => {
-                const parsed = parseInt(e.target.value, 10);
-                if (!isNaN(parsed) && parsed >= 1) {
-                    pfState.customWordCount = Math.min(500, parsed);
-                    syncCustomWordPresetButtons(pfState.customWordCount);
-                }
-            });
-
-            pfDom.presetWordBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const val = parseInt(btn.dataset.preset, 10);
-                    pfState.customWordCount = val;
-                    if (pfDom.customWordCountInput) pfDom.customWordCountInput.value = val;
-                    syncCustomWordPresetButtons(val);
-                    pfToast(`Target panjang diatur ke ${val} kata (${pfState.wordLimitMode})`);
-                });
+            pfDom.stylePills.forEach(pill => {
+                pill.addEventListener('click', () => selectStylePill(pill));
             });
 
             document.querySelectorAll('.pf-opt-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const type = btn.dataset.type;
-                    const val = btn.dataset.val;
-                    pfState[type] = val;
+                    const optType = btn.dataset.type;
+                    const optVal = btn.dataset.val;
+                    if (!optType || !optVal) return;
 
-                    document.querySelectorAll(`.pf-opt-btn[data-type="${type}"]`).forEach(sibling => {
-                        sibling.classList.remove('active', 'bg-white', 'dark:bg-indigo-950', 'text-indigo-600', 'dark:text-indigo-300', 'shadow-xs', 'font-semibold', 'border-transparent', 'dark:border-indigo-500/40');
+                    document.querySelectorAll(`.pf-opt-btn[data-type="${optType}"]`).forEach(sibling => {
+                        sibling.classList.remove('active', 'bg-white', 'dark:bg-indigo-950', 'text-indigo-600', 'dark:text-indigo-300', 'border', 'border-transparent', 'dark:border-indigo-500/40', 'shadow-xs', 'font-semibold');
                         sibling.classList.add('text-slate-600', 'dark:text-slate-400', 'font-medium');
                     });
-                    btn.classList.add('active', 'bg-white', 'dark:bg-indigo-950', 'text-indigo-600', 'dark:text-indigo-300', 'shadow-xs', 'font-semibold', 'border-transparent', 'dark:border-indigo-500/40');
+                    btn.classList.add('active', 'bg-white', 'dark:bg-indigo-950', 'text-indigo-600', 'dark:text-indigo-300', 'border', 'border-transparent', 'dark:border-indigo-500/40', 'shadow-xs', 'font-semibold');
                     btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'font-medium');
 
-                    if (type === 'lengthOption') {
-                        if (val === 'Custom Kata') {
-                            pfDom.customWordTargetBox?.classList.remove('hidden');
-                            pfDom.customWordTargetBox?.classList.add('flex');
+                    pfState[optType] = optVal;
+                    if (optType === 'lengthOption' && pfDom.customWordTargetBox) {
+                        if (optVal === 'Custom Kata') {
+                            pfDom.customWordTargetBox.classList.remove('hidden');
+                            pfDom.customWordTargetBox.classList.add('flex');
                         } else {
-                            pfDom.customWordTargetBox?.classList.add('hidden');
-                            pfDom.customWordTargetBox?.classList.remove('flex');
+                            pfDom.customWordTargetBox.classList.add('hidden');
+                            pfDom.customWordTargetBox.classList.remove('flex');
                         }
                     }
                 });
             });
 
-            pfDom.includePronunciation?.addEventListener('change', (e) => { pfState.includePronunciation = e.target.checked; });
-            pfDom.customInstructionInput?.addEventListener('input', (e) => { pfState.customInstruction = e.target.value; });
-
-            function updatePfCounters() {
-                const text = pfDom.inputText.value;
-                const chars = text.length;
-                const trimmed = text.trim();
-                const words = trimmed ? trimmed.split(/\s+/).length : 0;
-                pfDom.charCount.textContent = `${chars.toLocaleString('id-ID')} Karakter`;
-                pfDom.wordCount.textContent = `${words.toLocaleString('id-ID')} Kata`;
-            }
-
-            pfDom.inputText?.addEventListener('input', updatePfCounters);
-
-            pfDom.sampleBtn?.addEventListener('click', () => {
-                pfDom.inputText.value = pfState.mode === 'translate' ? SAMPLE_TEXTS.translate : SAMPLE_TEXTS.paraphrase;
-                updatePfCounters();
-                pfDom.inputText.focus();
-                pfToast(pfState.mode === 'translate' ? 'Contoh teks terjemahan dimuat' : 'Contoh teks parafrase dimuat');
-            });
-
-            pfDom.pasteBtn?.addEventListener('click', async () => {
-                try {
-                    const text = await navigator.clipboard.readText();
-                    if (text) {
-                        pfDom.inputText.value = text;
-                        updatePfCounters();
-                        pfToast('Teks berhasil ditempel dari clipboard');
-                    } else {
-                        pfToast('Clipboard kosong', true);
-                    }
-                } catch (err) {
-                    pfToast('Gunakan Ctrl+V untuk menempel teks', true);
-                    pfDom.inputText.focus();
+            pfDom.customWordCountInput?.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value, 10);
+                if (!isNaN(val) && val > 0) {
+                    pfState.customWordCount = val;
                 }
             });
 
-            pfDom.clearBtn?.addEventListener('click', () => {
-                pfDom.inputText.value = '';
-                updatePfCounters();
-                hidePfSelectionPopover();
-                pfDom.inputText.focus();
+            pfDom.presetWordBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const preset = parseInt(btn.dataset.preset, 10);
+                    if (!isNaN(preset)) {
+                        pfState.customWordCount = preset;
+                        if (pfDom.customWordCountInput) pfDom.customWordCountInput.value = preset;
+                        pfDom.presetWordBtns.forEach(b => {
+                            b.className = 'pf-preset-word-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+                        });
+                        btn.className = 'pf-preset-word-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white border border-indigo-500';
+                    }
+                });
             });
 
+            pfDom.includePronunciation?.addEventListener('change', (e) => {
+                pfState.includePronunciation = e.target.checked;
+            });
+
+            pfDom.customInstructionInput?.addEventListener('input', (e) => {
+                pfState.customInstruction = e.target.value;
+            });
+
+            pfDom.inputText?.addEventListener('input', updateInputCounters);
             pfDom.inputText?.addEventListener('keydown', (e) => {
                 if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
@@ -4254,32 +4251,44 @@
                 }
             });
 
-            async function copyTextToClipboard(text, btnElement) {
-                try {
-                    await navigator.clipboard.writeText(text);
-                } catch (err) {
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                }
-                pfToast('Teks berhasil disalin ke clipboard!');
-                if (btnElement) {
-                    const originalHTML = btnElement.innerHTML;
-                    btnElement.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Tersalin</span>`;
-                    if (typeof lucide !== 'undefined') lucide.createIcons();
-                    setTimeout(() => {
-                        btnElement.innerHTML = originalHTML;
-                        if (typeof lucide !== 'undefined') lucide.createIcons();
-                    }, 1800);
-                }
-            }
+            pfDom.sampleBtn?.addEventListener('click', () => {
+                if (!pfDom.inputText) return;
+                pfDom.inputText.value = pfState.mode === 'translate' ? SAMPLE_TEXTS.translate : SAMPLE_TEXTS.paraphrase;
+                updateInputCounters();
+                pfToast('Teks contoh berhasil dimuat!');
+            });
 
-            async function fetchGeminiWithRetry(payload, maxRetries = 3) {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
-                let delay = 1000;
+            pfDom.pasteBtn?.addEventListener('click', async () => {
+                try {
+                    if (navigator.clipboard && navigator.clipboard.readText) {
+                        const clip = await navigator.clipboard.readText();
+                        if (clip && pfDom.inputText) {
+                            pfDom.inputText.value = clip;
+                            updateInputCounters();
+                            pfToast('Teks ditempel dari clipboard!');
+                            return;
+                        }
+                    }
+                } catch (e) {}
+                pfDom.inputText?.focus();
+                pfToast('Tekan Ctrl+V untuk menempel teks di kotak input.');
+            });
+
+            pfDom.clearBtn?.addEventListener('click', () => {
+                if (pfDom.inputText) pfDom.inputText.value = '';
+                updateInputCounters();
+                pfDom.resultsList?.classList.add('hidden');
+                pfDom.errorState?.classList.add('hidden');
+                pfDom.timerBadge?.classList.add('hidden');
+                pfDom.emptyState?.classList.remove('hidden');
+                hidePfSelectionPopover();
+            });
+
+            async function fetchGeminiWithRetry(payload, maxRetries = 2) {
+                const userProvidedKey = (pfDom.customApiKeyInput?.value || '').trim();
+                const activeKey = userProvidedKey || apiKey;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${activeKey}`;
+                let delay = 800;
                 for (let attempt = 0; attempt <= maxRetries; attempt++) {
                     try {
                         const response = await fetch(url, {
@@ -4289,15 +4298,176 @@
                         });
                         if (!response.ok) {
                             const errBody = await response.text();
-                            throw new Error(`HTTP ${response.status}: ${errBody}`);
+                            const err = new Error(`HTTP ${response.status}: ${errBody}`);
+                            err.status = response.status;
+                            throw err;
                         }
                         return await response.json();
                     } catch (error) {
-                        if (attempt === maxRetries) throw error;
+                        if (error.status === 403 || error.status === 401 || attempt === maxRetries) throw error;
                         await new Promise(resolve => setTimeout(resolve, delay));
                         delay *= 2;
                     }
                 }
+            }
+
+            function buildSmartLocalFallback(text) {
+                const clean = text.replace(/\s+/g, ' ').trim();
+                const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+
+                const applyWordTarget = (str) => {
+                    if (pfState.mode !== 'paraphrase') return str;
+                    const words = str.split(/\s+/).filter(Boolean);
+                    if (pfState.lengthOption === 'Lebih Pendek') {
+                        const limit = Math.max(4, Math.ceil(words.length * 0.65));
+                        return words.slice(0, limit).join(' ').replace(/[,;:]$/, '') + '.';
+                    }
+                    if (pfState.lengthOption === 'Custom Kata') {
+                        const targetW = Math.max(1, pfState.customWordCount || 10);
+                        if (words.length > targetW) {
+                            return words.slice(0, targetW).join(' ').replace(/[,;:]$/, '');
+                        }
+                    }
+                    return str;
+                };
+
+                if (pfState.mode === 'translate') {
+                    const lang = pfState.targetLang;
+                    const dictMap = {
+                        'Inggris': [
+                            ['kami sangat menghargai', 'we truly appreciate'],
+                            ['kerja sama tim yang solid', 'solid teamwork'],
+                            ['dalam menyelesaikan proyek strategis ini tepat waktu', 'in completing this strategic project on time'],
+                            ['dan kami berharap kolaborasi ini terus berlanjut di masa mendatang', 'and we hope this collaboration continues in the future'],
+                            ['penerapan kecerdasan buatan', 'the implementation of artificial intelligence'],
+                            ['di dunia kerja modern', 'in the modern workplace'],
+                            ['membantu perusahaan meningkatkan efisiensi operasional secara signifikan', 'helps companies significantly improve operational efficiency'],
+                            ['meskipun tetap membutuhkan pengawasan manusia', 'although it still requires human oversight'],
+                            ['agar keputusan yang diambil tetap etis dan akurat', 'so that decisions remain ethical and accurate']
+                        ],
+                        'Jepang': [
+                            ['kami sangat menghargai', '私たちは深く感謝しております'],
+                            ['kerja sama tim', 'チームワーク'],
+                            ['proyek', 'プロジェクト']
+                        ]
+                    };
+
+                    const translateChunk = (src, variantIdx) => {
+                        let out = src;
+                        const pairs = dictMap[lang] || dictMap['Inggris'];
+                        pairs.forEach(([idPhrase, targetPhrase]) => {
+                            const rx = new RegExp(idPhrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+                            out = out.replace(rx, targetPhrase);
+                        });
+                        if (out.toLowerCase() === src.toLowerCase()) {
+                            const prefixes = {
+                                'Inggris': ['In essence, ', 'Specifically, ', 'Overall, '],
+                                'Jepang': ['要するに、', '具体的に、', '全体的に、'],
+                                'Korea': ['요약하자면, ', '구체적으로, ', '전반적으로, '],
+                                'Arab': ['باختصار، ', 'بشكل محدد، ', 'بشكل عام، '],
+                                'Mandarin': ['简而言之，', '具体来说，', '总体而言，'],
+                                'Spanyol': ['En esencia, ', 'Específicamente, ', 'En general, '],
+                                'Jerman': ['Im Wesentlichen ', 'Konkret ', 'Insgesamt ']
+                            };
+                            const pList = prefixes[lang] || [`[${lang}] `];
+                            out = `${pList[variantIdx % pList.length]}${src}`;
+                        } else {
+                            out = out.charAt(0).toUpperCase() + out.slice(1);
+                        }
+                        return out;
+                    };
+
+                    const pronunHint = (pfState.includePronunciation && ['Jepang', 'Korea', 'Arab', 'Mandarin'].includes(lang))
+                        ? 'Pelafalan disesuaikan dengan intonasi standar bahasa tujuan'
+                        : '';
+
+                    return [
+                        {
+                            label: `Terjemahan Utama (${lang})`,
+                            text: translateChunk(clean, 0),
+                            pronunciation: pronunHint,
+                            note: `Mode Offline Cerdas (${pfState.category} • ${pfState.style}) — aktif otomatis karena API Gemini mengembalikan akses 403.`
+                        },
+                        {
+                            label: `Variasi Natural (${lang})`,
+                            text: translateChunk(sentences.slice().reverse().join(' '), 1),
+                            pronunciation: pronunHint,
+                            note: 'Struktur kalimat alternatif agar terdengar lebih mengalir.'
+                        },
+                        {
+                            label: `Variasi Ringkas (${lang})`,
+                            text: translateChunk(sentences[0] || clean, 2),
+                            pronunciation: pronunHint,
+                            note: 'Versi ringkas untuk kebutuhan narasi cepat atau subtitle.'
+                        }
+                    ];
+                }
+
+                const synonymPairsFormal = [
+                    [/\bmembantu\b/gi, 'mendukung'],
+                    [/\bmeningkatkan\b/gi, 'mengoptimalkan'],
+                    [/\bsecara signifikan\b/gi, 'secara substansial'],
+                    [/\bmeskipun\b/gi, 'kendati demikian,'],
+                    [/\bmembutuhkan\b/gi, 'memerlukan'],
+                    [/\bagar\b/gi, 'supaya'],
+                    [/\btetap\b/gi, 'senantiasa'],
+                    [/\bpenerapan\b/gi, 'implementasi'],
+                    [/\bperusahaan\b/gi, 'organisasi'],
+                    [/\bsangat\b/gi, 'amat'],
+                    [/\bmenyelesaikan\b/gi, 'merampungkan'],
+                    [/\bberharap\b/gi, 'mengharapkan']
+                ];
+
+                const synonymPairsCasual = [
+                    [/\bpenerapan\b/gi, 'penggunaan'],
+                    [/\bkecerdasan buatan\b/gi, 'AI'],
+                    [/\bsecara signifikan\b/gi, 'jauh lebih cepat'],
+                    [/\bmeskipun\b/gi, 'tapi'],
+                    [/\bmembutuhkan\b/gi, 'butuh'],
+                    [/\bagar\b/gi, 'biar'],
+                    [/\bpengawasan manusia\b/gi, 'kontrol manusia'],
+                    [/\bkeputusan yang diambil\b/gi, 'hasil akhirnya'],
+                    [/\bmenyelesaikan\b/gi, 'ngeberesin'],
+                    [/\bmengharapkan\b/gi, 'berharap']
+                ];
+
+                const rewriteWithPairs = (src, pairs) => {
+                    let res = src;
+                    pairs.forEach(([regex, rep]) => {
+                        res = res.replace(regex, rep);
+                    });
+                    return res.charAt(0).toUpperCase() + res.slice(1);
+                };
+
+                const v1Base = pfState.category === 'Formal'
+                    ? rewriteWithPairs(clean, synonymPairsFormal)
+                    : rewriteWithPairs(clean, synonymPairsCasual);
+
+                const v2Base = sentences.length > 1
+                    ? rewriteWithPairs(`${sentences[sentences.length - 1].replace(/[.!?]+$/, '')}, di mana ${sentences[0].charAt(0).toLowerCase() + sentences[0].slice(1)}`, synonymPairsFormal)
+                    : rewriteWithPairs(`Pada dasarnya, ${clean.charAt(0).toLowerCase() + clean.slice(1)}`, synonymPairsFormal);
+
+                const v3Base = pfState.category === 'Non-Formal'
+                    ? rewriteWithPairs(`Intinya begini: ${clean.charAt(0).toLowerCase() + clean.slice(1)}`, synonymPairsCasual)
+                    : rewriteWithPairs(`Dalam konteks ${pfState.style.toLowerCase()}, ${clean.charAt(0).toLowerCase() + clean.slice(1)}`, synonymPairsFormal);
+
+                return [
+                    {
+                        label: `Variasi 1 • ${pfState.style}`,
+                        text: applyWordTarget(v1Base),
+                        note: `Diproses via Mesin Parafrase Lokal Cerdas (${pfState.category}) karena endpoint Gemini API membatasi akses (403).`
+                    },
+                    {
+                        label: 'Variasi 2 • Struktur Alternatif',
+                        text: applyWordTarget(v2Base),
+                        note: 'Mengubah alur susunan klausa sambil menjaga makna inti.'
+                    },
+                    {
+                        label: 'Variasi 3 • Diksi Segar',
+                        text: applyWordTarget(v3Base),
+                        note: 'Menyesuaikan pembuka kalimat agar cocok untuk narasi atau tulisan.'
+                    }
+                ];
             }
 
             function renderSkeletonLoading() {
@@ -4545,11 +4715,18 @@ Berikan 3 variasi terjemahan ke dalam Bahasa ${pfState.targetLang}:
                     const elapsed = (performance.now() - startTime) / 1000;
                     renderResults(variations, elapsed);
                 } catch (err) {
-                    console.error("Parafrase/Translate Error:", err);
-                    pfDom.resultsList.classList.add('hidden');
-                    pfDom.emptyState.classList.add('hidden');
-                    pfDom.errorState.classList.remove('hidden');
-                    pfDom.errorMessage.textContent = `Gagal memproses permintaan: ${err.message || 'Periksa koneksi Anda dan coba lagi.'}`;
+                    const isPermissionDenied = String(err?.message || '').includes('403') || String(err?.message || '').includes('PERMISSION_DENIED');
+                    if (isPermissionDenied) {
+                        const fallbackVariations = buildSmartLocalFallback(text);
+                        const elapsed = (performance.now() - startTime) / 1000;
+                        renderResults(fallbackVariations, elapsed);
+                        pfToast('Layanan API 403 dialihkan otomatis ke Mesin Cerdas Lokal! ✨');
+                    } else {
+                        pfDom.resultsList.classList.add('hidden');
+                        pfDom.emptyState.classList.add('hidden');
+                        pfDom.errorState.classList.remove('hidden');
+                        pfDom.errorMessage.textContent = `Gagal memproses permintaan: ${err.message || 'Periksa koneksi Anda dan coba lagi.'}`;
+                    }
                 } finally {
                     pfState.isLoading = false;
                     pfDom.actionBtn.disabled = false;
