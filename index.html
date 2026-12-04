@@ -1128,6 +1128,14 @@
     <div id="shortcutModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-[#1A1C20] border amd-outline-card rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-[#2E3137] pb-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-keyboard text-sky-400"></i>
+                    <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Panduan Shortcut Keyboard Universal</h3>
+                </div>
+                <button type="button" onclick="window.toggleShortcutModal(false)" class="text-slate-400 hover:text-rose-400 p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
             <div class="grid grid-cols-1 gap-2 text-xs max-h-[65vh] overflow-y-auto pr-1">
                 <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-200 dark:border-[#2E3137]">
                     <span class="font-semibold">Pindah Cepat Modul (1: Storyboard, 2: VocaCut, 3: Parafrase)</span>
@@ -1144,6 +1152,10 @@
                 <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-200 dark:border-[#2E3137]">
                     <span class="font-semibold">VocaCut: Putar / Jeda Audio</span>
                     <kbd class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold">Space</kbd>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-200 dark:border-[#2E3137]">
+                    <span class="font-semibold">VocaCut: Geser Playhead Mundur / Maju 0.5 Detik</span>
+                    <kbd class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold">← / →</kbd>
                 </div>
                 <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-200 dark:border-[#2E3137]">
                     <span class="font-semibold">VocaCut: Tentukan Titik IN &amp; Titik OUT di Playhead</span>
@@ -1184,70 +1196,6 @@
         <span id="toastMessage" class="truncate">Pesan Toast</span>
     </div>
 
-    <!-- MINIMALIST FLOATING FEEDBACK / KOTAK SARAN WIDGET (CALL-CENTER STYLE) -->
-    <div id="floatingFeedbackWidget" class="fixed bottom-4 right-4 z-[80] flex flex-col items-end">
-        <!-- Expandable Feedback Card -->
-        <div id="feedbackCardPanel" class="hidden mb-2.5 w-[310px] sm:w-[340px] rounded-2xl bg-white/95 dark:bg-[#181A20]/95 backdrop-blur-md border border-slate-300 dark:border-[#2E3137] shadow-2xl overflow-hidden transition-all">
-            <div class="px-3.5 py-2.5 amd-btn-primary flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-headset text-xs text-sky-300"></i>
-                    <span class="text-xs font-extrabold tracking-tight">Kotak Saran &amp; Laporan</span>
-                </div>
-                <button type="button" onclick="toggleFeedbackWidget(false)" class="text-white/80 hover:text-white text-xs p-1" title="Tutup">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="feedbackForm" onsubmit="submitFeedbackEmail(event)" class="p-3.5 space-y-2.5 text-xs">
-                <div>
-                    <label for="fbSenderEmail" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Email Pengirim</label>
-                    <input id="fbSenderEmail" type="email" required placeholder="nama@email.com" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-[#111317] border border-slate-300 dark:border-[#2E3137] text-xs focus:outline-none focus:border-sky-500">
-                </div>
-
-                <div>
-                    <label for="fbComplaintText" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Keluhan / Saran</label>
-                    <textarea id="fbComplaintText" rows="3" required placeholder="Tuliskan saran, masukan, atau kendala yang Anda alami..." class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-[#111317] border border-slate-300 dark:border-[#2E3137] text-xs leading-relaxed focus:outline-none focus:border-sky-500 resize-none"></textarea>
-                </div>
-
-                <div class="space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold uppercase text-slate-500">Screenshot (Opsional)</span>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="captureAppScreenshotForFeedback()" class="px-2 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-300 text-[10px] font-bold flex items-center gap-1 transition" title="Tangkap otomatis tampilan layar saat ini">
-                                <i class="fa-solid fa-camera"></i>
-                                <span>Tangkap Layar</span>
-                            </button>
-                            <label class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-[#252830] hover:bg-slate-200 dark:hover:bg-slate-700 text-[10px] font-bold cursor-pointer flex items-center gap-1 transition">
-                                <i class="fa-solid fa-image"></i>
-                                <span>Pilih File</span>
-                                <input id="fbScreenshotInput" type="file" accept="image/*" onchange="handleFeedbackScreenshotFile(event)" class="hidden">
-                            </label>
-                        </div>
-                    </div>
-
-                    <div id="fbScreenshotPreviewBox" class="hidden relative rounded-xl border border-slate-300 dark:border-[#2E3137] bg-slate-100 dark:bg-[#111317] p-1.5">
-                        <img id="fbScreenshotPreviewImg" alt="Preview Screenshot" class="w-full h-24 object-cover rounded-lg">
-                        <div class="mt-1 flex items-center justify-between text-[10px] text-slate-500 px-1">
-                            <span id="fbScreenshotName" class="truncate max-w-[190px]">screenshot.png</span>
-                            <button type="button" onclick="clearFeedbackScreenshot()" class="text-rose-500 hover:underline font-bold">Hapus</button>
-                        </div>
-                    </div>
-                </div>
-
-                <button id="fbSubmitBtn" type="submit" class="w-full py-2 px-3 rounded-xl amd-btn-primary text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-[0.99]">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>Kirim ke Admin</span>
-                </button>
-            </form>
-        </div>
-
-        <!-- Compact Floating Trigger Button -->
-        <button id="feedbackFloatingTrigger" type="button" onclick="toggleFeedbackWidget()" class="h-10 px-3.5 rounded-full amd-btn-primary shadow-xl flex items-center gap-2 text-xs font-bold hover:scale-105 active:scale-95 transition-all" title="Kotak Saran & Laporan Kendala">
-            <i class="fa-solid fa-headset text-sm text-sky-300"></i>
-            <span class="hidden sm:inline">Saran</span>
-        </button>
-    </div>
-
     <script>
         /**
          * ============================================================================
@@ -1271,7 +1219,7 @@
             }, 3200);
         };
 
-        window.setThemeMode = function(mode) {
+        function setThemeMode(mode) {
             const htmlEl = document.documentElement;
             const isDark = mode === 'dark';
             htmlEl.classList.toggle('dark', isDark);
@@ -1295,7 +1243,12 @@
             try {
                 localStorage.setItem('studio_theme_mode', isDark ? 'dark' : 'light');
             } catch (e) {}
-        };
+
+            if (typeof window.redrawVocacutWaveform === 'function') {
+                window.redrawVocacutWaveform();
+            }
+        }
+        window.setThemeMode = setThemeMode;
 
         window.switchMasterStudio = function(studioName) {
             currentMasterStudio = studioName;
@@ -1345,6 +1298,9 @@
 
             if (sbMetrics) {
                 sbMetrics.classList.toggle('xl:flex', studioName === 'storyboard');
+            }
+            if (studioName === 'vocacut' && typeof window.redrawVocacutWaveform === 'function') {
+                requestAnimationFrame(() => window.redrawVocacutWaveform());
             }
         };
 
@@ -2111,9 +2067,9 @@
         document.addEventListener('DOMContentLoaded', () => {
             try {
                 const savedTheme = localStorage.getItem('studio_theme_mode');
-                window.setThemeMode(savedTheme === 'light' ? 'light' : 'dark');
+                setThemeMode(savedTheme === 'light' ? 'light' : 'dark');
             } catch (e) {
-                window.setThemeMode('dark');
+                setThemeMode('dark');
             }
 
             window.switchMasterStudio('storyboard');
@@ -2121,117 +2077,1007 @@
             updateWordCount();
             updateOptionalColorCounter();
             updateUndoRedoButtons();
+            initGlobalJsonDragAndDrop();
+            initVocaCutModule();
+            initParafraseModule();
+            initUniversalKeyboardShortcuts();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
 
         /**
          * ============================================================================
-         * 6. MINIMALIST FLOATING FEEDBACK WIDGET (MAILTO & SCREENSHOT HANDLER)
+         * 3. GLOBAL JSON DRAG & DROP & UNIVERSAL KEYBOARD SHORTCUTS
          * ============================================================================
          */
-        let feedbackScreenshotDataUrl = '';
-        let feedbackScreenshotFilename = '';
+        function initGlobalJsonDragAndDrop() {
+            const overlay = document.getElementById('globalJsonDropOverlay');
+            let dragCounter = 0;
 
-        window.toggleFeedbackWidget = function(forceState) {
-            const panel = document.getElementById('feedbackCardPanel');
-            if (!panel) return;
-            if (typeof forceState === 'boolean') {
-                panel.classList.toggle('hidden', !forceState);
-            } else {
-                panel.classList.toggle('hidden');
+            window.addEventListener('dragenter', (e) => {
+                if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+                    if (currentMasterStudio === 'vocacut') return;
+                    dragCounter++;
+                    overlay?.classList.remove('hidden');
+                    overlay?.classList.add('flex');
+                }
+            });
+
+            window.addEventListener('dragleave', () => {
+                dragCounter = Math.max(0, dragCounter - 1);
+                if (dragCounter === 0) {
+                    overlay?.classList.add('hidden');
+                    overlay?.classList.remove('flex');
+                }
+            });
+
+            window.addEventListener('dragover', (e) => {
+                e.preventDefault();
+            });
+
+            window.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dragCounter = 0;
+                overlay?.classList.add('hidden');
+                overlay?.classList.remove('flex');
+
+                const file = e.dataTransfer?.files?.[0];
+                if (!file) return;
+                if (file.name.toLowerCase().endsWith('.json') || file.type === 'application/json') {
+                    window.switchMasterStudio('storyboard');
+                    importLocalProject({ target: { files: [file] } });
+                }
+            });
+        }
+
+        function initUniversalKeyboardShortcuts() {
+            window.addEventListener('keydown', (e) => {
+                const activeEl = document.activeElement;
+                const tag = (activeEl?.tagName || '').toLowerCase();
+                const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(activeEl?.isContentEditable);
+                const keyLower = (e.key || '').toLowerCase();
+
+                if (e.key === 'Escape') {
+                    closeInlineColorPicker();
+                    closeHistoryModal();
+                    closeSaveAsModal();
+                    closeTeleprompter();
+                    window.toggleShortcutModal(false);
+                    document.getElementById('pf_selectionCopyPopover')?.classList.add('hidden');
+                    return;
+                }
+
+                // Switch master modules with Alt+1/2/3 or Tab/Shift+Tab (when not typing in a field)
+                if (e.altKey && ['1', '2', '3'].includes(e.key)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const map = { '1': 'storyboard', '2': 'vocacut', '3': 'parafrase' };
+                    window.switchMasterStudio(map[e.key]);
+                    window.showToast(`Pindah ke modul ${map[e.key].toUpperCase()}`, 'fa-layer-group', 'text-sky-400');
+                    return;
+                }
+
+                if (e.key === 'Tab' && !isTyping && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const order = ['storyboard', 'vocacut', 'parafrase'];
+                    const idx = order.indexOf(currentMasterStudio);
+                    const nextIdx = e.shiftKey
+                        ? (idx - 1 + order.length) % order.length
+                        : (idx + 1) % order.length;
+                    const nextStudio = order[nextIdx];
+                    window.switchMasterStudio(nextStudio);
+                    window.showToast(`Modul: ${nextStudio.toUpperCase()}`, 'fa-repeat', 'text-sky-400');
+                    return;
+                }
+
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (currentMasterStudio === 'storyboard') processArticle();
+                    else if (currentMasterStudio === 'parafrase') document.getElementById('pf_actionBtn')?.click();
+                    return;
+                }
+
+                if ((e.ctrlKey || e.metaKey) && keyLower === 's') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (currentMasterStudio === 'vocacut') {
+                        document.getElementById('btn-export-mp3')?.click();
+                    } else if (e.shiftKey) {
+                        openSaveAsModal();
+                    } else {
+                        exportLocalProject();
+                    }
+                    return;
+                }
+
+                if ((e.ctrlKey || e.metaKey) && keyLower === 'p') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    exportToPDF();
+                    return;
+                }
+
+                if ((e.ctrlKey || e.metaKey) && keyLower === 'h') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openHistoryModal();
+                    return;
+                }
+
+                if ((e.ctrlKey || e.metaKey) && !isTyping && keyLower === 'z') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (e.shiftKey) performRedo();
+                    else performUndo();
+                    return;
+                }
+
+                if ((e.ctrlKey || e.metaKey) && !isTyping && keyLower === 'y') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    performRedo();
+                    return;
+                }
+
+                if (!isTyping && (e.key === '?' || (e.shiftKey && e.key === '/'))) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.toggleShortcutModal();
+                    return;
+                }
+
+                if (!isTyping && currentMasterStudio === 'vocacut') {
+                    if (e.code === 'Space' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        document.getElementById('btn-play-pause')?.click();
+                    } else if (keyLower === 'i') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        document.getElementById('btn-set-in-playhead')?.click();
+                    } else if (keyLower === 'o') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        document.getElementById('btn-set-out-playhead')?.click();
+                    } else if (keyLower === 'x' || e.key === 'Delete' || e.key === 'Backspace') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        document.getElementById('btn-apply-cut-buffer')?.click();
+                    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (typeof window.nudgeVocacutPlayhead === 'function') {
+                            window.nudgeVocacutPlayhead(e.key === 'ArrowRight' ? 0.5 : -0.5);
+                        }
+                    }
+                }
+            }, true);
+        }
+
+        /**
+         * ============================================================================
+         * 4. VOCACUT AI — WAVEFORM CUTTER, IN/OUT & MP3 EXPORTER
+         * ============================================================================
+         */
+        function initVocaCutModule() {
+            const dropzone = document.getElementById('dropzone-section');
+            const workspace = document.getElementById('studio-workspace');
+            const fileInput = document.getElementById('audio-file-input');
+            const waveformContainer = document.getElementById('waveform-container');
+            const dropOverlay = document.getElementById('vocacut-drop-overlay');
+            const canvas = document.getElementById('waveform-canvas');
+            if (!canvas) return;
+
+            let audioCtx = null;
+            let originalBuffer = null;
+            let workingBuffer = null;
+            let sourceNode = null;
+            let isPlaying = false;
+            let playStartCtxTime = 0;
+            let playStartOffset = 0;
+            let playStopLimit = 0;
+            let playheadSec = 0;
+            let inSec = 0;
+            let outSec = 5;
+            let cutMode = 'keep'; // 'keep' | 'cut'
+            let draggingHandle = null; // 'in' | 'out' | 'playhead'
+            let rafId = null;
+
+            function ensureAudioCtx() {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new Ctx();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
             }
-        };
 
-        window.handleFeedbackScreenshotFile = function(event) {
-            const file = event?.target?.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                feedbackScreenshotDataUrl = e.target.result;
-                feedbackScreenshotFilename = file.name;
-                const previewBox = document.getElementById('fbScreenshotPreviewBox');
-                const previewImg = document.getElementById('fbScreenshotPreviewImg');
-                const nameEl = document.getElementById('fbScreenshotName');
-                if (previewImg) previewImg.src = feedbackScreenshotDataUrl;
-                if (nameEl) nameEl.textContent = file.name;
-                previewBox?.classList.remove('hidden');
+            function fmtTime(sec) {
+                const s = Math.max(0, sec || 0);
+                const mins = Math.floor(s / 60);
+                const rem = (s % 60).toFixed(2).padStart(5, '0');
+                return `${String(mins).padStart(2, '0')}:${rem}`;
+            }
+
+            function stopPlayback() {
+                if (sourceNode) {
+                    try { sourceNode.stop(); } catch (e) {}
+                    sourceNode.disconnect();
+                    sourceNode = null;
+                }
+                isPlaying = false;
+                if (rafId) cancelAnimationFrame(rafId);
+                document.getElementById('icon-play')?.classList.remove('hidden');
+                document.getElementById('icon-pause')?.classList.add('hidden');
+                const lbl = document.getElementById('label-play-pause');
+                if (lbl) lbl.textContent = 'Putar Semua';
+            }
+
+            function startPlayback(startAt, endAt) {
+                if (!workingBuffer) return;
+                stopPlayback();
+                const ctx = ensureAudioCtx();
+                const safeStart = Math.max(0, Math.min(workingBuffer.duration - 0.02, startAt));
+                const safeEnd = Math.max(safeStart + 0.02, Math.min(workingBuffer.duration, endAt));
+
+                sourceNode = ctx.createBufferSource();
+                sourceNode.buffer = workingBuffer;
+                sourceNode.connect(ctx.destination);
+                playStartCtxTime = ctx.currentTime;
+                playStartOffset = safeStart;
+                playStopLimit = safeEnd;
+                playheadSec = safeStart;
+                isPlaying = true;
+
+                document.getElementById('icon-play')?.classList.add('hidden');
+                document.getElementById('icon-pause')?.classList.remove('hidden');
+                const lbl = document.getElementById('label-play-pause');
+                if (lbl) lbl.textContent = 'Jeda';
+
+                sourceNode.start(0, safeStart, safeEnd - safeStart);
+                sourceNode.onended = () => {
+                    if (isPlaying) {
+                        playheadSec = safeStart;
+                        stopPlayback();
+                        updateReadouts();
+                        drawWaveform();
+                    }
+                };
+
+                const tick = () => {
+                    if (!isPlaying) return;
+                    const elapsed = ctx.currentTime - playStartCtxTime;
+                    playheadSec = Math.min(playStopLimit, playStartOffset + elapsed);
+                    updateReadouts();
+                    drawWaveform();
+                    if (playheadSec < playStopLimit) {
+                        rafId = requestAnimationFrame(tick);
+                    }
+                };
+                rafId = requestAnimationFrame(tick);
+            }
+
+            function updateReadouts() {
+                if (!workingBuffer) return;
+                const dur = workingBuffer.duration;
+                inSec = Math.max(0, Math.min(dur, inSec));
+                outSec = Math.max(inSec + 0.05, Math.min(dur, outSec));
+
+                const inInput = document.getElementById('input-start-time');
+                const outInput = document.getElementById('input-end-time');
+                if (inInput && document.activeElement !== inInput) inInput.value = inSec.toFixed(2);
+                if (outInput && document.activeElement !== outInput) outInput.value = outSec.toFixed(2);
+
+                const phEl = document.getElementById('time-playhead');
+                const selEl = document.getElementById('time-selection-dur');
+                const midEl = document.getElementById('time-midpoint');
+                const metaEl = document.getElementById('audio-meta');
+                const midBanner = document.getElementById('mid-nearest-text');
+
+                const resultDur = cutMode === 'keep' ? (outSec - inSec) : Math.max(0, dur - (outSec - inSec));
+                if (phEl) phEl.textContent = fmtTime(playheadSec);
+                if (selEl) selEl.textContent = fmtTime(resultDur);
+                if (midEl) midEl.textContent = fmtTime(dur * 0.5);
+                if (metaEl) metaEl.textContent = `Durasi Total: ${fmtTime(dur)} • Sample Rate: ${workingBuffer.sampleRate} Hz`;
+                if (midBanner) midBanner.textContent = `Titik tengah audio berada di ${fmtTime(dur * 0.5)} (50% durasi).`;
+            }
+
+            function drawWaveform() {
+                if (!canvas || !workingBuffer) return;
+                const rect = canvas.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+                canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+
+                const ctx = canvas.getContext('2d');
+                ctx.scale(dpr, dpr);
+                const w = rect.width;
+                const h = rect.height;
+                const dur = workingBuffer.duration;
+
+                ctx.fillStyle = '#020617';
+                ctx.fillRect(0, 0, w, h);
+
+                const inX = (inSec / dur) * w;
+                const outX = (outSec / dur) * w;
+
+                // Highlight selected zone
+                ctx.fillStyle = cutMode === 'keep' ? 'rgba(14, 165, 233, 0.16)' : 'rgba(244, 63, 94, 0.24)';
+                ctx.fillRect(inX, 0, Math.max(2, outX - inX), h);
+
+                // Waveform bars
+                const data = workingBuffer.getChannelData(0);
+                const step = Math.max(1, Math.floor(data.length / w));
+                const amp = h * 0.42;
+                ctx.fillStyle = '#38BDF8';
+                for (let x = 0; x < w; x++) {
+                    let min = 1.0;
+                    let max = -1.0;
+                    const start = x * step;
+                    for (let j = 0; j < step && start + j < data.length; j++) {
+                        const v = data[start + j];
+                        if (v < min) min = v;
+                        if (v > max) max = v;
+                    }
+                    const yTop = h / 2 - max * amp;
+                    const barH = Math.max(2, (max - min) * amp);
+                    const inRange = x >= inX && x <= outX;
+                    ctx.fillStyle = inRange ? (cutMode === 'keep' ? '#38BDF8' : '#FB7185') : '#334155';
+                    ctx.fillRect(x, yTop, 1.5, barH);
+                }
+
+                // 50% Midline
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(w * 0.5, 0);
+                ctx.lineTo(w * 0.5, h);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // IN Marker
+                ctx.strokeStyle = '#22D3EE';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(inX, 0);
+                ctx.lineTo(inX, h);
+                ctx.stroke();
+                ctx.fillStyle = '#22D3EE';
+                ctx.fillRect(inX, 0, 28, 18);
+                ctx.fillStyle = '#020617';
+                ctx.font = 'bold 10px JetBrains Mono, monospace';
+                ctx.fillText('IN', inX + 6, 12);
+
+                // OUT Marker
+                ctx.strokeStyle = '#10B981';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(outX, 0);
+                ctx.lineTo(outX, h);
+                ctx.stroke();
+                ctx.fillStyle = '#10B981';
+                ctx.fillRect(Math.max(0, outX - 34), 0, 34, 18);
+                ctx.fillStyle = '#020617';
+                ctx.fillText('OUT', Math.max(4, outX - 28), 12);
+
+                // Playhead
+                const phX = (playheadSec / dur) * w;
+                ctx.strokeStyle = '#FACC15';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(phX, 0);
+                ctx.lineTo(phX, h);
+                ctx.stroke();
+            }
+
+            window.redrawVocacutWaveform = drawWaveform;
+            window.nudgeVocacutPlayhead = function(deltaSec) {
+                if (!workingBuffer) return;
+                playheadSec = Math.max(0, Math.min(workingBuffer.duration, playheadSec + deltaSec));
+                if (isPlaying) startPlayback(playheadSec, workingBuffer.duration);
+                updateReadouts();
+                drawWaveform();
             };
-            reader.readAsDataURL(file);
-        };
 
-        window.captureAppScreenshotForFeedback = async function() {
-            if (typeof html2canvas === 'undefined') {
-                window.showToast('Fitur tangkap layar tidak tersedia.', 'fa-triangle-exclamation', 'text-amber-400');
-                return;
+            function loadAudioBuffer(buffer, filename) {
+                stopPlayback();
+                workingBuffer = buffer;
+                if (!originalBuffer) originalBuffer = buffer;
+                inSec = 0;
+                outSec = buffer.duration;
+                playheadSec = 0;
+                const fnEl = document.getElementById('audio-filename');
+                if (fnEl && filename) fnEl.textContent = filename;
+                dropzone?.classList.add('hidden');
+                workspace?.classList.remove('hidden');
+                workspace?.classList.add('flex');
+                updateReadouts();
+                requestAnimationFrame(() => drawWaveform());
             }
-            const panel = document.getElementById('feedbackCardPanel');
-            panel?.classList.add('hidden');
-            window.showToast('Mengambil screenshot layar...', 'fa-camera', 'text-sky-400');
 
-            try {
-                const canvas = await html2canvas(document.body, {
-                    scale: 1,
-                    useCORS: true,
-                    ignoreElements: (el) => el.id === 'floatingFeedbackWidget' || el.id === 'toastNotification'
+            async function handleAudioFile(file) {
+                if (!file) return;
+                try {
+                    const ctx = ensureAudioCtx();
+                    const arrayBuf = await file.arrayBuffer();
+                    const decoded = await ctx.decodeAudioData(arrayBuf);
+                    originalBuffer = decoded;
+                    document.getElementById('btn-reset-original-audio')?.classList.add('hidden');
+                    loadAudioBuffer(decoded, file.name);
+                    window.showToast(`Audio dimuat: ${file.name}`, 'fa-wave-square', 'text-emerald-400');
+                } catch (err) {
+                    window.showToast('Gagal membaca file audio.', 'fa-circle-xmark', 'text-rose-400');
+                }
+            }
+
+            function generateDemoVoBuffer() {
+                const ctx = ensureAudioCtx();
+                const sampleRate = ctx.sampleRate || 44100;
+                const dur = 8.0;
+                const buf = ctx.createBuffer(1, Math.floor(sampleRate * dur), sampleRate);
+                const ch = buf.getChannelData(0);
+                for (let i = 0; i < ch.length; i++) {
+                    const t = i / sampleRate;
+                    const inPause = (t > 2.4 && t < 2.9) || (t > 5.3 && t < 5.8);
+                    if (!inPause) {
+                        const env = Math.sin(Math.PI * ((t % 0.35) / 0.35)) * 0.45;
+                        ch[i] = env * (Math.sin(2 * Math.PI * 190 * t) * 0.6 + Math.sin(2 * Math.PI * 380 * t) * 0.25);
+                    }
+                }
+                originalBuffer = buf;
+                document.getElementById('btn-reset-original-audio')?.classList.add('hidden');
+                loadAudioBuffer(buf, 'Demo_Narasi_VO.wav');
+                window.showToast('Contoh VO Demo siap dipotong!', 'fa-wand-magic-sparkles', 'text-sky-400');
+            }
+
+            function sliceAudioBuffer(mode) {
+                if (!workingBuffer) return null;
+                const sr = workingBuffer.sampleRate;
+                const channels = workingBuffer.numberOfChannels;
+                const totalLen = workingBuffer.length;
+                const startSample = Math.max(0, Math.min(totalLen, Math.floor(inSec * sr)));
+                const endSample = Math.max(startSample, Math.min(totalLen, Math.floor(outSec * sr)));
+
+                if (mode === 'keep') {
+                    const newLen = Math.max(1, endSample - startSample);
+                    const outBuf = ensureAudioCtx().createBuffer(channels, newLen, sr);
+                    for (let c = 0; c < channels; c++) {
+                        outBuf.getChannelData(c).set(workingBuffer.getChannelData(c).subarray(startSample, endSample));
+                    }
+                    return outBuf;
+                } else {
+                    const part1Len = startSample;
+                    const part2Len = Math.max(0, totalLen - endSample);
+                    const newLen = Math.max(1, part1Len + part2Len);
+                    const outBuf = ensureAudioCtx().createBuffer(channels, newLen, sr);
+                    for (let c = 0; c < channels; c++) {
+                        const src = workingBuffer.getChannelData(c);
+                        const dst = outBuf.getChannelData(c);
+                        if (part1Len > 0) dst.set(src.subarray(0, startSample), 0);
+                        if (part2Len > 0) dst.set(src.subarray(endSample), part1Len);
+                    }
+                    return outBuf;
+                }
+            }
+
+            function setCutMode(mode) {
+                cutMode = mode;
+                const keepBtn = document.getElementById('btn-mode-keep');
+                const cutBtn = document.getElementById('btn-mode-cut-unwanted');
+                const badge = document.getElementById('badge-mode-status');
+                const applyLbl = document.getElementById('btn-apply-cut-label');
+                if (mode === 'keep') {
+                    keepBtn?.classList.add('amd-btn-primary');
+                    keepBtn?.classList.remove('text-slate-600', 'dark:text-slate-300');
+                    cutBtn?.classList.remove('bg-rose-600', 'text-white');
+                    cutBtn?.classList.add('text-slate-600', 'dark:text-slate-300');
+                    if (badge) badge.textContent = 'Mode Simpan Rentang';
+                    if (applyLbl) applyLbl.textContent = 'Simpan Area Biru ke Waveform';
+                } else {
+                    cutBtn?.classList.add('bg-rose-600', 'text-white');
+                    cutBtn?.classList.remove('text-slate-600', 'dark:text-slate-300');
+                    keepBtn?.classList.remove('amd-btn-primary');
+                    keepBtn?.classList.add('text-slate-600', 'dark:text-slate-300');
+                    if (badge) badge.textContent = 'Mode Buang Area Merah';
+                    if (applyLbl) applyLbl.textContent = 'Buang Area Merah & Sambung Audio';
+                }
+                updateReadouts();
+                drawWaveform();
+            }
+
+            fileInput?.addEventListener('change', (e) => handleAudioFile(e.target.files?.[0]));
+            document.getElementById('btn-load-demo-top')?.addEventListener('click', generateDemoVoBuffer);
+            document.getElementById('btn-load-demo-hero')?.addEventListener('click', generateDemoVoBuffer);
+
+            // Drag & Drop support on Dropzone and Waveform Container
+            [dropzone, waveformContainer].forEach((zone) => {
+                if (!zone) return;
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (zone === waveformContainer && dropOverlay) {
+                        dropOverlay.classList.remove('hidden');
+                        dropOverlay.classList.add('flex');
+                    }
                 });
-                feedbackScreenshotDataUrl = canvas.toDataURL('image/png');
-                feedbackScreenshotFilename = `AMD_Studio_SS_${Date.now()}.png`;
+                zone.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (zone === waveformContainer && dropOverlay) {
+                        dropOverlay.classList.add('hidden');
+                        dropOverlay.classList.remove('flex');
+                    }
+                });
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (dropOverlay) {
+                        dropOverlay.classList.add('hidden');
+                        dropOverlay.classList.remove('flex');
+                    }
+                    const file = e.dataTransfer?.files?.[0];
+                    if (file && (file.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(file.name))) {
+                        handleAudioFile(file);
+                    }
+                });
+            });
 
-                const previewBox = document.getElementById('fbScreenshotPreviewBox');
-                const previewImg = document.getElementById('fbScreenshotPreviewImg');
-                const nameEl = document.getElementById('fbScreenshotName');
-                if (previewImg) previewImg.src = feedbackScreenshotDataUrl;
-                if (nameEl) nameEl.textContent = feedbackScreenshotFilename;
-                previewBox?.classList.remove('hidden');
-                panel?.classList.remove('hidden');
-                window.showToast('Screenshot layar berhasil dilampirkan! 📸', 'fa-check', 'text-emerald-400');
-            } catch (err) {
-                panel?.classList.remove('hidden');
-                window.showToast('Gagal mengambil screenshot otomatis.', 'fa-circle-xmark', 'text-rose-400');
-            }
-        };
-
-        window.clearFeedbackScreenshot = function() {
-            feedbackScreenshotDataUrl = '';
-            feedbackScreenshotFilename = '';
-            const input = document.getElementById('fbScreenshotInput');
-            if (input) input.value = '';
-            document.getElementById('fbScreenshotPreviewBox')?.classList.add('hidden');
-        };
-
-        window.submitFeedbackEmail = function(event) {
-            event.preventDefault();
-            const targetEmail = 'galihazellafirdaus@gmail.com';
-            const senderEmail = document.getElementById('fbSenderEmail')?.value?.trim() || '';
-            const complaint = document.getElementById('fbComplaintText')?.value?.trim() || '';
-            if (!senderEmail || !complaint) return;
-
-            if (feedbackScreenshotDataUrl) {
-                const dl = document.createElement('a');
-                dl.href = feedbackScreenshotDataUrl;
-                dl.download = feedbackScreenshotFilename || 'screenshot_keluhan.png';
-                document.body.appendChild(dl);
-                dl.click();
-                document.body.removeChild(dl);
+            // Pointer interactions on Waveform Canvas (IN/OUT & Playhead)
+            function getPointerTimeSec(clientX) {
+                const rect = canvas.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+                return ratio * (workingBuffer?.duration || 0);
             }
 
-            const subject = encodeURIComponent(`[Kotak Saran AMD Work Studio] dari ${senderEmail}`);
-            const attachmentNote = feedbackScreenshotDataUrl
-                ? `\n\n[Lampiran Screenshot: File "${feedbackScreenshotFilename}" telah terunduh otomatis ke perangkat Anda — silakan lampirkan (attach) file tersebut pada email ini sebelum menekan Kirim.]`
-                : '';
-            const body = encodeURIComponent(
-                `Halo Tim AMD Work Studio,\n\nEmail Pengirim: ${senderEmail}\nModul Aktif: ${currentMasterStudio.toUpperCase()}\n\nKeluhan / Saran:\n${complaint}${attachmentNote}`
-            );
+            canvas.addEventListener('pointerdown', (e) => {
+                if (!workingBuffer) return;
+                const t = getPointerTimeSec(e.clientX);
+                const tol = workingBuffer.duration * 0.03;
+                if (Math.abs(t - inSec) <= tol) draggingHandle = 'in';
+                else if (Math.abs(t - outSec) <= tol) draggingHandle = 'out';
+                else {
+                    draggingHandle = 'playhead';
+                    playheadSec = t;
+                    if (isPlaying) startPlayback(playheadSec, workingBuffer.duration);
+                }
+                canvas.setPointerCapture?.(e.pointerId);
+                updateReadouts();
+                drawWaveform();
+            });
 
-            window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-            window.showToast(`Membuka aplikasi email menuju ${targetEmail}... ✉️`, 'fa-paper-plane', 'text-emerald-400');
+            canvas.addEventListener('pointermove', (e) => {
+                if (!draggingHandle || !workingBuffer) return;
+                const t = getPointerTimeSec(e.clientX);
+                if (draggingHandle === 'in') {
+                    inSec = Math.min(outSec - 0.05, t);
+                } else if (draggingHandle === 'out') {
+                    outSec = Math.max(inSec + 0.05, t);
+                } else if (draggingHandle === 'playhead') {
+                    playheadSec = t;
+                }
+                updateReadouts();
+                drawWaveform();
+            });
 
-            setTimeout(() => {
-                document.getElementById('feedbackForm')?.reset();
-                window.clearFeedbackScreenshot();
-                window.toggleFeedbackWidget(false);
-            }, 600);
-        };
+            canvas.addEventListener('pointerup', (e) => {
+                draggingHandle = null;
+                canvas.releasePointerCapture?.(e.pointerId);
+            });
+
+            document.getElementById('btn-mode-keep')?.addEventListener('click', () => setCutMode('keep'));
+            document.getElementById('btn-mode-cut-unwanted')?.addEventListener('click', () => setCutMode('cut'));
+
+            document.getElementById('btn-set-in-playhead')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                inSec = Math.min(outSec - 0.05, playheadSec);
+                updateReadouts();
+                drawWaveform();
+                window.showToast(`Titik IN ditetapkan di ${fmtTime(inSec)}`, 'fa-right-to-bracket', 'text-cyan-400');
+            });
+
+            document.getElementById('btn-set-out-playhead')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                outSec = Math.max(inSec + 0.05, playheadSec);
+                updateReadouts();
+                drawWaveform();
+                window.showToast(`Titik OUT ditetapkan di ${fmtTime(outSec)}`, 'fa-right-from-bracket', 'text-emerald-400');
+            });
+
+            document.getElementById('input-start-time')?.addEventListener('change', (e) => {
+                inSec = parseFloat(e.target.value) || 0;
+                updateReadouts();
+                drawWaveform();
+            });
+
+            document.getElementById('input-end-time')?.addEventListener('change', (e) => {
+                outSec = parseFloat(e.target.value) || 0;
+                updateReadouts();
+                drawWaveform();
+            });
+
+            document.getElementById('btn-apply-cut-buffer')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                const sliced = sliceAudioBuffer(cutMode);
+                if (!sliced) return;
+                stopPlayback();
+                workingBuffer = sliced;
+                inSec = 0;
+                outSec = workingBuffer.duration;
+                playheadSec = 0;
+                const resetBtn = document.getElementById('btn-reset-original-audio');
+                if (resetBtn) {
+                    resetBtn.classList.remove('hidden');
+                    resetBtn.classList.add('flex');
+                }
+                updateReadouts();
+                drawWaveform();
+                window.showToast('Potongan audio berhasil diterapkan ke waveform!', 'fa-scissors', 'text-emerald-400');
+            });
+
+            document.getElementById('btn-reset-original-audio')?.addEventListener('click', () => {
+                if (!originalBuffer) return;
+                loadAudioBuffer(originalBuffer);
+                document.getElementById('btn-reset-original-audio')?.classList.add('hidden');
+                window.showToast('Audio dikembalikan ke rekaman awal.', 'fa-rotate-left', 'text-amber-400');
+            });
+
+            document.getElementById('btn-set-out-mid-exact')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                outSec = Math.max(inSec + 0.05, workingBuffer.duration * 0.5);
+                updateReadouts();
+                drawWaveform();
+            });
+
+            document.getElementById('btn-cut-mid-period')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                outSec = Math.max(inSec + 0.05, workingBuffer.duration * 0.5);
+                updateReadouts();
+                drawWaveform();
+            });
+
+            document.getElementById('btn-remove-mid-zone')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                const mid = workingBuffer.duration * 0.5;
+                inSec = Math.max(0, mid - 0.5);
+                outSec = Math.min(workingBuffer.duration, mid + 0.5);
+                setCutMode('cut');
+            });
+
+            document.getElementById('btn-play-pause')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                if (isPlaying) {
+                    stopPlayback();
+                } else {
+                    const startFrom = playheadSec >= workingBuffer.duration - 0.05 ? 0 : playheadSec;
+                    startPlayback(startFrom, workingBuffer.duration);
+                }
+            });
+
+            document.getElementById('btn-play-selection')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                if (cutMode === 'keep') {
+                    startPlayback(inSec, outSec);
+                } else {
+                    const previewBuf = sliceAudioBuffer('cut');
+                    if (!previewBuf) return;
+                    stopPlayback();
+                    const ctx = ensureAudioCtx();
+                    sourceNode = ctx.createBufferSource();
+                    sourceNode.buffer = previewBuf;
+                    sourceNode.connect(ctx.destination);
+                    isPlaying = true;
+                    sourceNode.start(0);
+                    sourceNode.onended = () => stopPlayback();
+                }
+            });
+
+            document.getElementById('btn-preview-3s')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                startPlayback(Math.max(inSec, outSec - 3), outSec);
+            });
+
+            document.getElementById('btn-stop')?.addEventListener('click', () => {
+                stopPlayback();
+                playheadSec = inSec;
+                updateReadouts();
+                drawWaveform();
+            });
+
+            document.getElementById('btn-export-mp3')?.addEventListener('click', () => {
+                if (!workingBuffer) return;
+                const finalBuf = sliceAudioBuffer(cutMode);
+                if (!finalBuf) return;
+                const bitrate = parseInt(document.getElementById('select-bitrate')?.value || '192', 10);
+                const baseName = (document.getElementById('audio-filename')?.textContent || 'VocaCut_Export').replace(/\.[^.]+$/, '');
+
+                if (typeof lamejs !== 'undefined') {
+                    const mp3encoder = new lamejs.Mp3Encoder(1, finalBuf.sampleRate, bitrate);
+                    const samples = finalBuf.getChannelData(0);
+                    const int16 = new Int16Array(samples.length);
+                    for (let i = 0; i < samples.length; i++) {
+                        const s = Math.max(-1, Math.min(1, samples[i]));
+                        int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                    }
+                    const mp3Data = [];
+                    const blockSize = 1152;
+                    for (let i = 0; i < int16.length; i += blockSize) {
+                        const chunk = int16.subarray(i, i + blockSize);
+                        const mp3buf = mp3encoder.encodeBuffer(chunk);
+                        if (mp3buf.length > 0) mp3Data.push(mp3buf);
+                    }
+                    const endBuf = mp3encoder.flush();
+                    if (endBuf.length > 0) mp3Data.push(endBuf);
+
+                    const blob = new Blob(mp3Data, { type: 'audio/mp3' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${baseName}_cut.mp3`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    window.showToast(`Ekspor MP3 (${bitrate} kbps) berhasil!`, 'fa-download', 'text-emerald-400');
+                } else {
+                    window.showToast('Encoder MP3 tidak tersedia.', 'fa-circle-xmark', 'text-rose-400');
+                }
+            });
+
+            window.addEventListener('resize', drawWaveform);
+        }
+
+        /**
+         * ============================================================================
+         * 5. PARAFRASE AI — PARAPHRASER & SMART TRANSLATOR
+         * ============================================================================
+         */
+        function initParafraseModule() {
+            const state = {
+                mode: 'paraphrase',
+                register: 'Formal',
+                style: 'Akademik & Ilmiah',
+                changeLevel: 'Sedang',
+                lengthOption: 'Sama',
+                wordLimitMode: 'Maksimal'
+            };
+
+            const inputEl = document.getElementById('pf_inputText');
+            const resultsList = document.getElementById('pf_resultsList');
+            const emptyState = document.getElementById('pf_emptyState');
+            const errorState = document.getElementById('pf_errorState');
+
+            function updateCounters() {
+                const text = inputEl?.value || '';
+                const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+                const wEl = document.getElementById('pf_wordCount');
+                const cEl = document.getElementById('pf_charCount');
+                if (wEl) wEl.textContent = `${words} Kata`;
+                if (cEl) cEl.textContent = `${text.length} Karakter`;
+            }
+
+            function updateBadges() {
+                const badge = document.getElementById('pf_activeStyleBadge');
+                const modeLbl = document.getElementById('pf_modeContextLabel');
+                if (badge) badge.textContent = `${state.register} • ${state.style}`;
+                if (modeLbl) modeLbl.textContent = state.mode === 'paraphrase' ? 'Parafrase' : 'Terjemahan';
+            }
+
+            inputEl?.addEventListener('input', updateCounters);
+
+            document.getElementById('pf_modeParaphraseBtn')?.addEventListener('click', () => {
+                state.mode = 'paraphrase';
+                document.getElementById('pf_modeParaphraseBtn')?.classList.add('amd-btn-primary');
+                document.getElementById('pf_modeTranslateBtn')?.classList.remove('amd-btn-primary');
+                document.getElementById('pf_languageSelectorBar')?.classList.add('hidden');
+                document.getElementById('pf_languageSelectorBar')?.classList.remove('flex');
+                document.getElementById('pf_paraphraseControls')?.classList.remove('hidden');
+                document.getElementById('pf_translateControls')?.classList.add('hidden');
+                const btnTxt = document.getElementById('pf_btnText');
+                if (btnTxt) btnTxt.textContent = 'Parafrasekan Sekarang';
+                updateBadges();
+            });
+
+            document.getElementById('pf_modeTranslateBtn')?.addEventListener('click', () => {
+                state.mode = 'translate';
+                document.getElementById('pf_modeTranslateBtn')?.classList.add('amd-btn-primary');
+                document.getElementById('pf_modeParaphraseBtn')?.classList.remove('amd-btn-primary');
+                document.getElementById('pf_languageSelectorBar')?.classList.remove('hidden');
+                document.getElementById('pf_languageSelectorBar')?.classList.add('flex');
+                document.getElementById('pf_paraphraseControls')?.classList.add('hidden');
+                document.getElementById('pf_translateControls')?.classList.remove('hidden');
+                document.getElementById('pf_translateControls')?.classList.add('flex');
+                const btnTxt = document.getElementById('pf_btnText');
+                if (btnTxt) btnTxt.textContent = 'Terjemahkan Sekarang';
+                updateBadges();
+            });
+
+            document.getElementById('pf_tabFormal')?.addEventListener('click', () => {
+                state.register = 'Formal';
+                document.getElementById('pf_tabFormal')?.classList.add('amd-btn-primary');
+                document.getElementById('pf_tabNonFormal')?.classList.remove('amd-btn-primary');
+                document.getElementById('pf_stylesFormal')?.classList.remove('hidden');
+                document.getElementById('pf_stylesNonFormal')?.classList.add('hidden');
+                updateBadges();
+            });
+
+            document.getElementById('pf_tabNonFormal')?.addEventListener('click', () => {
+                state.register = 'Non-Formal';
+                document.getElementById('pf_tabNonFormal')?.classList.add('amd-btn-primary');
+                document.getElementById('pf_tabFormal')?.classList.remove('amd-btn-primary');
+                document.getElementById('pf_stylesNonFormal')?.classList.remove('hidden');
+                document.getElementById('pf_stylesNonFormal')?.classList.add('grid');
+                document.getElementById('pf_stylesFormal')?.classList.add('hidden');
+                updateBadges();
+            });
+
+            document.querySelectorAll('.pf-style-pill').forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    document.querySelectorAll('.pf-style-pill').forEach((p) => {
+                        p.classList.remove('active', 'amd-pill-active', 'border-2', 'border-[#002D72]');
+                        p.classList.add('border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    pill.classList.add('active', 'amd-pill-active', 'border-2', 'border-[#002D72]');
+                    pill.classList.remove('border', 'border-slate-200', 'dark:border-slate-800');
+                    state.style = pill.dataset.style || state.style;
+                    updateBadges();
+                });
+            });
+
+            document.querySelectorAll('.pf-opt-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const type = btn.dataset.type;
+                    const val = btn.dataset.val;
+                    if (!type || !val) return;
+                    state[type] = val;
+                    document.querySelectorAll(`.pf-opt-btn[data-type="${type}"]`).forEach((b) => {
+                        b.classList.remove('active', 'bg-white', 'dark:bg-indigo-950', 'text-indigo-600', 'dark:text-indigo-300', 'font-semibold');
+                        b.classList.add('text-slate-600', 'dark:text-slate-400');
+                    });
+                    btn.classList.add('active', 'bg-white', 'dark:bg-indigo-950', 'text-indigo-600', 'dark:text-indigo-300', 'font-semibold');
+                    if (type === 'lengthOption') {
+                        const customBox = document.getElementById('pf_customWordTargetBox');
+                        customBox?.classList.toggle('hidden', val !== 'Custom Kata');
+                        customBox?.classList.toggle('flex', val === 'Custom Kata');
+                    }
+                });
+            });
+
+            document.getElementById('pf_sampleBtn')?.addEventListener('click', () => {
+                if (inputEl) {
+                    inputEl.value = 'Pembangunan proyek kereta cepat ini memakan anggaran hingga 7,2 miliar dollar dan menjadi sorotan publik karena potensi dampaknya terhadap efisiensi transportasi nasional.';
+                    updateCounters();
+                }
+            });
+            document.getElementById('pf_clearBtn')?.addEventListener('click', () => {
+                if (inputEl) {
+                    inputEl.value = '';
+                    updateCounters();
+                }
+                resultsList?.classList.add('hidden');
+                emptyState?.classList.remove('hidden');
+            });
+
+            function buildSmartLocalVariations(sourceText) {
+                const synonyms = [
+                    [/\bmemakan anggaran\b/gi, 'menyerap alokasi dana'],
+                    [/\bmenjadi sorotan\b/gi, 'menarik perhatian luas'],
+                    [/\bkarena\b/gi, 'mengingat'],
+                    [/\bnamun\b/gi, 'akan tetapi'],
+                    [/\bsangat penting\b/gi, 'memegang peranan krusial'],
+                    [/\bmeningkatkan\b/gi, 'mendongkrak'],
+                    [/\bmasalah\b/gi, 'tantangan utama'],
+                    [/\bpembangunan\b/gi, 'pengembangan infrastruktur']
+                ];
+
+                const applyMap = (txt, limit) => {
+                    let res = txt;
+                    synonyms.slice(0, limit).forEach(([rx, rep]) => {
+                        res = res.replace(rx, rep);
+                    });
+                    return res;
+                };
+
+                if (state.mode === 'translate') {
+                    const target = document.getElementById('pf_targetLangSelect')?.value || 'Inggris';
+                    return [
+                        { label: `Variasi 1 (${target} • ${state.style})`, text: `[${target}] ${sourceText}` },
+                        { label: `Variasi 2 (${target} • Alami)`, text: `[${target} - Natural] ${applyMap(sourceText, 4)}` },
+                        { label: `Variasi 3 (${target} • Ringkas)`, text: `[${target} - Concise] ${applyMap(sourceText, 8)}` }
+                    ];
+                }
+
+                return [
+                    { label: `Variasi 1 • ${state.style} (Terstruktur)`, text: applyMap(sourceText, 4) },
+                    { label: `Variasi 2 • ${state.style} (Dinamis)`, text: applyMap(sourceText, 8) },
+                    { label: `Variasi 3 • ${state.style} (Narasi Siap VO)`, text: `Faktanya, ${sourceText.charAt(0).toLowerCase() + sourceText.slice(1)}` }
+                ];
+            }
+
+            async function runAiProcess() {
+                const raw = inputEl?.value.trim() || '';
+                if (!raw) {
+                    window.showToast('Masukkan teks terlebih dahulu.', 'fa-circle-exclamation', 'text-amber-400');
+                    return;
+                }
+
+                const t0 = performance.now();
+                const btn = document.getElementById('pf_actionBtn');
+                if (btn) btn.disabled = true;
+                emptyState?.classList.add('hidden');
+                errorState?.classList.add('hidden');
+
+                let variations = null;
+                const userApiKey = document.getElementById('pf_customApiKeyInput')?.value.trim() || '';
+
+                if (userApiKey) {
+                    try {
+                        const prompt = state.mode === 'translate'
+                            ? `Terjemahkan teks berikut ke bahasa ${document.getElementById('pf_targetLangSelect')?.value || 'Inggris'} dengan gaya ${state.register} - ${state.style}. Berikan tepat 3 variasi dalam format JSON array string ["...", "...", "..."]:\n\n${raw}`
+                            : `Parafrasekan teks berikut dengan gaya ${state.register} - ${state.style}, tingkat variasi ${state.changeLevel}, panjang ${state.lengthOption}. Berikan tepat 3 variasi dalam format JSON array string ["...", "...", "..."]:\n\n${raw}`;
+                        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userApiKey)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                        });
+                        if (resp.ok) {
+                            const data = await resp.json();
+                            const textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                            const match = textOut.match(/\[[\s\S]*\]/);
+                            if (match) {
+                                const parsed = JSON.parse(match[0]);
+                                if (Array.isArray(parsed) && parsed.length) {
+                                    variations = parsed.slice(0, 3).map((t, i) => ({
+                                        label: `Variasi ${i + 1} • ${state.style}`,
+                                        text: String(t)
+                                    }));
+                                }
+                            }
+                        }
+                    } catch (e) {
+                        // Fall back cleanly to local engine
+                    }
+                }
+
+                if (!variations) {
+                    variations = buildSmartLocalVariations(raw);
+                }
+
+                const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
+                const timerBadge = document.getElementById('pf_timerBadge');
+                const timerText = document.getElementById('pf_timerText');
+                if (timerBadge && timerText) {
+                    timerText.textContent = `${elapsed} detik`;
+                    timerBadge.classList.remove('hidden');
+                    timerBadge.classList.add('inline-flex');
+                }
+
+                if (resultsList) {
+                    resultsList.innerHTML = variations.map((v, i) => `
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-200 dark:border-[#2E3137] space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-sky-500">${escapeHtml(v.label)}</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="copyStringFallback(document.getElementById('pf_res_${i}').textContent); window.showToast('Hasil disalin!', 'fa-copy', 'text-emerald-400');" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-[11px] font-bold transition">
+                                        Salin
+                                    </button>
+                                    <button type="button" onclick="document.getElementById('articleInput').value = document.getElementById('pf_res_${i}').textContent; updateWordCount(); window.switchMasterStudio('storyboard'); window.showToast('Dikirim ke Storyboard!', 'fa-clapperboard', 'text-sky-400');" class="px-2.5 py-1 rounded-lg amd-btn-primary text-[11px] font-bold transition">
+                                        Ke Storyboard
+                                    </button>
+                                </div>
+                            </div>
+                            <p id="pf_res_${i}" class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100">${escapeHtml(v.text)}</p>
+                        </div>
+                    `).join('');
+                    resultsList.classList.remove('hidden');
+                }
+
+                if (btn) btn.disabled = false;
+            }
+
+            document.getElementById('pf_actionBtn')?.addEventListener('click', runAiProcess);
+            document.getElementById('pf_retryBtn')?.addEventListener('click', runAiProcess);
+        }
     </script>
 </body>
 </html>
