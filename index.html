@@ -1659,35 +1659,54 @@
             const maxYellow = wordsTotal < 650 ? 5 : 10;
             let yellowUsed = 0;
 
-            const sentences = rawText
-                .replace(/(\d+),(\d+)/g, '$1__DEC__$2')
-                .split(/(?<=[.!?])\s+/)
-                .map((s) => s.replace(/__DEC__/g, ',').trim())
+            const rawParagraphs = rawText
+                .split(/\n\s*\n+|\r?\n/)
+                .map((p) => p.trim())
                 .filter(Boolean);
 
             const pool = [...selectedColors, 'AROLL'];
-            storyboardShots = sentences.map((sentence, idx) => {
-                let chosen = 'ORANGE';
-                if (idx === 0) {
-                    chosen = selectedColors.find((c) => c !== 'ORANGE') || 'ORANGE';
-                } else if (idx % 5 === 4) {
-                    chosen = 'AROLL';
-                } else {
-                    const lower = sentence.toLowerCase();
-                    if (selectedColors.includes('PURPLE') && /["“”]/.test(sentence)) chosen = 'PURPLE';
-                    else if (selectedColors.includes('GREEN') && /(rp|usd|euro|pounds|triliun|miliar|juta|ekonomi|bisnis|investasi|saham|%)/i.test(lower)) chosen = 'GREEN';
-                    else if (selectedColors.includes('LIGHTGREEN') && /(sejarah|tahun \d{4}|masa lalu|abad|dulu|era)/i.test(lower)) chosen = 'LIGHTGREEN';
-                    else if (selectedColors.includes('RED') && /(konflik|gagal|krisis|bahaya|ancaman|hancur|kontroversi)/i.test(lower)) chosen = 'RED';
-                    else if (selectedColors.includes('YELLOW') && yellowUsed < maxYellow && /(gedung|kapal|pesawat|mobil|kereta|jembatan|stadion|pabrik|robot|satelit|hewan|pohon)/i.test(lower)) {
-                        chosen = 'YELLOW';
-                        yellowUsed++;
+            storyboardShots = [];
+            let globalSentenceIdx = 0;
+
+            rawParagraphs.forEach((paraText, paraIdx) => {
+                const sentences = paraText
+                    .replace(/(\d+),(\d+)/g, '$1__DEC__$2')
+                    .split(/(?<=[.!?])\s+/)
+                    .map((s) => s.replace(/__DEC__/g, ',').trim())
+                    .filter(Boolean);
+
+                let prevColorInPara = null;
+                sentences.forEach((sentence, sIdx) => {
+                    let chosen = 'ORANGE';
+                    if (globalSentenceIdx === 0) {
+                        chosen = selectedColors.find((c) => c !== 'ORANGE') || 'ORANGE';
+                    } else if (sIdx === sentences.length - 1 && sentences.length > 2 && paraIdx % 2 === 1) {
+                        chosen = 'AROLL';
                     } else {
-                        chosen = pool[idx % pool.length];
+                        const lower = sentence.toLowerCase();
+                        if (selectedColors.includes('PURPLE') && /["“”]/.test(sentence)) chosen = 'PURPLE';
+                        else if (selectedColors.includes('GREEN') && /(rp|usd|euro|pounds|triliun|miliar|juta|ekonomi|bisnis|investasi|saham|%)/i.test(lower)) chosen = 'GREEN';
+                        else if (selectedColors.includes('LIGHTGREEN') && /(sejarah|tahun \d{4}|masa lalu|abad|dulu|era)/i.test(lower)) chosen = 'LIGHTGREEN';
+                        else if (selectedColors.includes('RED') && /(konflik|gagal|krisis|bahaya|ancaman|hancur|kontroversi)/i.test(lower)) chosen = 'RED';
+                        else if (selectedColors.includes('YELLOW') && yellowUsed < maxYellow && /(gedung|kapal|pesawat|mobil|kereta|jembatan|stadion|pabrik|robot|satelit|hewan|pohon)/i.test(lower)) {
+                            chosen = 'YELLOW';
+                        } else {
+                            const rotatedIdx = (paraIdx * 2 + sIdx + globalSentenceIdx) % pool.length;
+                            chosen = pool[rotatedIdx];
+                        }
+
+                        if (chosen === prevColorInPara && pool.length > 1) {
+                            const alt = pool.find((c) => c !== prevColorInPara && (c !== 'YELLOW' || yellowUsed < maxYellow));
+                            if (alt) chosen = alt;
+                        }
                         if (chosen === 'YELLOW' && yellowUsed >= maxYellow) chosen = 'ORANGE';
                         if (chosen === 'YELLOW') yellowUsed++;
                     }
-                }
-                return { text: sentence, color: chosen };
+
+                    prevColorInPara = chosen;
+                    storyboardShots.push({ text: sentence, color: chosen, paragraphIndex: paraIdx });
+                    globalSentenceIdx++;
+                });
             });
 
             if (!storyboardShots.some((s) => s.color === 'ORANGE') && storyboardShots.length > 0) {
@@ -1714,13 +1733,24 @@
                 container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Tempel naskah di sebelah kiri lalu klik <strong>Generate Warna Highlight! 🎨</strong></div>`;
                 return;
             }
-            container.innerHTML = `<div class="text-xs sm:text-sm leading-loose space-y-2">` +
-                storyboardShots.map((shot, idx) => {
+
+            const paragraphsMap = new Map();
+            storyboardShots.forEach((shot, idx) => {
+                const pIdx = typeof shot.paragraphIndex === 'number' ? shot.paragraphIndex : Math.floor(idx / 3);
+                if (!paragraphsMap.has(pIdx)) paragraphsMap.set(pIdx, []);
+                paragraphsMap.get(pIdx).push({ shot, idx });
+            });
+
+            const paragraphsHtml = Array.from(paragraphsMap.values()).map((items) => {
+                const inlineSentences = items.map(({ shot, idx }) => {
                     const meta = COLOR_META[shot.color] || COLOR_META.ORANGE;
                     const annotated = annotateCurrencySpans(escapeHtml(shot.text));
-                    return `<span data-shot-index="${idx}" onclick="openInlineColorPicker(event, ${idx})" class="inline px-1.5 py-0.5 rounded-md cursor-pointer transition hover:opacity-90 ${meta.hl}" title="Klik untuk ubah warna (${meta.short})">${annotated}</span> `;
-                }).join('') +
-                `</div>`;
+                    return `<span data-shot-index="${idx}" onclick="openInlineColorPicker(event, ${idx})" class="inline box-decoration-clone px-1.5 py-0.5 rounded-md cursor-pointer transition hover:opacity-90 ${meta.hl}" title="Klik untuk ubah warna (${meta.short})">${annotated}</span>`;
+                }).join(' ');
+                return `<p class="text-xs sm:text-sm leading-[1.95] tracking-normal text-left break-words">${inlineSentences}</p>`;
+            }).join('');
+
+            container.innerHTML = `<div class="space-y-4">${paragraphsHtml}</div>`;
         }
 
         function renderAssetSummary() {
