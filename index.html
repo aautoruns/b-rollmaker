@@ -96,9 +96,9 @@
         .dark .hl-gray { background-color: #4A4F57; color: #F3F4F6 !important; border-bottom: 2px solid #B7B7B7; }
         .block-gray { border-left: 4px solid #B7B7B7 !important; background-color: rgba(183, 183, 183, 0.14); }
 
-        .hl-aroll { background-color: #F3F3F3; color: #1F2937 !important; border-bottom: 2px dashed #999999; }
-        .dark .hl-aroll { background-color: #2B303A; color: #E5E7EB !important; border-bottom: 2px dashed #999999; }
-        .block-aroll { border-left: 4px solid #999999 !important; background-color: rgba(153, 153, 153, 0.10); }
+        .hl-aroll { background-color: transparent !important; color: #1F2937 !important; border-bottom: 1.5px dashed #9CA3AF; }
+        .dark .hl-aroll { background-color: transparent !important; color: #E5E7EB !important; border-bottom: 1.5px dashed #6B7280; }
+        .block-aroll { border-left: 4px solid #999999 !important; background-color: transparent; }
 
         .hl-red { background-color: #F4CCCC; color: #4A1212 !important; border-bottom: 2px solid #E06666; }
         .dark .hl-red { background-color: #6E2B2B; color: #F4CCCC !important; border-bottom: 2px solid #E06666; }
@@ -194,7 +194,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-[#0D0E11] text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-[#002D72] selection:text-white transition-colors duration-200">
+<body class="bg-slate-200 dark:bg-[#121419] text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-[#002D72] selection:text-white transition-colors duration-200">
 
     <!-- Hidden File Input for JSON Import -->
     <input type="file" id="localFileInput" accept=".json,application/json" class="hidden" onchange="importLocalProject(event)">
@@ -213,7 +213,7 @@
     </div>
 
     <!-- TOP MASTER NAVIGATION HEADER -->
-    <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#141519]/95 backdrop-blur-md border-b border-slate-200 dark:border-[#262930] shadow-sm">
+    <header class="sticky top-0 z-40 bg-slate-100/95 dark:bg-[#181A20]/95 backdrop-blur-md border-b border-slate-300 dark:border-[#323642] shadow-sm">
         <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
 
             <!-- Top Row on Mobile: Brand + Theme/Shortcut Controls -->
@@ -366,7 +366,7 @@
 
             <!-- LEFT COLUMN: SCRIPT INPUT, WRITER, PRESETS & COLOR CONTROLS (5 COLS) -->
             <div class="lg:col-span-5 space-y-4">
-                <div class="bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3.5">
+                <div class="bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3.5">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#002D72] dark:text-sky-400 flex items-center gap-1.5">
                             <i class="fa-solid fa-pen-to-square"></i> Input Naskah & Metadata
@@ -385,19 +385,19 @@
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                         <div class="sm:col-span-8">
                             <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Judul Naskah / Video</label>
-                            <input id="articleTitleInput" name="amd_script_title_nocache" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updateDisplayTitle()" placeholder="Contoh: Infrastruktur Masa Depan Indonesia" class="w-full px-3 py-2.5 sm:py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500">
+                            <input id="articleTitleInput" name="amd_script_title_nocache" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updateDisplayTitle()" placeholder="Contoh: Infrastruktur Masa Depan Indonesia" class="w-full px-3 py-2.5 sm:py-2 text-xs font-semibold rounded-xl bg-white dark:bg-[#23262E] border border-slate-300 dark:border-[#363B47] focus:outline-none focus:border-sky-500">
                         </div>
                         <div class="sm:col-span-4">
                             <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Penulis (Initial)</label>
                             <div class="flex items-center gap-1.5">
-                                <select id="writerSelect" onchange="updateDisplayTitle()" class="w-full px-2.5 py-2.5 sm:py-2 text-xs font-bold rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500">
+                                <select id="writerSelect" onchange="updateDisplayTitle()" class="w-full px-2.5 py-2.5 sm:py-2 text-xs font-bold rounded-xl bg-white dark:bg-[#23262E] border border-slate-300 dark:border-[#363B47] focus:outline-none focus:border-sky-500">
                                     <option value="">-- Pilih --</option>
                                     <option value="MA">MA</option>
                                     <option value="MLL">MLL</option>
                                     <option value="ST">ST</option>
                                     <option value="ZR">ZR</option>
                                 </select>
-                                <button onclick="copyWriterTag()" class="p-2.5 sm:p-2 rounded-xl bg-slate-100 dark:bg-[#252830] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition shrink-0" title="Copy Inisial Penulis">
+                                <button onclick="copyWriterTag()" class="p-2.5 sm:p-2 rounded-xl bg-white dark:bg-[#252830] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition shrink-0" title="Copy Inisial Penulis">
                                     <i class="fa-solid fa-copy text-xs"></i>
                                 </button>
                             </div>
@@ -410,7 +410,7 @@
                             <label for="articleInput" class="text-[10px] font-bold uppercase text-slate-500">Isi Naskah Narasi (Voice Over)</label>
                             <span id="wordCountLabel" class="text-[11px] font-mono font-bold text-sky-500">0 Kata</span>
                         </div>
-                        <textarea id="articleInput" rows="8" oninput="updateWordCount()" placeholder="Tempel Naskah atau Drag & Drop File JSON" class="w-full p-3 text-xs sm:text-sm leading-relaxed rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500 resize-y"></textarea>
+                        <textarea id="articleInput" rows="8" oninput="updateWordCount()" placeholder="Tempel Naskah atau Drag & Drop File JSON" class="w-full p-3 text-xs sm:text-sm leading-relaxed rounded-xl bg-white dark:bg-[#23262E] border border-slate-300 dark:border-[#363B47] focus:outline-none focus:border-sky-500 resize-y"></textarea>
                     </div>
 
                     <!-- Primary Action Button -->
@@ -421,7 +421,7 @@
                 </div>
 
                 <!-- 8 Hook Presets & Optional Color Selector -->
-                <div class="bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3">
+                <div class="bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-palette text-amber-500"></i> Pilih Formula Hook
@@ -484,30 +484,25 @@
                             <span id="optionalColorCounter" class="text-[10px] font-mono font-bold text-sky-500">0 / 4 Dipilih</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
-                            <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Oranye (Eksplanasi)">
-                                <input type="checkbox" id="chk_color_ORANGE" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#FF7F00] shrink-0"></span>
-                                <span class="truncate font-semibold">Oranye (Eksplanasi)</span>
-                            </label>
-                            <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Abu-abu (Motion Graphics)">
-                                <input type="checkbox" id="chk_color_GRAY" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-slate-400 border border-slate-600 shrink-0"></span>
-                                <span class="truncate font-semibold">Abu-abu (Motion Graphics)</span>
-                            </label>
                             <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Merah (Drama & Konflik)">
                                 <input type="checkbox" id="chk_color_RED" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
                                 <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
                                 <span class="truncate font-semibold">Merah (Drama &amp; Konflik)</span>
                             </label>
-                            <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Kuning (Objek Benda Mati/Hidup)">
-                                <input type="checkbox" id="chk_color_YELLOW" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0"></span>
-                                <span class="truncate font-semibold">Kuning (Objek Benda Mati/Hidup)</span>
-                            </label>
                             <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Cokelat (Taktik & Formasi)">
                                 <input type="checkbox" id="chk_color_BROWN" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-700 shrink-0"></span>
                                 <span class="truncate font-semibold">Cokelat (Taktik &amp; Formasi)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Oranye (Eksplanasi)">
+                                <input type="checkbox" id="chk_color_ORANGE" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#FF7F00] shrink-0"></span>
+                                <span class="truncate font-semibold">Oranye (Eksplanasi)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Kuning (Objek Benda Mati/Hidup)">
+                                <input type="checkbox" id="chk_color_YELLOW" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0"></span>
+                                <span class="truncate font-semibold">Kuning (Objek Benda Mati/Hidup)</span>
                             </label>
                             <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Hijau Muda (Sejarah & Masa Lampau)">
                                 <input type="checkbox" id="chk_color_LIGHTGREEN" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
@@ -539,15 +534,20 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-pink-500 shrink-0"></span>
                                 <span class="truncate font-semibold">Pink (Drama &amp; Viral)</span>
                             </label>
-                            <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Hitam (Opini & Netizen)">
-                                <input type="checkbox" id="chk_color_BLACK" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
-                                <span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-500 shrink-0"></span>
-                                <span class="truncate font-semibold">Hitam (Opini &amp; Netizen)</span>
-                            </label>
                             <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Putih (Ilustrasi AI)">
                                 <input type="checkbox" id="chk_color_WHITE" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
                                 <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 shrink-0"></span>
                                 <span class="truncate font-semibold">Putih (Ilustrasi AI)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Abu-abu (Motion Graphics)">
+                                <input type="checkbox" id="chk_color_GRAY" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-400 border border-slate-600 shrink-0"></span>
+                                <span class="truncate font-semibold">Abu-abu (Motion Graphics)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-[#2E3137] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60" title="Hitam (Opini & Netizen)">
+                                <input type="checkbox" id="chk_color_BLACK" onchange="handleColorCheckboxChange(this)" class="rounded accent-[#002D72] shrink-0">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-500 shrink-0"></span>
+                                <span class="truncate font-semibold">Hitam (Opini &amp; Netizen)</span>
                             </label>
                         </div>
                     </div>
@@ -555,10 +555,10 @@
             </div>
 
             <!-- RIGHT COLUMN: STORYBOARD OUTPUT, ASSET SUMMARY & RESUME (7 COLS, STICKY ON DESKTOP) -->
-            <div class="lg:col-span-7 lg:sticky lg:top-[74px] bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3.5">
+            <div class="lg:col-span-7 lg:sticky lg:top-[74px] bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3.5">
                 <!-- Top Sub-Tabs -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-200 dark:border-[#2E3137] pb-3">
-                    <div class="grid grid-cols-3 sm:flex items-center gap-1 bg-slate-100 dark:bg-[#131417] p-1 rounded-xl border border-slate-200 dark:border-[#2E3137] w-full sm:w-auto">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-300 dark:border-[#323642] pb-3">
+                    <div class="grid grid-cols-3 sm:flex items-center gap-1 bg-white dark:bg-[#23262E] p-1 rounded-xl border border-slate-300 dark:border-[#363B47] w-full sm:w-auto">
                         <button id="tabBtn1" onclick="switchTab('highlightedText')" class="px-2.5 sm:px-3.5 py-2 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded-lg amd-btn-primary transition flex items-center justify-center gap-1.5 truncate">
                             <i class="fa-solid fa-highlighter shrink-0"></i>
                             <span class="truncate">Highlight</span>
@@ -576,8 +576,8 @@
 
                 <!-- TAB 1: HIGHLIGHTED SCRIPT VIEW -->
                 <div id="tabHighlightedText" class="space-y-3">
-                    <div id="storyboardExportContainer" class="space-y-3 rounded-2xl bg-slate-50/90 dark:bg-[#131417] border border-slate-200 dark:border-[#2A2D35] p-4 sm:p-5">
-                        <div class="border-b border-slate-200 dark:border-[#2E3137] pb-2.5 text-center">
+                    <div id="storyboardExportContainer" class="space-y-3 rounded-2xl bg-slate-100 dark:bg-[#14171D] border border-slate-300 dark:border-[#262B36] p-4 sm:p-5">
+                        <div class="border-b border-slate-200 dark:border-[#262B36] pb-2.5 text-center">
                             <h3 id="displayArticleTitle" class="group relative inline-block text-sm sm:text-base font-black text-slate-900 dark:text-white tracking-tight break-words text-center max-w-3xl mx-auto">
                                 <span>[ Belum Ada Judul Naskah ]</span>
                             </h3>
@@ -617,7 +617,7 @@
     <!-- ======================================================================== -->
     <main id="vocacutMainWorkspace" class="hidden max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 flex-1 flex-col gap-4">
         <!-- Audio Upload Dropzone (Supports Drag & Drop Audio File) -->
-        <section id="dropzone-section" class="relative flex-1 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#16181D] p-6 sm:p-10 text-center transition-all">
+        <section id="dropzone-section" class="relative flex-1 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-[#363B47] bg-slate-100 dark:bg-[#17191F] p-6 sm:p-10 text-center transition-all">
             <div class="w-16 h-16 rounded-2xl amd-btn-primary flex items-center justify-center mb-4">
                 <i class="fa-solid fa-microphone-lines text-2xl text-white"></i>
             </div>
@@ -641,7 +641,7 @@
         <!-- Studio Waveform Workspace -->
         <section id="studio-workspace" class="hidden flex-col gap-4">
             <!-- Top Info & Smart Snap Bar -->
-            <div class="bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl amd-btn-primary flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-wave-square text-white"></i>
@@ -673,10 +673,10 @@
             </div>
 
             <!-- Cut Mode & Unwanted Audio Removal Bar -->
-            <div class="bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <div class="bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Mode Potong (IN–OUT):</span>
-                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-[#131417] p-1 border border-slate-200 dark:border-[#2E3137]">
+                    <div class="inline-flex rounded-xl bg-white dark:bg-[#23262E] p-1 border border-slate-300 dark:border-[#363B47]">
                         <button id="btn-mode-keep" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold amd-btn-primary transition flex items-center gap-1.5">
                             <i class="fa-solid fa-crop-simple"></i>
                             <span>Simpan Area Terpilih</span>
@@ -729,7 +729,7 @@
             </div>
 
             <!-- Transport & Export Controls -->
-            <div class="bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3.5 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3.5 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
                 <!-- Playback Buttons -->
                 <div class="lg:col-span-5 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                     <button id="btn-play-pause" class="px-3.5 py-2.5 sm:py-2 rounded-xl amd-btn-primary text-xs font-bold flex items-center justify-center gap-1.5 transition">
@@ -800,10 +800,10 @@
     <!-- ======================================================================== -->
     <main id="parafraseMainWorkspace" class="hidden max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 flex-1 flex-col gap-4">
         <!-- Top Mode & Style Configurator -->
-        <div class="bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-4">
+        <div class="bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <!-- Primary Mode Switch -->
-                <div class="grid grid-cols-2 sm:flex items-center gap-1 bg-slate-100 dark:bg-[#131417] p-1 rounded-xl border border-slate-200 dark:border-[#2E3137] w-full sm:w-auto">
+                <div class="grid grid-cols-2 sm:flex items-center gap-1 bg-white dark:bg-[#23262E] p-1 rounded-xl border border-slate-300 dark:border-[#363B47] w-full sm:w-auto">
                     <button id="pf_modeParaphraseBtn" class="px-3.5 py-2 sm:py-1.5 text-xs font-bold rounded-lg amd-btn-primary transition flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-pen-nib"></i>
                         <span>Parafrase Teks</span>
@@ -959,8 +959,8 @@
                 </div>
                 <!-- Custom Instruction & Optional API Key -->
                 <div class="w-full lg:flex-1 lg:max-w-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <input id="pf_customInstructionInput" type="text" placeholder="Instruksi tambahan (opsional, misal: hindari kata teknis)..." class="w-full sm:flex-1 px-3 py-2 sm:py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500">
-                    <input id="pf_customApiKeyInput" type="password" placeholder="API Key Gemini (Opsional)" title="Kosongkan untuk menggunakan otomatis / mode cerdas bawaan" class="w-full sm:w-44 px-3 py-2 sm:py-1.5 text-xs font-mono rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500">
+                    <input id="pf_customInstructionInput" type="text" placeholder="Instruksi tambahan (opsional, misal: hindari kata teknis)..." class="w-full sm:flex-1 px-3 py-2 sm:py-1.5 text-xs rounded-xl bg-white dark:bg-[#23262E] border border-slate-300 dark:border-[#363B47] focus:outline-none focus:border-sky-500">
+                    <input id="pf_customApiKeyInput" type="password" placeholder="API Key Gemini (Opsional)" title="Kosongkan untuk menggunakan otomatis / mode cerdas bawaan" class="w-full sm:w-44 px-3 py-2 sm:py-1.5 text-xs font-mono rounded-xl bg-white dark:bg-[#23262E] border border-slate-300 dark:border-[#363B47] focus:outline-none focus:border-sky-500">
                 </div>
             </div>
         </div>
@@ -968,17 +968,17 @@
         <!-- Input & Output Dual Columns -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
             <!-- Input Box (5 Cols) -->
-            <div class="lg:col-span-5 bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3">
+            <div class="lg:col-span-5 bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <h3 id="pf_inputPanelTitle" class="text-xs font-extrabold uppercase tracking-wider text-[#002D72] dark:text-sky-400">Teks Asli</h3>
                     <div class="flex items-center gap-1.5">
-                        <button id="pf_sampleBtn" type="button" class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 dark:bg-[#252830] hover:bg-slate-200 dark:hover:bg-slate-700 transition">Contoh</button>
-                        <button id="pf_pasteBtn" type="button" class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 dark:bg-[#252830] hover:bg-slate-200 dark:hover:bg-slate-700 transition">Tempel</button>
+                        <button id="pf_sampleBtn" type="button" class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-white dark:bg-[#252830] hover:bg-slate-200 dark:hover:bg-slate-700 transition">Contoh</button>
+                        <button id="pf_pasteBtn" type="button" class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-white dark:bg-[#252830] hover:bg-slate-200 dark:hover:bg-slate-700 transition">Tempel</button>
                         <button id="pf_clearBtn" type="button" class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition">Hapus</button>
                     </div>
                 </div>
 
-                <textarea id="pf_inputText" rows="9" placeholder="Ketik atau tempel kalimat maupun paragraf yang ingin Anda parafrasekan di sini... (Tekan Ctrl + Enter untuk memproses)" class="w-full p-3 text-xs sm:text-sm leading-relaxed rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-300 dark:border-[#2E3137] focus:outline-none focus:border-sky-500 resize-y"></textarea>
+                <textarea id="pf_inputText" rows="9" placeholder="Ketik atau tempel kalimat maupun paragraf yang ingin Anda parafrasekan di sini... (Tekan Ctrl + Enter untuk memproses)" class="w-full p-3 text-xs sm:text-sm leading-relaxed rounded-xl bg-white dark:bg-[#23262E] border border-slate-300 dark:border-[#363B47] focus:outline-none focus:border-sky-500 resize-y"></textarea>
 
                 <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
                     <div class="flex items-center gap-3">
@@ -995,8 +995,8 @@
             </div>
 
             <!-- Output Box (7 Cols, Sticky on Desktop) -->
-            <div class="lg:col-span-7 lg:sticky lg:top-[74px] bg-white dark:bg-[#1A1C20] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3 min-h-[320px] sm:min-h-[360px]">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-[#2E3137] pb-2.5">
+            <div class="lg:col-span-7 lg:sticky lg:top-[74px] bg-slate-100 dark:bg-[#17191F] rounded-2xl border amd-outline-card p-3.5 sm:p-4 shadow-sm space-y-3 min-h-[320px] sm:min-h-[360px]">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 dark:border-[#323642] pb-2.5">
                     <h3 id="pf_outputPanelTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">Hasil Parafrase (3 Variasi)</h3>
                     <div class="flex items-center gap-2 flex-wrap">
                         <span id="pf_activeStyleBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#002D72]/20 text-sky-500 dark:text-sky-400 border border-sky-500/30">Formal • Akademik & Ilmiah</span>
@@ -1388,19 +1388,19 @@
         };
 
         const COLOR_META = {
-            ORANGE: { label: 'Oranye (Eksplanasi)', short: 'Oranye', hl: 'hl-orange', block: 'block-orange', dot: 'bg-[#FF7F00]', type: 'B-Roll' },
             RED: { label: 'Merah (Drama & Konflik)', short: 'Merah', hl: 'hl-red', block: 'block-red', dot: 'bg-red-500', type: 'B-Roll' },
-            YELLOW: { label: 'Kuning (Objek Benda Mati/Hidup)', short: 'Kuning', hl: 'hl-yellow', block: 'block-yellow', dot: 'bg-yellow-400', type: 'B-Roll' },
             BROWN: { label: 'Cokelat (Taktik & Formasi)', short: 'Cokelat', hl: 'hl-brown', block: 'block-brown', dot: 'bg-amber-700', type: 'B-Roll' },
+            ORANGE: { label: 'Oranye (Eksplanasi)', short: 'Oranye', hl: 'hl-orange', block: 'block-orange', dot: 'bg-[#FF7F00]', type: 'B-Roll' },
+            YELLOW: { label: 'Kuning (Objek Benda Mati/Hidup)', short: 'Kuning', hl: 'hl-yellow', block: 'block-yellow', dot: 'bg-yellow-400', type: 'B-Roll' },
             LIGHTGREEN: { label: 'Hijau Muda (Sejarah & Masa Lampau)', short: 'Hijau Muda', hl: 'hl-lightgreen', block: 'block-lightgreen', dot: 'bg-lime-500', type: 'B-Roll' },
             GREEN: { label: 'Hijau (Bisnis & Ekonomi)', short: 'Hijau', hl: 'hl-green', block: 'block-green', dot: 'bg-emerald-500', type: 'B-Roll' },
             CYAN: { label: 'Cyan (Investigasi & Breaking)', short: 'Cyan', hl: 'hl-cyan', block: 'block-cyan', dot: 'bg-cyan-500', type: 'B-Roll' },
             BLUE: { label: 'Biru (Visi & Cinematic)', short: 'Biru', hl: 'hl-blue', block: 'block-blue', dot: 'bg-blue-500', type: 'B-Roll' },
             PURPLE: { label: 'Ungu (Kutipan / Quote)', short: 'Ungu', hl: 'hl-purple', block: 'block-purple', dot: 'bg-purple-500', type: 'B-Roll' },
             PINK: { label: 'Pink (Drama & Viral)', short: 'Pink', hl: 'hl-pink', block: 'block-pink', dot: 'bg-pink-500', type: 'B-Roll' },
-            BLACK: { label: 'Hitam (Opini & Netizen)', short: 'Hitam', hl: 'hl-black', block: 'block-black', dot: 'bg-slate-800', type: 'B-Roll' },
             WHITE: { label: 'Putih (Ilustrasi AI)', short: 'Putih', hl: 'hl-white', block: 'block-white', dot: 'bg-white border border-slate-400', type: 'B-Roll' },
             GRAY: { label: 'Abu-abu (Motion Graphics)', short: 'Abu-abu', hl: 'hl-gray', block: 'block-gray', dot: 'bg-slate-400 border border-slate-600', type: 'B-Roll' },
+            BLACK: { label: 'Hitam (Opini & Netizen)', short: 'Hitam', hl: 'hl-black', block: 'block-black', dot: 'bg-slate-800 border border-slate-500', type: 'B-Roll' },
             AROLL: { label: 'A-Roll (Presenter / Host)', short: 'A-Roll', hl: 'hl-aroll', block: 'block-aroll', dot: 'bg-slate-500', type: 'A-Roll' }
         };
 
