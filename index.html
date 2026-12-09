@@ -68,12 +68,13 @@
         /* AMD Navy Button & Outline Accents */
         .amd-btn-primary {
             background-color: #002D72;
-            color: #ffffff;
+            color: #ffffff !important;
             border: 1px solid #1E50A2;
             box-shadow: 0 2px 10px rgba(0, 45, 114, 0.35);
         }
         .amd-btn-primary:hover:not(:disabled) {
             background-color: #003E9C;
+            color: #ffffff !important;
             border-color: #3B82F6;
         }
         .amd-outline-card {
@@ -83,62 +84,65 @@
             border-color: rgba(59, 130, 246, 0.22);
         }
 
-        /* Storyboard Inline & Block Color Highlights (Google Docs Default Highlight Palette) */
-        .hl-orange { background-color: #FCE5CD; color: #3D2006 !important; border-bottom: 2px solid #F6B26B; }
-        .dark .hl-orange { background-color: #6E4721; color: #FCE5CD !important; border-bottom: 2px solid #F6B26B; }
-        .block-orange { border-left: 4px solid #F6B26B !important; background-color: rgba(246, 178, 107, 0.12); }
+        /* Storyboard Inline & Block Color Highlights (Matched to studio_storyboard_b_roll.html Palette) */
+        .hl-red, .hl-orange, .hl-yellow, .hl-brown, .hl-lightgreen, .hl-green, .hl-cyan, .hl-blue, .hl-purple, .hl-pink, .hl-black, .hl-white, .hl-gray, .hl-aroll {
+            display: inline;
+            padding: 2px 6px;
+            margin: 0 1px;
+            border-radius: 6px;
+            line-height: 1.85;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            position: relative;
+        }
 
-        .hl-yellow { background-color: #FFF2CC; color: #382B05 !important; border-bottom: 2px solid #FFD966; }
-        .dark .hl-yellow { background-color: #6B581B; color: #FFF2CC !important; border-bottom: 2px solid #FFD966; }
-        .block-yellow { border-left: 4px solid #FFD966 !important; background-color: rgba(255, 217, 102, 0.12); }
+        /* Dark Theme Highlight Styles */
+        .dark .hl-red { background-color: rgba(239, 68, 68, 0.22); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .dark .hl-orange { background-color: rgba(249, 115, 22, 0.22); color: #FB923C; border: 1px solid rgba(249, 115, 22, 0.3); }
+        .dark .hl-yellow { background-color: rgba(234, 179, 8, 0.25); color: #FDE047; border: 1px solid rgba(234, 179, 8, 0.35); }
+        .dark .hl-brown { background-color: rgba(180, 83, 9, 0.25); color: #FDBA74; border: 1px solid rgba(180, 83, 9, 0.35); }
+        .dark .hl-lightgreen { background-color: rgba(132, 204, 22, 0.22); color: #A3E635; border: 1px solid rgba(132, 204, 22, 0.3); }
+        .dark .hl-green { background-color: rgba(34, 197, 94, 0.22); color: #4ADE80; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .dark .hl-cyan { background-color: rgba(6, 182, 212, 0.22); color: #38BDF8; border: 1px solid rgba(6, 182, 212, 0.3); }
+        .dark .hl-blue { background-color: rgba(59, 130, 246, 0.22); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .dark .hl-purple { background-color: rgba(168, 85, 247, 0.22); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.3); }
+        .dark .hl-pink { background-color: rgba(236, 72, 153, 0.22); color: #F472B6; border: 1px solid rgba(236, 72, 153, 0.3); }
+        .dark .hl-black { background-color: rgba(30, 41, 59, 0.7); color: #F1F5F9; border: 1px solid rgba(148, 163, 184, 0.3); }
+        .dark .hl-gray { background-color: rgba(148, 163, 184, 0.22); color: #E2E8F0; border: 1px solid rgba(148, 163, 184, 0.3); }
+        .dark .hl-white { background-color: rgba(255, 255, 255, 0.18); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.45); }
+        .dark .hl-aroll { background-color: transparent; color: #E2E8F0; font-weight: 400; opacity: 0.92; padding: 0 2px; border-bottom: 1.5px dashed #6B7280; }
 
-        .hl-gray { background-color: #EFEFEF; color: #1F242D !important; border-bottom: 2px solid #B7B7B7; }
-        .dark .hl-gray { background-color: #4A4F57; color: #F3F4F6 !important; border-bottom: 2px solid #B7B7B7; }
-        .block-gray { border-left: 4px solid #B7B7B7 !important; background-color: rgba(183, 183, 183, 0.14); }
+        /* Light Theme Highlight Styles */
+        html:not(.dark) .hl-red { background-color: rgba(239, 68, 68, 0.16); color: #B91C1C; border: 1px solid rgba(239, 68, 68, 0.3); }
+        html:not(.dark) .hl-orange { background-color: rgba(249, 115, 22, 0.16); color: #C2410C; border: 1px solid rgba(249, 115, 22, 0.3); }
+        html:not(.dark) .hl-yellow { background-color: rgba(234, 179, 8, 0.22); color: #A16207; border: 1px solid rgba(234, 179, 8, 0.35); }
+        html:not(.dark) .hl-brown { background-color: rgba(180, 83, 9, 0.18); color: #78350F; border: 1px solid rgba(180, 83, 9, 0.35); }
+        html:not(.dark) .hl-lightgreen { background-color: rgba(132, 204, 22, 0.22); color: #4D7C0F; border: 1px solid rgba(132, 204, 22, 0.3); }
+        html:not(.dark) .hl-green { background-color: rgba(34, 197, 94, 0.18); color: #15803D; border: 1px solid rgba(34, 197, 94, 0.3); }
+        html:not(.dark) .hl-cyan { background-color: rgba(6, 182, 212, 0.18); color: #0E7490; border: 1px solid rgba(6, 182, 212, 0.3); }
+        html:not(.dark) .hl-blue { background-color: rgba(59, 130, 246, 0.18); color: #1D4ED8; border: 1px solid rgba(59, 130, 246, 0.3); }
+        html:not(.dark) .hl-purple { background-color: rgba(168, 85, 247, 0.18); color: #6B21A8; border: 1px solid rgba(168, 85, 247, 0.3); }
+        html:not(.dark) .hl-pink { background-color: rgba(236, 72, 153, 0.18); color: #BE185D; border: 1px solid rgba(236, 72, 153, 0.3); }
+        html:not(.dark) .hl-black { background-color: rgba(15, 23, 42, 0.12); color: #0F172A; border: 1px solid rgba(15, 23, 42, 0.3); }
+        html:not(.dark) .hl-gray { background-color: rgba(148, 163, 184, 0.22); color: #334155; border: 1px solid rgba(148, 163, 184, 0.3); }
+        html:not(.dark) .hl-white { background-color: #FFFFFF; color: #0F172A; border: 1px solid #94A3B8; }
+        html:not(.dark) .hl-aroll { background-color: transparent; color: #1E293B; font-weight: 400; opacity: 0.92; padding: 0 2px; border-bottom: 1.5px dashed #9CA3AF; }
 
-        .hl-aroll { background-color: transparent !important; color: #1F2937 !important; border-bottom: 1.5px dashed #9CA3AF; }
-        .dark .hl-aroll { background-color: transparent !important; color: #E5E7EB !important; border-bottom: 1.5px dashed #6B7280; }
-        .block-aroll { border-left: 4px solid #999999 !important; background-color: transparent; }
-
-        .hl-red { background-color: #F4CCCC; color: #4A1212 !important; border-bottom: 2px solid #E06666; }
-        .dark .hl-red { background-color: #6E2B2B; color: #F4CCCC !important; border-bottom: 2px solid #E06666; }
-        .block-red { border-left: 4px solid #E06666 !important; background-color: rgba(224, 102, 102, 0.12); }
-
-        .hl-brown { background-color: #E6B8AF; color: #3E1C16 !important; border-bottom: 2px solid #CC4125; }
-        .dark .hl-brown { background-color: #63342B; color: #E6B8AF !important; border-bottom: 2px solid #DD7E6B; }
-        .block-brown { border-left: 4px solid #DD7E6B !important; background-color: rgba(221, 126, 107, 0.12); }
-
-        .hl-lightgreen { background-color: #D9EAD3; color: #1B3612 !important; border-bottom: 2px solid #93C47D; }
-        .dark .hl-lightgreen { background-color: #345229; color: #D9EAD3 !important; border-bottom: 2px solid #93C47D; }
-        .block-lightgreen { border-left: 4px solid #93C47D !important; background-color: rgba(147, 196, 125, 0.12); }
-
-        .hl-green { background-color: #B6D7A8; color: #142B0C !important; border-bottom: 2px solid #6AA84F; }
-        .dark .hl-green { background-color: #2A4D1E; color: #D9EAD3 !important; border-bottom: 2px solid #6AA84F; }
-        .block-green { border-left: 4px solid #6AA84F !important; background-color: rgba(106, 168, 79, 0.12); }
-
-        .hl-cyan { background-color: #D0E0E3; color: #103238 !important; border-bottom: 2px solid #76A5AF; }
-        .dark .hl-cyan { background-color: #25484F; color: #D0E0E3 !important; border-bottom: 2px solid #76A5AF; }
-        .block-cyan { border-left: 4px solid #76A5AF !important; background-color: rgba(118, 165, 175, 0.12); }
-
-        .hl-blue { background-color: #CFE2F3; color: #102B46 !important; border-bottom: 2px solid #6FA8DC; }
-        .dark .hl-blue { background-color: #244566; color: #CFE2F3 !important; border-bottom: 2px solid #6FA8DC; }
-        .block-blue { border-left: 4px solid #6FA8DC !important; background-color: rgba(111, 168, 220, 0.12); }
-
-        .hl-purple { background-color: #D9D2E9; color: #261B42 !important; border-bottom: 2px solid #8E7CC3; }
-        .dark .hl-purple { background-color: #3F3361; color: #D9D2E9 !important; border-bottom: 2px solid #8E7CC3; }
-        .block-purple { border-left: 4px solid #8E7CC3 !important; background-color: rgba(142, 124, 195, 0.12); }
-
-        .hl-pink { background-color: #EAD1DC; color: #3D1627 !important; border-bottom: 2px solid #C27BA0; }
-        .dark .hl-pink { background-color: #5C2C42; color: #EAD1DC !important; border-bottom: 2px solid #C27BA0; }
-        .block-pink { border-left: 4px solid #C27BA0 !important; background-color: rgba(194, 123, 160, 0.12); }
-
-        .hl-black { background-color: #434343; color: #F3F4F6 !important; border-bottom: 2px solid #000000; }
-        .dark .hl-black { background-color: #1C1F26; color: #F3F4F6 !important; border: 1px solid #434343; border-bottom: 2px solid #999999; }
-        .block-black { border-left: 4px solid #434343 !important; background-color: rgba(67, 67, 67, 0.25); }
-
-        .hl-white { background-color: #FFFFFF; color: #111827 !important; border: 1px solid #D9D9D9; border-bottom: 2px solid #B7B7B7; }
-        .dark .hl-white { background-color: #F3F3F3; color: #111827 !important; border-bottom: 2px solid #B7B7B7; }
-        .block-white { border-left: 4px solid #FFFFFF !important; background-color: rgba(255, 255, 255, 0.10); }
+        /* Block Shot / Card Styles */
+        .block-red { background-color: rgba(234, 67, 53, 0.12); border-left: 4px solid #EA4335 !important; }
+        .block-orange { background-color: rgba(249, 115, 22, 0.12); border-left: 4px solid #F97316 !important; }
+        .block-yellow { background-color: rgba(251, 188, 4, 0.12); border-left: 4px solid #FBBC04 !important; }
+        .block-brown { background-color: rgba(180, 83, 9, 0.12); border-left: 4px solid #D97706 !important; }
+        .block-lightgreen { background-color: rgba(132, 204, 22, 0.12); border-left: 4px solid #84CC16 !important; }
+        .block-green { background-color: rgba(52, 168, 83, 0.12); border-left: 4px solid #34A853 !important; }
+        .block-cyan { background-color: rgba(6, 182, 212, 0.12); border-left: 4px solid #06B6D4 !important; }
+        .block-blue { background-color: rgba(26, 115, 232, 0.12); border-left: 4px solid #1A73E8 !important; }
+        .block-purple { background-color: rgba(168, 85, 247, 0.12); border-left: 4px solid #A855F7 !important; }
+        .block-pink { background-color: rgba(236, 72, 153, 0.12); border-left: 4px solid #EC4899 !important; }
+        .block-black { background-color: rgba(30, 41, 59, 0.15); border-left: 4px solid #475569 !important; }
+        .block-gray { background-color: rgba(156, 163, 175, 0.12); border-left: 4px solid #9CA3AF !important; }
+        .block-white { background-color: rgba(255, 255, 255, 0.10); border-left: 4px solid #CBD5E1 !important; }
+        .block-aroll { background-color: rgba(0, 0, 0, 0.03); border-left: 4px solid #4B5563 !important; }
 
         /* Hover-only Currency Tooltip Above Foreign Figures (Clean Layout, No Extra Line Gap) */
         .currency-quote-wrapper {
@@ -214,10 +218,10 @@
 
     <!-- TOP MASTER NAVIGATION HEADER -->
     <header class="sticky top-0 z-40 bg-slate-100/95 dark:bg-[#181A20]/95 backdrop-blur-md border-b border-slate-300 dark:border-[#323642] shadow-sm">
-        <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
 
             <!-- Top Row on Mobile: Brand + Theme/Shortcut Controls -->
-            <div class="flex items-center justify-between gap-2 w-full lg:w-auto">
+            <div class="flex items-center justify-between gap-2 w-full lg:w-auto shrink-0">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-9 h-9 rounded-xl amd-btn-primary flex items-center justify-center shrink-0">
                         <i id="brandLogoIcon" class="fa-solid fa-clapperboard text-white text-base sm:text-lg"></i>
@@ -227,28 +231,28 @@
                             <h1 class="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white truncate">AMD Work Studio</h1>
                             <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#002D72]/15 dark:bg-[#002D72]/60 text-[#002D72] dark:text-sky-300 border border-[#002D72]/30 shrink-0">PRO</span>
                         </div>
-                        <p id="liveKursHeaderText" class="text-[10px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 truncate">Memuat kurs IDR live...</p>
+                        <p id="liveKursHeaderText" class="text-[10px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 truncate max-w-[210px] sm:max-w-[270px]">Memuat kurs IDR live...</p>
                     </div>
                 </div>
 
                 <!-- Mobile-only Quick Utility (Shortcut & Theme) -->
                 <div class="flex lg:hidden items-center gap-1.5 shrink-0">
-                    <!-- Save & Save As -->
-                    <div class="flex items-center bg-slate-100 dark:bg-[#1C1E24] p-0.5 rounded-xl border border-slate-200 dark:border-[#2E3137] shrink-0">
-                        <button onclick="exportLocalProject()" class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Save Draft JSON (Ctrl+S)">
-                            <i class="fa-solid fa-floppy-disk text-emerald-400"></i>
-                            <span>Save</span>
+                    <button onclick="window.toggleShortcutModal()" class="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-slate-100 dark:bg-[#1C1E24] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#2E3137] transition flex items-center gap-1" title="Panduan Shortcut Keyboard">
+                        <i class="fa-solid fa-keyboard text-sky-400"></i>
+                    </button>
+                    <div class="flex items-center bg-slate-100 dark:bg-[#1C1E24] p-0.5 rounded-xl border border-slate-200 dark:border-[#2E3137]">
+                        <button id="themeBtnLightMobile" onclick="window.setThemeMode('light')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 text-slate-500 hover:text-[#002D72]" title="Mode Terang">
+                            <i class="fa-solid fa-sun"></i>
                         </button>
-                        <button onclick="openSaveAsModal()" class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Save As (Ctrl+Shift+S)">
-                            <i class="fa-solid fa-file-signature text-sky-400"></i>
-                            <span class="hidden sm:inline">Save As</span>
+                        <button id="themeBtnDarkMobile" onclick="window.setThemeMode('dark')" class="px-2 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 amd-btn-primary" title="Mode Gelap">
+                            <i class="fa-solid fa-moon"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
             <!-- Middle Row: 3-Module Switcher (Full-width touch grid on mobile, sleek inline pill on desktop) -->
-            <nav class="grid grid-cols-3 sm:flex items-center gap-1 bg-slate-100 dark:bg-[#1C1E24] p-1 rounded-xl border border-slate-200 dark:border-[#2E3137] w-full lg:w-auto" title="Tekan Tab / Shift+Tab untuk berpindah modul">
+            <nav class="grid grid-cols-3 sm:flex items-center gap-1 bg-slate-100 dark:bg-[#1C1E24] p-1 rounded-xl border border-slate-200 dark:border-[#2E3137] w-full lg:w-auto shrink-0" title="Tekan Tab / Shift+Tab untuk berpindah modul">
                 <button id="appSwitchStoryboard" onclick="window.switchMasterStudio('storyboard')" class="px-2 sm:px-3 py-2 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded-lg amd-btn-primary transition flex items-center justify-center gap-1.5 truncate">
                     <i class="fa-solid fa-clapperboard shrink-0"></i>
                     <span class="truncate">Storyboard</span>
@@ -263,8 +267,8 @@
                 </button>
             </nav>
 
-            <!-- Storyboard Live Metrics (Desktop XL) -->
-            <div id="storyboardHeaderMetrics" class="hidden xl:flex items-center gap-2 text-xs font-mono bg-slate-100 dark:bg-[#1C1E24] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#2E3137] shrink-0">
+            <!-- Storyboard Live Metrics (Desktop 2XL) -->
+            <div id="storyboardHeaderMetrics" class="hidden 2xl:flex items-center gap-2 text-xs font-mono bg-slate-100 dark:bg-[#1C1E24] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#2E3137] shrink-0">
                 <span class="text-slate-500">B-Roll:</span>
                 <strong id="metricBRoll" class="text-sky-500">0% (0)</strong>
                 <span class="text-slate-400">|</span>
@@ -276,39 +280,43 @@
             </div>
 
             <!-- Right Global Controls & Module Quick Actions -->
-            <div class="flex items-center justify-between lg:justify-end gap-1.5 w-full lg:w-auto overflow-x-auto no-scrollbar">
+            <div class="flex flex-wrap items-center justify-between lg:justify-end gap-1.5 w-full lg:w-auto">
                 <!-- Storyboard Action Bar -->
-                <div id="storyboardHeaderActions" class="flex items-center gap-1.5 w-full lg:w-auto justify-between sm:justify-start">
+                <div id="storyboardHeaderActions" class="flex flex-wrap items-center gap-1.5 w-full lg:w-auto justify-between sm:justify-start">
                     <!-- Undo & Redo -->
                     <div class="flex items-center bg-slate-100 dark:bg-[#1C1E24] p-0.5 rounded-xl border border-slate-200 dark:border-[#2E3137] shrink-0">
-                        <button id="btnUndoAction" onclick="performUndo()" disabled class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1" title="Undo (Ctrl+Z)">
+                        <button id="btnUndoAction" onclick="performUndo()" disabled class="px-2 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1" title="Undo (Ctrl+Z)">
                             <i class="fa-solid fa-rotate-left text-amber-500"></i>
                             <span class="hidden sm:inline">Undo</span>
                         </button>
-                        <button id="btnRedoAction" onclick="performRedo()" disabled class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1" title="Redo (Ctrl+Y)">
+                        <button id="btnRedoAction" onclick="performRedo()" disabled class="px-2 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1" title="Redo (Ctrl+Y)">
                             <i class="fa-solid fa-rotate-right text-sky-400"></i>
                             <span class="hidden sm:inline">Redo</span>
                         </button>
                     </div>
 
-                    <!-- History Button -->
+                    <!-- History & Teleprompter -->
                     <button onclick="openHistoryModal()" class="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-slate-100 dark:bg-[#1C1E24] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#2E3137] transition flex items-center gap-1.5 shrink-0" title="History (Ctrl+H)">
                         <i class="fa-solid fa-clock-rotate-left text-purple-400"></i>
                         <span class="hidden sm:inline">History</span>
                     </button>
+                    <button onclick="openTeleprompter()" class="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-slate-100 dark:bg-[#1C1E24] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#2E3137] transition flex items-center gap-1.5 shrink-0" title="Buka Teleprompter">
+                        <i class="fa-solid fa-tv text-amber-400"></i>
+                        <span class="hidden sm:inline">Prompter</span>
+                    </button>
 
                     <!-- Save, Save As & Print PDF -->
                     <div class="flex items-center bg-slate-100 dark:bg-[#1C1E24] p-0.5 rounded-xl border border-slate-200 dark:border-[#2E3137] shrink-0">
-                        <button onclick="exportLocalProject()" class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Save Draft JSON (Ctrl+S)">
+                        <button onclick="exportLocalProject()" class="px-2 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Save Draft JSON (Ctrl+S)">
                             <i class="fa-solid fa-floppy-disk text-emerald-400"></i>
                             <span>Save</span>
                         </button>
-                        <button onclick="openSaveAsModal()" class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Save As (Ctrl+Shift+S)">
+                        <button onclick="openSaveAsModal()" class="px-2 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Save As (Ctrl+Shift+S)">
                             <i class="fa-solid fa-file-signature text-sky-400"></i>
                             <span class="hidden sm:inline">Save As</span>
                         </button>
-                        <button onclick="exportToPDF()" class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Print PDF (Ctrl+P)">
-                            <i class="fa-solid fa-print text-rose-400"></i>
+                        <button onclick="exportToPDF()" class="px-2 py-1.5 text-xs font-bold rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Export PDF (Ctrl+P)">
+                            <i class="fa-solid fa-file-pdf text-rose-400"></i>
                             <span>PDF</span>
                         </button>
                     </div>
@@ -354,7 +362,7 @@
     <!-- ======================================================================== -->
     <main id="storyboardMainWorkspace" class="max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 flex-1">
         <!-- Mobile & Tablet Compact Metrics Strip -->
-        <div class="xl:hidden mb-3 flex items-center justify-between gap-2 text-[11px] font-mono bg-white dark:bg-[#1A1C20] px-3.5 py-2 rounded-xl border amd-outline-card shadow-2xs">
+        <div class="2xl:hidden mb-3 flex items-center justify-between gap-2 text-[11px] font-mono bg-white dark:bg-[#1A1C20] px-3.5 py-2 rounded-xl border amd-outline-card shadow-2xs">
             <span>B-Roll: <strong id="metricBRollMobile" class="text-sky-500">0% (0)</strong></span>
             <span class="text-slate-300 dark:text-slate-700">|</span>
             <span>A-Roll: <strong id="metricARollMobile" class="text-emerald-500">0% (0)</strong></span>
@@ -576,7 +584,7 @@
 
                 <!-- TAB 1: HIGHLIGHTED SCRIPT VIEW -->
                 <div id="tabHighlightedText" class="space-y-3">
-                    <div id="storyboardExportContainer" class="space-y-3 rounded-2xl bg-slate-100 dark:bg-[#14171D] border border-slate-300 dark:border-[#262B36] p-4 sm:p-5">
+                    <div id="storyboardExportContainer" class="space-y-3 rounded-2xl bg-white dark:bg-[#16171A] border border-slate-300 dark:border-[#282B30] p-4 sm:p-5">
                         <div class="border-b border-slate-200 dark:border-[#262B36] pb-2.5 text-center">
                             <h3 id="displayArticleTitle" class="group relative inline-block text-sm sm:text-base font-black text-slate-900 dark:text-white tracking-tight break-words text-center max-w-3xl mx-auto">
                                 <span>[ Belum Ada Judul Naskah ]</span>
@@ -1231,9 +1239,11 @@
             const isDark = mode === 'dark';
             htmlEl.classList.toggle('dark', isDark);
 
-            const lightBtn = document.getElementById('themeBtnLight');
-            const darkBtn = document.getElementById('themeBtnDark');
-            if (lightBtn && darkBtn) {
+            [
+                [document.getElementById('themeBtnLight'), document.getElementById('themeBtnDark')],
+                [document.getElementById('themeBtnLightMobile'), document.getElementById('themeBtnDarkMobile')]
+            ].forEach(([lightBtn, darkBtn]) => {
+                if (!lightBtn || !darkBtn) return;
                 if (isDark) {
                     darkBtn.classList.add('amd-btn-primary');
                     darkBtn.classList.remove('text-slate-500');
@@ -1245,7 +1255,7 @@
                     darkBtn.classList.remove('amd-btn-primary');
                     darkBtn.classList.add('text-slate-500');
                 }
-            }
+            });
 
             try {
                 localStorage.setItem('studio_theme_mode', isDark ? 'dark' : 'light');
@@ -1290,11 +1300,11 @@
                 }
                 if (btn) {
                     if (isActive) {
-                        btn.classList.add('amd-btn-primary');
-                        btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+                        btn.classList.add('amd-btn-primary', 'text-white');
+                        btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-[#002D72]', 'dark:hover:text-[#60A5FA]');
                     } else {
-                        btn.classList.remove('amd-btn-primary');
-                        btn.classList.add('text-slate-600', 'dark:text-slate-400');
+                        btn.classList.remove('amd-btn-primary', 'text-white');
+                        btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-[#002D72]', 'dark:hover:text-[#60A5FA]');
                     }
                 }
                 if (act) {
@@ -1304,7 +1314,7 @@
             });
 
             if (sbMetrics) {
-                sbMetrics.classList.toggle('xl:flex', studioName === 'storyboard');
+                sbMetrics.classList.toggle('2xl:flex', studioName === 'storyboard');
             }
             if (studioName === 'vocacut' && typeof window.redrawVocacutWaveform === 'function') {
                 requestAnimationFrame(() => window.redrawVocacutWaveform());
@@ -1337,7 +1347,8 @@
                 CNY: 2240,
                 KRW: 11.8,
                 SAR: 4330,
-                AED: 4425
+                AED: 4425,
+                MYR: 3650
             },
             async fetchLiveRates(notify = false) {
                 const headerEl = document.getElementById('liveKursHeaderText');
@@ -1357,6 +1368,7 @@
                             if (data.rates.KRW) this.rates.KRW = idrPerUsd / data.rates.KRW;
                             if (data.rates.SAR) this.rates.SAR = idrPerUsd / data.rates.SAR;
                             if (data.rates.AED) this.rates.AED = idrPerUsd / data.rates.AED;
+                            if (data.rates.MYR) this.rates.MYR = idrPerUsd / data.rates.MYR;
                         }
                     }
                 } catch (e) {
@@ -1374,16 +1386,20 @@
             },
             formatIDR(amountIDR) {
                 const abs = Math.abs(amountIDR);
+                const fmtSig = (val) => val.toLocaleString('id-ID', { maximumSignificantDigits: 3 });
                 if (abs >= 1e12) {
-                    return `≈ Rp ${(amountIDR / 1e12).toLocaleString('id-ID', { maximumFractionDigits: 3 })} Triliun`;
+                    return `≈ Rp${fmtSig(amountIDR / 1e12)} Triliun`;
                 }
                 if (abs >= 1e9) {
-                    return `≈ Rp ${(amountIDR / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 3 })} Miliar`;
+                    return `≈ Rp${fmtSig(amountIDR / 1e9)} Miliar`;
                 }
                 if (abs >= 1e6) {
-                    return `≈ Rp ${(amountIDR / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 3 })} Juta`;
+                    return `≈ Rp${fmtSig(amountIDR / 1e6)} Juta`;
                 }
-                return `≈ Rp ${Math.round(amountIDR).toLocaleString('id-ID')}`;
+                if (abs >= 1e3) {
+                    return `≈ Rp${fmtSig(amountIDR / 1e3)} Ribu`;
+                }
+                return `≈ Rp${Math.round(amountIDR).toLocaleString('id-ID')}`;
             }
         };
 
@@ -1606,25 +1622,58 @@
             window.showToast('Redo berhasil.', 'fa-rotate-right', 'text-sky-400');
         }
 
+        function parseFlexibleNumber(raw) {
+            const s = String(raw || '0').trim();
+            if (s.includes('.') && s.includes(',')) {
+                return s.lastIndexOf('.') > s.lastIndexOf(',')
+                    ? parseFloat(s.replace(/,/g, ''))
+                    : parseFloat(s.replace(/\./g, '').replace(',', '.'));
+            }
+            if (s.includes(',')) {
+                return /^\d{1,3}(,\d{3})+$/.test(s)
+                    ? parseFloat(s.replace(/,/g, ''))
+                    : parseFloat(s.replace(',', '.'));
+            }
+            if (s.includes('.')) {
+                return /^\d{1,3}(\.\d{3})+$/.test(s)
+                    ? parseFloat(s.replace(/\./g, ''))
+                    : parseFloat(s);
+            }
+            return parseFloat(s) || 0;
+        }
+
         function annotateCurrencySpans(escapedText) {
-            const unitMultipliers = { ribu: 1e3, juta: 1e6, miliar: 1e9, triliun: 1e12 };
+            const unitMultipliers = {
+                ribu: 1e3, rb: 1e3, thousand: 1e3,
+                juta: 1e6, jt: 1e6, million: 1e6,
+                miliar: 1e9, billion: 1e9,
+                triliun: 1e12, trillion: 1e12
+            };
             const currMap = {
                 euro: 'EUR', eur: 'EUR', '€': 'EUR',
                 pounds: 'GBP', pound: 'GBP', gbp: 'GBP', '£': 'GBP',
-                dollar: 'USD', dolar: 'USD', usd: 'USD', '$': 'USD',
+                dollars: 'USD', dollar: 'USD', dolar: 'USD', usd: 'USD', '$': 'USD',
                 yen: 'JPY', jpy: 'JPY', '¥': 'JPY',
-                sgd: 'SGD', aud: 'AUD', yuan: 'CNY', cny: 'CNY', won: 'KRW', krw: 'KRW', riyal: 'SAR', sar: 'SAR', dirham: 'AED', aed: 'AED'
+                sgd: 'SGD', aud: 'AUD', yuan: 'CNY', cny: 'CNY', won: 'KRW', krw: 'KRW',
+                riyal: 'SAR', sar: 'SAR', dirham: 'AED', aed: 'AED',
+                ringgit: 'MYR', myr: 'MYR', rm: 'MYR'
             };
 
-            const rangeRegex = /(\d+(?:[.,]\d+)?)\s*(ribu|juta|miliar|triliun)?\s+(?:hingga|sampai|ke|s\/d|-|–)\s+(\d+(?:[.,]\d+)?)\s*(ribu|juta|miliar|triliun)?\s*(euro|eur|pounds|pound|gbp|dollar|dolar|usd|yen|jpy|sgd|aud|yuan|cny|won|krw|riyal|sar|dirham|aed)/gi;
+            const unitPattern = '(ribu|rb|thousand|juta|jt|million|miliar|billion|triliun|trillion)';
+            const currWordPattern = '(euro|eur|pounds|pound|gbp|dollars|dollar|dolar|usd|yen|jpy|sgd|aud|yuan|cny|won|krw|riyal|sar|dirham|aed|ringgit|myr)';
+
+            const rangeRegex = new RegExp(
+                `(\\d+(?:[.,]\\d+)*)(?:\\s+${unitPattern})?\\s+(?:hingga|sampai|ke|s\\/d|-|–|to)\\s+(\\d+(?:[.,]\\d+)*)(?:\\s+${unitPattern})?\\s*${currWordPattern}\\b`,
+                'gi'
+            );
             let processed = escapedText.replace(rangeRegex, (match, n1, u1, n2, u2, curr) => {
                 const code = currMap[curr.toLowerCase()];
                 const rate = CurrencyConverter.rates[code];
                 if (!rate) return match;
-                const val1 = parseFloat(n1.replace(/\./g, '').replace(',', '.'));
-                const val2 = parseFloat(n2.replace(/\./g, '').replace(',', '.'));
-                const mult2 = u2 ? unitMultipliers[u2.toLowerCase()] : 1;
-                const mult1 = u1 ? unitMultipliers[u1.toLowerCase()] : mult2;
+                const val1 = parseFlexibleNumber(n1);
+                const val2 = parseFlexibleNumber(n2);
+                const mult2 = u2 ? (unitMultipliers[u2.toLowerCase()] || 1) : 1;
+                const mult1 = u1 ? (unitMultipliers[u1.toLowerCase()] || 1) : mult2;
                 const idr1 = CurrencyConverter.formatIDR(val1 * mult1 * rate);
                 const idr2 = CurrencyConverter.formatIDR(val2 * mult2 * rate);
                 const firstPart = `${n1}${u1 ? ' ' + u1 : ''}`;
@@ -1633,7 +1682,10 @@
                 return `<span class="currency-quote-wrapper" tabindex="0"><span class="idr-conversion-badge">${idr1}</span>${firstPart}</span>${connector}<span class="currency-quote-wrapper" tabindex="0"><span class="idr-conversion-badge">${idr2}</span>${secondPart}</span>`;
             });
 
-            const singleRegex = /(?:(€|£|\$)\s*(\d+(?:[.,]\d+)?)\s*(ribu|juta|miliar|triliun)?)|(?:(\d+(?:[.,]\d+)?)\s*(ribu|juta|miliar|triliun)?\s*(euro|eur|pounds|pound|gbp|dollar|dolar|usd|yen|jpy|sgd|aud|yuan|cny|won|krw|riyal|sar|dirham|aed)\b)/gi;
+            const singleRegex = new RegExp(
+                `(?:(€|£|\\$|¥|RM)\\s*(\\d+(?:[.,]\\d+)*)(?:\\s+${unitPattern}\\b)?)|(?:(\\d+(?:[.,]\\d+)*)(?:\\s+${unitPattern})?\\s*${currWordPattern}\\b)`,
+                'gi'
+            );
             processed = processed.replace(singleRegex, (match, sym, sNum, sUnit, pNum, pUnit, pCurr, offset, fullStr) => {
                 const before = fullStr.slice(Math.max(0, offset - 35), offset);
                 if (before.includes('idr-conversion-badge">')) return match;
@@ -1641,10 +1693,10 @@
                 const code = currMap[rawSym];
                 const rate = CurrencyConverter.rates[code];
                 if (!rate) return match;
-                const numStr = (sNum || pNum || '0').replace(/\./g, '').replace(',', '.');
+                const val = parseFlexibleNumber(sNum || pNum || '0');
                 const unitStr = (sUnit || pUnit || '').toLowerCase();
                 const mult = unitStr ? (unitMultipliers[unitStr] || 1) : 1;
-                const idrText = CurrencyConverter.formatIDR(parseFloat(numStr) * mult * rate);
+                const idrText = CurrencyConverter.formatIDR(val * mult * rate);
                 return `<span class="currency-quote-wrapper" tabindex="0"><span class="idr-conversion-badge">${idrText}</span>${match}</span>`;
             });
 
@@ -1680,8 +1732,9 @@
             const selectedColors = [...MANDATORY_OUTPUT_COLORS, ...optionalColors];
 
             const wordsTotal = rawText.split(/\s+/).length;
-            const maxYellow = wordsTotal < 650 ? 5 : 10;
+            const maxYellow = typeof customCategoryLimits.YELLOW === 'number' ? customCategoryLimits.YELLOW : (wordsTotal < 650 ? 5 : 10);
             let yellowUsed = 0;
+            const categoryCounts = {};
 
             const rawParagraphs = rawText
                 .split(/\n\s*\n+|\r?\n/)
@@ -1692,12 +1745,60 @@
             storyboardShots = [];
             let globalSentenceIdx = 0;
 
-            rawParagraphs.forEach((paraText, paraIdx) => {
-                const sentences = paraText
-                    .replace(/(\d+),(\d+)/g, '$1__DEC__$2')
-                    .split(/(?<=[.!?])\s+/)
-                    .map((s) => s.replace(/__DEC__/g, ',').trim())
+            const isCategoryAtLimit = (cat) => (
+                typeof customCategoryLimits[cat] === 'number' && (categoryCounts[cat] || 0) >= customCategoryLimits[cat]
+            );
+
+            function splitParagraphIntoClauses(paraText) {
+                const safe = paraText
+                    .replace(/(\d)\.(\d)/g, '$1__DOT__$2')
+                    .replace(/(\d),(\d)/g, '$1__COMMA__$2')
+                    .replace(/\b(Dr|Prof|Ir|Hj|No|Rp|dkk|dll|dsb|hlm|Yth)\./gi, '$1__ABBR__');
+
+                const sentences = safe
+                    .split(/(?<=[.!?…]+["”')\]]*)\s+/)
+                    .map((s) => s.trim())
                     .filter(Boolean);
+
+                const clauses = [];
+                sentences.forEach((sent) => {
+                    const rawParts = sent
+                        .split(/(?<=[,;:]["”')\]]*)\s+|(?<=[—–])\s+|(?<=\s-)\s+/)
+                        .map((p) => p.trim())
+                        .filter(Boolean);
+
+                    const merged = [];
+                    let pendingPrefix = '';
+                    rawParts.forEach((part) => {
+                        const candidate = pendingPrefix ? `${pendingPrefix} ${part}` : part;
+                        const wc = candidate.split(/\s+/).filter(Boolean).length;
+                        if (wc <= 2) {
+                            pendingPrefix = candidate;
+                        } else {
+                            merged.push(candidate);
+                            pendingPrefix = '';
+                        }
+                    });
+                    if (pendingPrefix) {
+                        if (merged.length > 0) {
+                            merged[merged.length - 1] += ` ${pendingPrefix}`;
+                        } else {
+                            merged.push(pendingPrefix);
+                        }
+                    }
+
+                    merged.forEach((c) => {
+                        clauses.push(
+                            c.replace(/__DOT__/g, '.').replace(/__COMMA__/g, ',').replace(/__ABBR__/g, '.')
+                        );
+                    });
+                });
+
+                return clauses;
+            }
+
+            rawParagraphs.forEach((paraText, paraIdx) => {
+                const sentences = splitParagraphIntoClauses(paraText);
 
                 let prevColorInPara = null;
                 sentences.forEach((sentence, sIdx) => {
@@ -1721,21 +1822,27 @@
                         }
 
                         if (chosen === prevColorInPara && nonYellowPool.length > 1) {
-                            const alt = nonYellowPool.find((c) => c !== prevColorInPara);
+                            const alt = nonYellowPool.find((c) => c !== prevColorInPara && !isCategoryAtLimit(c));
                             if (alt) chosen = alt;
                         }
                         if (chosen === 'YELLOW' && yellowUsed >= maxYellow) chosen = 'ORANGE';
+                        if (isCategoryAtLimit(chosen)) {
+                            const fallback = nonYellowPool.find((c) => !isCategoryAtLimit(c)) || 'ORANGE';
+                            chosen = fallback;
+                        }
                         if (chosen === 'YELLOW') yellowUsed++;
                     }
 
+                    categoryCounts[chosen] = (categoryCounts[chosen] || 0) + 1;
                     prevColorInPara = chosen;
                     storyboardShots.push({ text: sentence, color: chosen, paragraphIndex: paraIdx });
                     globalSentenceIdx++;
                 });
             });
 
-            // Guarantee all 3 mandatory colors (ORANGE, GRAY, YELLOW) appear in output when enough shots exist
+            // Guarantee all 3 mandatory colors (ORANGE, GRAY, YELLOW) appear in output when enough shots exist and limit > 0
             MANDATORY_OUTPUT_COLORS.forEach((reqColor, idx) => {
+                if (customCategoryLimits[reqColor] === 0) return;
                 if (storyboardShots.length > idx && !storyboardShots.some((s) => s.color === reqColor)) {
                     const targetIdx = Math.min(idx + 1, storyboardShots.length - 1);
                     storyboardShots[targetIdx].color = reqColor;
@@ -1798,10 +1905,17 @@
             out.innerHTML = keys.map((k) => {
                 const meta = COLOR_META[k] || COLOR_META.ORANGE;
                 const items = grouped[k];
+                const limitVal = typeof customCategoryLimits[k] === 'number' ? customCategoryLimits[k] : items.length;
                 return `<div class="p-3 rounded-xl bg-slate-50 dark:bg-[#131417] border border-slate-200 dark:border-[#2E3137] space-y-2 ${meta.block}">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${meta.dot}"></span>${meta.label}</span>
-                        <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800">${items.length} Klip</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold flex items-center gap-1.5 min-w-0 truncate"><span class="w-2.5 h-2.5 rounded-full ${meta.dot} shrink-0"></span><span class="truncate">${meta.label}</span></span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <label class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-white dark:bg-[#1C1E24] border border-slate-300 dark:border-slate-700 text-[10px] font-mono">
+                                <span class="text-slate-500">Limit:</span>
+                                <input type="number" min="0" max="200" value="${limitVal}" onchange="setCategoryLimit('${k}', this.value)" class="w-10 bg-transparent text-center font-bold text-sky-600 dark:text-sky-400 focus:outline-none">
+                            </label>
+                            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800">${items.length} Klip</span>
+                        </div>
                     </div>
                     <ul class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300 list-disc pl-4">
                         ${items.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
@@ -1881,20 +1995,20 @@
                 tabs[k]?.classList.toggle('hidden', !active);
                 if (btns[k]) {
                     btns[k].classList.toggle('amd-btn-primary', active);
+                    btns[k].classList.toggle('text-white', active);
                     btns[k].classList.toggle('text-slate-600', !active);
                     btns[k].classList.toggle('dark:text-slate-400', !active);
+                    btns[k].classList.toggle('hover:text-[#002D72]', !active);
+                    btns[k].classList.toggle('dark:hover:text-[#60A5FA]', !active);
                 }
             });
         }
 
-        function openInlineColorPicker(event, shotIndex) {
-            event.stopPropagation();
-            activePopoverShotIndex = shotIndex;
-            activePopoverAnchorEl = event.currentTarget;
-            const pop = document.getElementById('inlineColorPickerPopover');
-            const btns = document.getElementById('popoverColorButtons');
-            if (!pop || !btns) return;
+        let activeSelectionSnippet = null;
 
+        function populatePopoverButtons() {
+            const btns = document.getElementById('popoverColorButtons');
+            if (!btns) return;
             btns.innerHTML = Object.keys(COLOR_META).map((k) => {
                 const m = COLOR_META[k];
                 return `<button type="button" onclick="setShotColor('${k}')" class="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-[#131417] hover:bg-slate-200 dark:hover:bg-slate-800 text-[11px] font-bold flex items-center gap-1.5 truncate text-left">
@@ -1902,15 +2016,35 @@
                     <span class="truncate">${m.short}</span>
                 </button>`;
             }).join('');
+        }
 
+        function openInlineColorPicker(event, shotIndex) {
+            event.stopPropagation();
+            const selection = window.getSelection();
+            if (selection && !selection.isCollapsed && selection.toString().trim().length >= 2) {
+                return;
+            }
+            activeSelectionSnippet = null;
+            activePopoverShotIndex = shotIndex;
+            activePopoverAnchorEl = event.currentTarget;
+            const pop = document.getElementById('inlineColorPickerPopover');
+            const titleEl = document.getElementById('popoverHeaderTitle');
+            if (!pop) return;
+            if (titleEl) titleEl.textContent = `Ubah Warna Shot #${shotIndex + 1}`;
+            populatePopoverButtons();
             pop.classList.remove('hidden');
             updatePopoverPosition();
         }
 
         function updatePopoverPosition() {
             const pop = document.getElementById('inlineColorPickerPopover');
-            if (!pop || pop.classList.contains('hidden') || !activePopoverAnchorEl) return;
-            const rect = activePopoverAnchorEl.getBoundingClientRect();
+            if (!pop || pop.classList.contains('hidden')) return;
+            let rect = activePopoverAnchorEl ? activePopoverAnchorEl.getBoundingClientRect() : null;
+            if (!rect) {
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0) rect = sel.getRangeAt(0).getBoundingClientRect();
+            }
+            if (!rect) return;
             const top = Math.min(window.innerHeight - pop.offsetHeight - 12, Math.max(12, rect.bottom + 6));
             const left = Math.min(window.innerWidth - pop.offsetWidth - 12, Math.max(12, rect.left));
             pop.style.top = `${top}px`;
@@ -1921,9 +2055,26 @@
             document.getElementById('inlineColorPickerPopover')?.classList.add('hidden');
             activePopoverShotIndex = null;
             activePopoverAnchorEl = null;
+            activeSelectionSnippet = null;
         }
 
         function setShotColor(newColor) {
+            if (activeSelectionSnippet) {
+                let updated = 0;
+                storyboardShots.forEach((s) => {
+                    if (s.text.includes(activeSelectionSnippet)) {
+                        s.color = newColor;
+                        updated++;
+                    }
+                });
+                closeInlineColorPicker();
+                if (updated > 0) {
+                    pushHistoryState(`Ubah Warna Pilihan (${COLOR_META[newColor]?.short || newColor})`);
+                    renderAllViews();
+                    window.showToast(`${updated} kalimat diubah ke ${COLOR_META[newColor]?.short || newColor}!`, 'fa-paint-roller', 'text-emerald-400');
+                }
+                return;
+            }
             if (activePopoverShotIndex === null || !storyboardShots[activePopoverShotIndex]) return;
             storyboardShots[activePopoverShotIndex].color = newColor;
             closeInlineColorPicker();
@@ -1932,15 +2083,56 @@
         }
 
         function deleteActiveShotText() {
-            if (activePopoverShotIndex === null || !storyboardShots[activePopoverShotIndex]) return;
-            storyboardShots.splice(activePopoverShotIndex, 1);
+            let removedTexts = [];
+            if (activeSelectionSnippet) {
+                const target = activeSelectionSnippet;
+                removedTexts = storyboardShots.filter((s) => s.text.includes(target)).map((s) => s.text);
+                storyboardShots = storyboardShots.filter((s) => !s.text.includes(target));
+            } else if (activePopoverShotIndex !== null && storyboardShots[activePopoverShotIndex]) {
+                removedTexts = [storyboardShots[activePopoverShotIndex].text];
+                storyboardShots.splice(activePopoverShotIndex, 1);
+            } else {
+                closeInlineColorPicker();
+                return;
+            }
+
+            const inputEl = document.getElementById('articleInput');
+            if (inputEl && inputEl.value) {
+                let nextVal = inputEl.value;
+                removedTexts.forEach((t) => {
+                    nextVal = nextVal.replace(t, '');
+                });
+                inputEl.value = nextVal.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/ {2,}/g, ' ').trim();
+                updateWordCount();
+            }
+
             closeInlineColorPicker();
             pushHistoryState('Hapus Kalimat');
             renderAllViews();
+            window.showToast('Kalimat berhasil dihapus.', 'fa-trash-can', 'text-rose-400');
         }
 
         function handleCustomTextSelection() {
-            // Kept for custom selection hook compatibility
+            const selection = window.getSelection();
+            if (!selection || selection.isCollapsed) return;
+            const text = selection.toString().trim();
+            if (text.length < 2) return;
+            const container = document.getElementById('highlightedScriptOutput');
+            if (!container || !selection.anchorNode || !container.contains(selection.anchorNode)) return;
+
+            activePopoverShotIndex = null;
+            activePopoverAnchorEl = null;
+            activeSelectionSnippet = text;
+            const pop = document.getElementById('inlineColorPickerPopover');
+            const titleEl = document.getElementById('popoverHeaderTitle');
+            if (!pop) return;
+            if (titleEl) {
+                const preview = text.length > 20 ? `${text.slice(0, 20)}...` : text;
+                titleEl.textContent = `Pilihan: "${preview}"`;
+            }
+            populatePopoverButtons();
+            pop.classList.remove('hidden');
+            updatePopoverPosition();
         }
 
         function resetAll() {
@@ -1958,9 +2150,23 @@
             window.showToast('Naskah berhasil direset.', 'fa-trash-can', 'text-rose-400');
         }
 
+        function setCategoryLimit(catKey, val) {
+            const parsed = parseInt(val, 10);
+            if (isNaN(parsed) || parsed < 0) return;
+            customCategoryLimits[catKey] = parsed;
+            if (document.getElementById('articleInput')?.value.trim()) {
+                processArticle();
+            }
+        }
+
         function resetCustomLimits() {
             customCategoryLimits = {};
-            renderAssetSummary();
+            if (document.getElementById('articleInput')?.value.trim()) {
+                processArticle();
+            } else {
+                renderAssetSummary();
+            }
+            window.showToast('Limit klip direset ke otomatis.', 'fa-rotate-left', 'text-emerald-400');
         }
 
         function copyWriterTag() {
@@ -2065,8 +2271,51 @@
             reader.readAsText(file);
         }
 
-        function exportToPDF() {
-            window.print();
+        async function exportToPDF() {
+            const container = document.getElementById('storyboardExportContainer');
+            if (!container || !storyboardShots.length) {
+                window.showToast('Buat highlight naskah terlebih dahulu sebelum ekspor PDF.', 'fa-circle-exclamation', 'text-amber-400');
+                return;
+            }
+            if (typeof html2canvas === 'undefined' || !window.jspdf?.jsPDF) {
+                window.print();
+                return;
+            }
+            window.showToast('Menyiapkan file PDF...', 'fa-file-pdf', 'text-sky-400');
+            container.classList.add('export-mode');
+            const isDark = document.documentElement.classList.contains('dark');
+            try {
+                const canvas = await html2canvas(container, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: isDark ? '#14171D' : '#F1F5F9',
+                    logging: false
+                });
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pageW = pdf.internal.pageSize.getWidth();
+                const pageH = pdf.internal.pageSize.getHeight();
+                const imgProps = pdf.getImageProperties(imgData);
+                const imgH = (imgProps.height * pageW) / imgProps.width;
+
+                let heightLeft = imgH;
+                let position = 0;
+                pdf.addImage(imgData, 'PNG', 0, position, pageW, imgH);
+                heightLeft -= pageH;
+                while (heightLeft > 0) {
+                    position = heightLeft - imgH;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, pageW, imgH);
+                    heightLeft -= pageH;
+                }
+                pdf.save(`${getFormattedExportFilename()}.pdf`);
+                window.showToast('Ekspor PDF berhasil!', 'fa-circle-check', 'text-emerald-400');
+            } catch (err) {
+                window.print();
+            } finally {
+                container.classList.remove('export-mode');
+            }
         }
 
         function openHistoryModal() {
@@ -2089,6 +2338,28 @@
         }
 
         let teleInterval = null;
+        function openTeleprompter() {
+            const modal = document.getElementById('teleprompterModal');
+            const container = document.getElementById('teleprompterTextContainer');
+            if (!modal || !container) return;
+
+            if (storyboardShots.length) {
+                container.innerHTML = storyboardShots.map((s) => {
+                    const meta = COLOR_META[s.color] || COLOR_META.ORANGE;
+                    return `<p class="mb-5"><span class="px-2 py-0.5 rounded-md ${meta.hl}">${escapeHtml(s.text)}</span></p>`;
+                }).join('');
+            } else {
+                const raw = document.getElementById('articleInput')?.value.trim() || '';
+                if (!raw) {
+                    window.showToast('Masukkan naskah terlebih dahulu untuk Teleprompter.', 'fa-circle-exclamation', 'text-amber-400');
+                    return;
+                }
+                container.innerHTML = raw.split(/\n+/).map((p) => `<p class="mb-5">${escapeHtml(p)}</p>`).join('');
+            }
+            container.scrollTop = 0;
+            modal.classList.remove('hidden');
+        }
+
         function toggleTeleprompterPlay() {
             const container = document.getElementById('teleprompterTextContainer');
             const btn = document.getElementById('telePlayBtn');
@@ -2342,6 +2613,53 @@
             let cutMode = 'keep'; // 'keep' | 'cut'
             let draggingHandle = null; // 'in' | 'out' | 'playhead'
             let rafId = null;
+            let smartSnapEnabled = false;
+            let pauseBoundaries = [];
+
+            function detectPauseBoundaries(buffer) {
+                if (!buffer) return [];
+                const data = buffer.getChannelData(0);
+                const sr = buffer.sampleRate;
+                const winSamples = Math.max(1, Math.floor(sr * 0.04));
+                const rmsList = [];
+                for (let i = 0; i < data.length; i += winSamples) {
+                    let sum = 0;
+                    const end = Math.min(data.length, i + winSamples);
+                    for (let j = i; j < end; j++) sum += data[j] * data[j];
+                    rmsList.push(Math.sqrt(sum / Math.max(1, end - i)));
+                }
+                const maxRms = rmsList.reduce((m, v) => Math.max(m, v), 0);
+                const threshold = Math.max(0.01, maxRms * 0.12);
+                const boundaries = [];
+                let silentStart = -1;
+                for (let idx = 0; idx < rmsList.length; idx++) {
+                    if (rmsList[idx] < threshold) {
+                        if (silentStart === -1) silentStart = idx;
+                    } else if (silentStart !== -1) {
+                        const silentDur = (idx - silentStart) * 0.04;
+                        if (silentDur >= 0.16 && silentStart > 0) {
+                            const midSec = ((silentStart + idx) * 0.5) * 0.04;
+                            boundaries.push(midSec);
+                        }
+                        silentStart = -1;
+                    }
+                }
+                return boundaries;
+            }
+
+            function getNearestPauseBoundary(targetSec, maxDelta = Infinity) {
+                if (!pauseBoundaries.length) return null;
+                let best = null;
+                let bestDist = maxDelta;
+                for (const b of pauseBoundaries) {
+                    const d = Math.abs(b - targetSec);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        best = b;
+                    }
+                }
+                return best;
+            }
 
             function ensureAudioCtx() {
                 if (!audioCtx) {
@@ -2435,11 +2753,28 @@
                 const midBanner = document.getElementById('mid-nearest-text');
 
                 const resultDur = cutMode === 'keep' ? (outSec - inSec) : Math.max(0, dur - (outSec - inSec));
+                const nearestMid = getNearestPauseBoundary(dur * 0.5);
                 if (phEl) phEl.textContent = fmtTime(playheadSec);
                 if (selEl) selEl.textContent = fmtTime(resultDur);
                 if (midEl) midEl.textContent = fmtTime(dur * 0.5);
                 if (metaEl) metaEl.textContent = `Durasi Total: ${fmtTime(dur)} • Sample Rate: ${workingBuffer.sampleRate} Hz`;
-                if (midBanner) midBanner.textContent = `Titik tengah audio berada di ${fmtTime(dur * 0.5)} (50% durasi).`;
+                if (midBanner) {
+                    midBanner.textContent = nearestMid !== null
+                        ? `Titik tengah 50% di ${fmtTime(dur * 0.5)} • Jeda berhenti (.) terdekat di ${fmtTime(nearestMid)}.`
+                        : `Titik tengah audio berada di ${fmtTime(dur * 0.5)} (50% durasi).`;
+                }
+                const outBadgeText = document.getElementById('out-badge-text');
+                const outBadgeDot = document.getElementById('out-badge-dot');
+                if (outBadgeText && outBadgeDot) {
+                    const snapped = getNearestPauseBoundary(outSec, 0.25);
+                    if (snapped !== null) {
+                        outBadgeText.textContent = `OUT di Jeda Kalimat (.) • ${fmtTime(outSec)}`;
+                        outBadgeDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+                    } else {
+                        outBadgeText.textContent = `${smartSnapEnabled ? 'Smart Snap Aktif' : 'Posisi OUT Bebas'} • ${fmtTime(outSec)}`;
+                        outBadgeDot.className = `w-2 h-2 rounded-full ${smartSnapEnabled ? 'bg-amber-400' : 'bg-cyan-400'} shrink-0`;
+                    }
+                }
             }
 
             function drawWaveform() {
@@ -2543,6 +2878,7 @@
                 stopPlayback();
                 workingBuffer = buffer;
                 if (!originalBuffer) originalBuffer = buffer;
+                pauseBoundaries = detectPauseBoundaries(buffer);
                 inSec = 0;
                 outSec = buffer.duration;
                 playheadSec = 0;
@@ -2707,7 +3043,11 @@
 
             canvas.addEventListener('pointermove', (e) => {
                 if (!draggingHandle || !workingBuffer) return;
-                const t = getPointerTimeSec(e.clientX);
+                let t = getPointerTimeSec(e.clientX);
+                if (smartSnapEnabled && (draggingHandle === 'in' || draggingHandle === 'out')) {
+                    const snapped = getNearestPauseBoundary(t, 0.5);
+                    if (snapped !== null) t = snapped;
+                }
                 if (draggingHandle === 'in') {
                     inSec = Math.min(outSec - 0.05, t);
                 } else if (draggingHandle === 'out') {
@@ -2717,6 +3057,22 @@
                 }
                 updateReadouts();
                 drawWaveform();
+            });
+
+            document.getElementById('toggle-smart-snap')?.addEventListener('change', (e) => {
+                smartSnapEnabled = Boolean(e.target.checked);
+                const lbl = document.getElementById('smart-snap-label');
+                if (lbl) {
+                    lbl.textContent = smartSnapEnabled
+                        ? 'Smart Snap Titik (.): AKTIF (Magnet)'
+                        : 'Smart Snap Titik (.): MATI (Bebas)';
+                }
+                updateReadouts();
+                window.showToast(
+                    smartSnapEnabled ? 'Smart Snap Titik (.) diaktifkan!' : 'Smart Snap dimatikan (Mode Bebas).',
+                    'fa-magnet',
+                    smartSnapEnabled ? 'text-emerald-400' : 'text-slate-400'
+                );
             });
 
             canvas.addEventListener('pointerup', (e) => {
@@ -2761,6 +3117,7 @@
                 if (!sliced) return;
                 stopPlayback();
                 workingBuffer = sliced;
+                pauseBoundaries = detectPauseBoundaries(workingBuffer);
                 inSec = 0;
                 outSec = workingBuffer.duration;
                 playheadSec = 0;
@@ -2790,9 +3147,12 @@
 
             document.getElementById('btn-cut-mid-period')?.addEventListener('click', () => {
                 if (!workingBuffer) return;
-                outSec = Math.max(inSec + 0.05, workingBuffer.duration * 0.5);
+                const nearestMid = getNearestPauseBoundary(workingBuffer.duration * 0.5);
+                const target = nearestMid !== null ? nearestMid : workingBuffer.duration * 0.5;
+                outSec = Math.max(inSec + 0.05, target);
                 updateReadouts();
                 drawWaveform();
+                window.showToast(`OUT disetel ke jeda kalimat tengah (${fmtTime(outSec)})`, 'fa-bullseye', 'text-emerald-400');
             });
 
             document.getElementById('btn-remove-mid-zone')?.addEventListener('click', () => {
@@ -2926,8 +3286,12 @@
 
             document.getElementById('pf_modeParaphraseBtn')?.addEventListener('click', () => {
                 state.mode = 'paraphrase';
-                document.getElementById('pf_modeParaphraseBtn')?.classList.add('amd-btn-primary');
-                document.getElementById('pf_modeTranslateBtn')?.classList.remove('amd-btn-primary');
+                const pBtn = document.getElementById('pf_modeParaphraseBtn');
+                const tBtn = document.getElementById('pf_modeTranslateBtn');
+                pBtn?.classList.add('amd-btn-primary', 'text-white');
+                pBtn?.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:text-[#002D72]', 'dark:hover:text-[#60A5FA]');
+                tBtn?.classList.remove('amd-btn-primary', 'text-white');
+                tBtn?.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:text-[#002D72]', 'dark:hover:text-[#60A5FA]');
                 document.getElementById('pf_languageSelectorBar')?.classList.add('hidden');
                 document.getElementById('pf_languageSelectorBar')?.classList.remove('flex');
                 document.getElementById('pf_paraphraseControls')?.classList.remove('hidden');
@@ -2939,8 +3303,12 @@
 
             document.getElementById('pf_modeTranslateBtn')?.addEventListener('click', () => {
                 state.mode = 'translate';
-                document.getElementById('pf_modeTranslateBtn')?.classList.add('amd-btn-primary');
-                document.getElementById('pf_modeParaphraseBtn')?.classList.remove('amd-btn-primary');
+                const tBtn = document.getElementById('pf_modeTranslateBtn');
+                const pBtn = document.getElementById('pf_modeParaphraseBtn');
+                tBtn?.classList.add('amd-btn-primary', 'text-white');
+                tBtn?.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:text-[#002D72]', 'dark:hover:text-[#60A5FA]');
+                pBtn?.classList.remove('amd-btn-primary', 'text-white');
+                pBtn?.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:text-[#002D72]', 'dark:hover:text-[#60A5FA]');
                 document.getElementById('pf_languageSelectorBar')?.classList.remove('hidden');
                 document.getElementById('pf_languageSelectorBar')?.classList.add('flex');
                 document.getElementById('pf_paraphraseControls')?.classList.add('hidden');
@@ -2951,10 +3319,25 @@
                 updateBadges();
             });
 
+            document.getElementById('pf_swapLangBtn')?.addEventListener('click', () => {
+                const srcEl = document.getElementById('pf_sourceLangSelect');
+                const tgtEl = document.getElementById('pf_targetLangSelect');
+                if (!srcEl || !tgtEl) return;
+                const oldSrc = srcEl.value === 'Deteksi Otomatis' ? 'Indonesia' : srcEl.value;
+                const oldTgt = tgtEl.value;
+                if (Array.from(srcEl.options).some((o) => o.value === oldTgt)) srcEl.value = oldTgt;
+                if (Array.from(tgtEl.options).some((o) => o.value === oldSrc)) tgtEl.value = oldSrc;
+                window.showToast(`Bahasa ditukar: ${srcEl.value} → ${tgtEl.value}`, 'fa-arrow-right-arrow-left', 'text-sky-400');
+            });
+
             document.getElementById('pf_tabFormal')?.addEventListener('click', () => {
                 state.register = 'Formal';
-                document.getElementById('pf_tabFormal')?.classList.add('amd-btn-primary');
-                document.getElementById('pf_tabNonFormal')?.classList.remove('amd-btn-primary');
+                const fBtn = document.getElementById('pf_tabFormal');
+                const nfBtn = document.getElementById('pf_tabNonFormal');
+                fBtn?.classList.add('amd-btn-primary', 'text-white');
+                fBtn?.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-[#002D72]');
+                nfBtn?.classList.remove('amd-btn-primary', 'text-white');
+                nfBtn?.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-[#002D72]');
                 document.getElementById('pf_stylesFormal')?.classList.remove('hidden');
                 document.getElementById('pf_stylesNonFormal')?.classList.add('hidden');
                 updateBadges();
@@ -2962,8 +3345,12 @@
 
             document.getElementById('pf_tabNonFormal')?.addEventListener('click', () => {
                 state.register = 'Non-Formal';
-                document.getElementById('pf_tabNonFormal')?.classList.add('amd-btn-primary');
-                document.getElementById('pf_tabFormal')?.classList.remove('amd-btn-primary');
+                const nfBtn = document.getElementById('pf_tabNonFormal');
+                const fBtn = document.getElementById('pf_tabFormal');
+                nfBtn?.classList.add('amd-btn-primary', 'text-white');
+                nfBtn?.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-[#002D72]');
+                fBtn?.classList.remove('amd-btn-primary', 'text-white');
+                fBtn?.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-[#002D72]');
                 document.getElementById('pf_stylesNonFormal')?.classList.remove('hidden');
                 document.getElementById('pf_stylesNonFormal')?.classList.add('grid');
                 document.getElementById('pf_stylesFormal')?.classList.add('hidden');
@@ -3002,10 +3389,44 @@
                 });
             });
 
+            document.querySelectorAll('.pf-preset-word-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const val = parseInt(btn.dataset.preset || '10', 10);
+                    const countInput = document.getElementById('pf_customWordCountInput');
+                    if (countInput) countInput.value = val;
+                    document.querySelectorAll('.pf-preset-word-btn').forEach((b) => {
+                        const isMe = b === btn;
+                        b.classList.toggle('bg-indigo-600', isMe);
+                        b.classList.toggle('text-white', isMe);
+                        b.classList.toggle('border-indigo-500', isMe);
+                        b.classList.toggle('bg-white', !isMe);
+                        b.classList.toggle('dark:bg-slate-900', !isMe);
+                        b.classList.toggle('text-slate-700', !isMe);
+                        b.classList.toggle('dark:text-slate-300', !isMe);
+                    });
+                });
+            });
+
             document.getElementById('pf_sampleBtn')?.addEventListener('click', () => {
                 if (inputEl) {
                     inputEl.value = 'Pembangunan proyek kereta cepat ini memakan anggaran hingga 7,2 miliar dollar dan menjadi sorotan publik karena potensi dampaknya terhadap efisiensi transportasi nasional.';
                     updateCounters();
+                }
+            });
+            document.getElementById('pf_pasteBtn')?.addEventListener('click', async () => {
+                if (!inputEl) return;
+                try {
+                    const clipText = await navigator.clipboard.readText();
+                    if (clipText) {
+                        inputEl.value = clipText;
+                        updateCounters();
+                        window.showToast('Teks ditempel dari clipboard.', 'fa-paste', 'text-emerald-400');
+                    } else {
+                        window.showToast('Clipboard kosong.', 'fa-circle-exclamation', 'text-amber-400');
+                    }
+                } catch (e) {
+                    inputEl.focus();
+                    window.showToast('Gunakan Ctrl+V untuk menempel teks.', 'fa-keyboard', 'text-sky-400');
                 }
             });
             document.getElementById('pf_clearBtn')?.addEventListener('click', () => {
@@ -3017,6 +3438,28 @@
                 emptyState?.classList.remove('hidden');
             });
 
+            function ensureSentenceCaps(txt) {
+                const trimmed = String(txt || '').trim();
+                if (!trimmed) return '';
+                return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+            }
+
+            function clampWordTarget(txt) {
+                if (state.lengthOption === 'Lebih Pendek') {
+                    const words = txt.split(/\s+/);
+                    const cap = Math.max(5, Math.floor(words.length * 0.72));
+                    return words.length > cap ? words.slice(0, cap).join(' ').replace(/[,;:]$/, '') + '.' : txt;
+                }
+                if (state.lengthOption === 'Custom Kata') {
+                    const target = Math.max(1, parseInt(document.getElementById('pf_customWordCountInput')?.value || '10', 10));
+                    const words = txt.split(/\s+/).filter(Boolean);
+                    if (words.length > target) {
+                        return words.slice(0, target).join(' ').replace(/[,;:]$/, '') + '.';
+                    }
+                }
+                return txt;
+            }
+
             function buildSmartLocalVariations(sourceText) {
                 const synonyms = [
                     [/\bmemakan anggaran\b/gi, 'menyerap alokasi dana'],
@@ -3026,7 +3469,9 @@
                     [/\bsangat penting\b/gi, 'memegang peranan krusial'],
                     [/\bmeningkatkan\b/gi, 'mendongkrak'],
                     [/\bmasalah\b/gi, 'tantangan utama'],
-                    [/\bpembangunan\b/gi, 'pengembangan infrastruktur']
+                    [/\bpembangunan\b/gi, 'pengembangan infrastruktur'],
+                    [/\bpotensi dampaknya\b/gi, 'efek jangka panjangnya'],
+                    [/\befisiensi\b/gi, 'optimalisasi kinerja']
                 ];
 
                 const applyMap = (txt, limit) => {
@@ -3034,24 +3479,69 @@
                     synonyms.slice(0, limit).forEach(([rx, rep]) => {
                         res = res.replace(rx, rep);
                     });
-                    return res;
+                    return ensureSentenceCaps(clampWordTarget(res));
                 };
+
+                const levelCount = state.changeLevel === 'Ringan' ? 3 : state.changeLevel === 'Kreatif' ? synonyms.length : 6;
 
                 if (state.mode === 'translate') {
                     const target = document.getElementById('pf_targetLangSelect')?.value || 'Inggris';
+                    const pronNote = document.getElementById('pf_includePronunciation')?.checked
+                        ? ' (Mode offline — tambahkan API Key Gemini untuk terjemahan AI penuh & transliterasi)'
+                        : ' (Mode offline — tambahkan API Key Gemini untuk terjemahan AI penuh)';
                     return [
-                        { label: `Variasi 1 (${target} • ${state.style})`, text: `[${target}] ${sourceText}` },
-                        { label: `Variasi 2 (${target} • Alami)`, text: `[${target} - Natural] ${applyMap(sourceText, 4)}` },
-                        { label: `Variasi 3 (${target} • Ringkas)`, text: `[${target} - Concise] ${applyMap(sourceText, 8)}` }
+                        { label: `Variasi 1 (${target} • ${state.style})`, text: `[${target}] ${ensureSentenceCaps(sourceText)}${pronNote}` },
+                        { label: `Variasi 2 (${target} • Alami)`, text: `[${target} - Natural] ${applyMap(sourceText, Math.min(4, levelCount))}` },
+                        { label: `Variasi 3 (${target} • Ringkas)`, text: `[${target} - Concise] ${applyMap(sourceText, levelCount)}` }
                     ];
                 }
 
+                const v3Text = ensureSentenceCaps(clampWordTarget(`Faktanya, ${sourceText.charAt(0).toLowerCase() + sourceText.slice(1)}`));
                 return [
-                    { label: `Variasi 1 • ${state.style} (Terstruktur)`, text: applyMap(sourceText, 4) },
-                    { label: `Variasi 2 • ${state.style} (Dinamis)`, text: applyMap(sourceText, 8) },
-                    { label: `Variasi 3 • ${state.style} (Narasi Siap VO)`, text: `Faktanya, ${sourceText.charAt(0).toLowerCase() + sourceText.slice(1)}` }
+                    { label: `Variasi 1 • ${state.style} (Terstruktur)`, text: applyMap(sourceText, Math.max(2, Math.floor(levelCount / 2))) },
+                    { label: `Variasi 2 • ${state.style} (Dinamis)`, text: applyMap(sourceText, levelCount) },
+                    { label: `Variasi 3 • ${state.style} (Narasi Siap VO)`, text: v3Text }
                 ];
             }
+
+            let pfSelectedText = '';
+            resultsList?.addEventListener('mouseup', () => {
+                const sel = window.getSelection();
+                const pop = document.getElementById('pf_selectionCopyPopover');
+                if (!sel || sel.isCollapsed || !pop) {
+                    pop?.classList.add('hidden');
+                    return;
+                }
+                const txt = sel.toString().trim();
+                if (txt.length < 2 || !resultsList.contains(sel.anchorNode)) {
+                    pop.classList.add('hidden');
+                    return;
+                }
+                pfSelectedText = txt;
+                const rect = sel.getRangeAt(0).getBoundingClientRect();
+                pop.style.top = `${Math.max(12, rect.top - 42)}px`;
+                pop.style.left = `${Math.min(window.innerWidth - 230, Math.max(12, rect.left))}px`;
+                pop.classList.remove('hidden');
+            });
+
+            document.getElementById('pf_copySelectedBtn')?.addEventListener('click', () => {
+                if (!pfSelectedText) return;
+                copyStringFallback(pfSelectedText);
+                document.getElementById('pf_selectionCopyPopover')?.classList.add('hidden');
+                window.showToast('Teks pilihan disalin!', 'fa-copy', 'text-emerald-400');
+            });
+
+            document.getElementById('pf_sendSelectedToSbBtn')?.addEventListener('click', () => {
+                if (!pfSelectedText) return;
+                const sbInput = document.getElementById('articleInput');
+                if (sbInput) {
+                    sbInput.value = pfSelectedText;
+                    updateWordCount();
+                }
+                document.getElementById('pf_selectionCopyPopover')?.classList.add('hidden');
+                window.switchMasterStudio('storyboard');
+                window.showToast('Pilihan dikirim ke Storyboard!', 'fa-clapperboard', 'text-sky-400');
+            });
 
             async function runAiProcess() {
                 const raw = inputEl?.value.trim() || '';
@@ -3068,12 +3558,20 @@
 
                 let variations = null;
                 const userApiKey = document.getElementById('pf_customApiKeyInput')?.value.trim() || '';
+                const customInstr = document.getElementById('pf_customInstructionInput')?.value.trim() || '';
+                const customWordVal = document.getElementById('pf_customWordCountInput')?.value || '10';
+                const includePron = document.getElementById('pf_includePronunciation')?.checked;
 
                 if (userApiKey) {
                     try {
+                        const lengthSpec = state.lengthOption === 'Custom Kata'
+                            ? `${state.wordLimitMode} ${customWordVal} kata`
+                            : state.lengthOption;
+                        const instrNote = customInstr ? ` Instruksi tambahan: ${customInstr}.` : '';
+                        const pronSpec = includePron ? ' Sertakan cara baca / transliterasi Latin bila aksara non-Latin.' : '';
                         const prompt = state.mode === 'translate'
-                            ? `Terjemahkan teks berikut ke bahasa ${document.getElementById('pf_targetLangSelect')?.value || 'Inggris'} dengan gaya ${state.register} - ${state.style}. Berikan tepat 3 variasi dalam format JSON array string ["...", "...", "..."]:\n\n${raw}`
-                            : `Parafrasekan teks berikut dengan gaya ${state.register} - ${state.style}, tingkat variasi ${state.changeLevel}, panjang ${state.lengthOption}. Berikan tepat 3 variasi dalam format JSON array string ["...", "...", "..."]:\n\n${raw}`;
+                            ? `Terjemahkan teks berikut dari ${document.getElementById('pf_sourceLangSelect')?.value || 'Deteksi Otomatis'} ke bahasa ${document.getElementById('pf_targetLangSelect')?.value || 'Inggris'} dengan gaya ${state.register} - ${state.style}.${pronSpec}${instrNote} Berikan tepat 3 variasi dalam format JSON array string ["...", "...", "..."]:\n\n${raw}`
+                            : `Parafrasekan teks berikut dengan gaya ${state.register} - ${state.style}, tingkat variasi ${state.changeLevel}, panjang ${lengthSpec}.${instrNote} Berikan tepat 3 variasi dalam format JSON array string ["...", "...", "..."]:\n\n${raw}`;
                         const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userApiKey)}`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
